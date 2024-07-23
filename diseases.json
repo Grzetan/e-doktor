@@ -1,0 +1,82 @@
+// every thing: weightes sum
+{
+    "symptoms": {
+        "bol gardla": {
+            "properties":{
+                "kolor": {
+                    "type": "multiple_select",
+                    "values": ["czerwony", "bialy", "rozowy"] 
+                },
+                "ropa": {
+                    "type": "bool"
+                },
+                "powiekszenie wiezlow chlonnych": {
+                    "type": "bool"
+                }
+            }
+        },
+        "goraczka": {
+            "properties": {
+                "wysokosc": {
+                    "type": "number",
+                    "min": 30,
+                    "max": 45
+                }
+            }
+        }
+    },
+    "diseases": {
+        "angina": {
+            "symptoms": {
+                "bol gardla": {
+                    "weight": 1,
+                    "properties": {
+                        "kolor": {
+                            "value": ["czerwony"],
+                            "weight": 1
+                        },
+                        "ropa": {
+                            "value": true,
+                            "weight": 3
+                        }
+                    }
+                },
+                "goraczka": {
+                    "weight": 1,
+                    "properties": {
+                        "wysokosc": {
+                            "min": 37.5
+                        }
+                    }
+                }
+            },
+            "popularity": 1
+        },
+        "mononukleoza": {
+            "symptoms": {
+                "bol gardla": {
+                    "weight": 2,
+                    "properties": {
+                        "kolor": ["czerwony"],
+                        "ropa": false
+                    }
+                },
+                "goraczka": {
+                    "weight": 2,
+                    "properties": {
+                        "wysokosc": ">38"
+                    }
+                },
+                "wysypka": {
+                    "weight": 1,
+                    "condition": "czy brales antybiotyk od pojawienia sie objawow?",
+                    "properties": {
+                        "miejsce wystapienia": ["nogi", "rece"],
+                        "kolor": ["czerwony"]
+                    }
+                }
+            },
+            "popularity": 1
+        }
+    }
+}

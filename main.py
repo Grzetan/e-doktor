@@ -28,7 +28,7 @@ Jesteś asystenem który spisuje objawy pacjęta do listy, wyciągnij objawy z o
 Objawy które zwrocisz musza zawierać sie w spisie objawów
 
 Spis objawów:
-{diseases}
+{symptoms}
 
 Odpowiedź użytkownika:
 {query}
@@ -36,17 +36,34 @@ Odpowiedź użytkownika:
 Zwróc tylko i wyłącznie objawy w formie [pierwszy objaw, drugi objaw]
 """
 
+diseases = {
+    "angina": [Symptom.FEVER, Symptom.SORE_THROAT],
+    "mononukleoza": [Symptom.FEVER, Symptom.RASH, Symptom.SORE_THROAT],
+}
+
 prompt = PromptTemplate(
     template=template,
     input_variables=["query"],
-    partial_variables={"diseases": ", ".join([item.value for item in Symptom])},
+    partial_variables={"symptoms": ", ".join([item.value for item in Symptom])},
 )
 
 chain = prompt | llm
 
 print("Czesc, jestem doktorem online. Podaj prosze swoje objawy a sprobuje ci pomoc")
 
+
+def extract_symptoms(response: str):
+    res: str = chain.invoke({"query": response}).content
+    print("LLM response: ", res)
+    symptoms: list[str] = [
+        item
+        for item in res.replace("[", "").replace("]", "").replace(" ", "").split(",")
+        if item in Symptom._value2member_map_
+    ]
+    print(symptoms, len(symptoms))
+
+
 while True:
     res: str = input()
 
-    print(chain.invoke({"query": res}))
+    extract_symptoms(res)
