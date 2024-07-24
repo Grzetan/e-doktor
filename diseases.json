@@ -1,11 +1,10 @@
-// every thing: weightes sum
 {
     "symptoms": {
         "bol gardla": {
             "properties":{
                 "kolor": {
                     "type": "multiple_select",
-                    "values": ["czerwony", "bialy", "rozowy"] 
+                    "options": ["czerwony", "bialy", "rozowy"] 
                 },
                 "ropa": {
                     "type": "bool"
@@ -18,9 +17,7 @@
         "goraczka": {
             "properties": {
                 "wysokosc": {
-                    "type": "number",
-                    "min": 30,
-                    "max": 45
+                    "type": "number"
                 }
             }
         }
