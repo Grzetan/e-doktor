@@ -7,7 +7,7 @@ class PropertyDef(BaseModel):
 
 
 class Property(BaseModel):
-    weight: int
+    weight: int = 0
 
     def check_value(self, property) -> bool:
         raise NotImplementedError

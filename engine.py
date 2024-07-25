@@ -46,9 +46,12 @@ class Engine:
         # ask about it. If all symptoms in session, do the same with properties.
         return "TEST"
 
-    def calculate_symptom_score(self, session: Session, symptom: Symptom):
+    def calculate_symptom_score(
+        self, session: Session, symptom: Symptom
+    ) -> tuple[float, float]:
         weights_sum: float = 0.0
-        properties_sum: float = 0.0
+        test_score_sum: float = 0.0
+        final_score_sum: float = 0.0
         for p in symptom.properties:
             weights_sum += symptom.properties[p].weight
 
@@ -60,30 +63,39 @@ class Engine:
                 multiplier = (
                     1 if symptom.properties[p].check_value(user_property[p]) else 0
                 )
-                properties_sum += multiplier * symptom.properties[p].weight
+                test_score_sum += multiplier * symptom.properties[p].weight
+                final_score_sum += multiplier * symptom.properties[p].weight
             else:
-                properties_sum += symptom.properties[p].weight
+                test_score_sum += symptom.properties[p].weight
 
-        return properties_sum / weights_sum
+        return (test_score_sum / weights_sum, final_score_sum / weights_sum)
 
     def update_disease_probability(self, session: Session):
         # TODO Each disease should have 2 scores, diagnose_score and final score. Everything is done
         # using diagnose score but we break out of the main loop only with final score and final ranking
         # is done using final score
         for d in session.disease_ranking:
+            print("Calculating", d.name, "\n=================")
             weights_sum: float = 0.0
-            symptoms_sum: float = 0.0
+            test_score_sum: float = 0.0
+            final_score_sum: float = 0.0
             for disease_symptom in self.db.diseases[d.name].symptoms.values():
                 weights_sum += disease_symptom.weight
                 # If user doesn't have this symptom, score of disease drops down
                 if disease_symptom.name not in session.symptoms:
                     continue
 
-                symptom_score: float = self.calculate_symptom_score(
-                    session, disease_symptom
+                print("Calculating", disease_symptom.name)
+                test_score_property, final_score_property = (
+                    self.calculate_symptom_score(session, disease_symptom)
                 )
-                symptoms_sum += symptom_score * disease_symptom.weight
 
-            d.probability = symptoms_sum / weights_sum
+                test_score_sum += test_score_property * disease_symptom.weight
+                final_score_sum += final_score_property * disease_symptom.weight
 
-        session.disease_ranking.sort(key=lambda x: x.probability, reverse=True)
+            d.test_score = test_score_sum / weights_sum
+            d.final_score = final_score_sum / weights_sum
+            # print(test_score_property, final_score_property, weights_sum)
+            print("\n\n\n")
+
+        session.disease_ranking.sort(key=lambda x: x.test_score, reverse=True)
