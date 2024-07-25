@@ -1,10 +1,14 @@
 {
     "symptoms": {
         "bol gardla": {
-            "properties":{
+            "properties": {
                 "kolor": {
                     "type": "multiple_select",
-                    "options": ["czerwony", "bialy", "rozowy"] 
+                    "options": [
+                        "czerwony",
+                        "bialy",
+                        "rozowy"
+                    ]
                 },
                 "ropa": {
                     "type": "bool"
@@ -20,6 +24,26 @@
                     "type": "number"
                 }
             }
+        },
+        "wysypka": {
+            "properties": {
+                "kolor": {
+                    "type": "multiple_select",
+                    "options": [
+                        "czerwony",
+                        "bialy"
+                    ]
+                },
+                "miejsce wystapienia": {
+                    "type": "multiple_select",
+                    "options": [
+                        "rece",
+                        "nogi",
+                        "brzuch",
+                        "plecy"
+                    ]
+                }
+            }
         }
     },
     "diseases": {
@@ -29,7 +53,9 @@
                     "weight": 1,
                     "properties": {
                         "kolor": {
-                            "value": ["czerwony"],
+                            "values": [
+                                "czerwony"
+                            ],
                             "weight": 1
                         },
                         "ropa": {
@@ -42,7 +68,9 @@
                     "weight": 1,
                     "properties": {
                         "wysokosc": {
-                            "min": 37.5
+                            "weight": 1,
+                            "value_min": 37,
+                            "value_max": 39
                         }
                     }
                 }
@@ -54,22 +82,43 @@
                 "bol gardla": {
                     "weight": 2,
                     "properties": {
-                        "kolor": ["czerwony"],
-                        "ropa": false
+                        "kolor": {
+                            "values": [
+                                "czerwony"
+                            ],
+                            "weight": 1
+                        },
+                        "ropa": {
+                            "value": false,
+                            "weight": 1
+                        }
                     }
                 },
                 "goraczka": {
-                    "weight": 2,
+                    "weight": 1,
                     "properties": {
-                        "wysokosc": ">38"
+                        "wysokosc": {
+                            "weight": 1,
+                            "value_min": 37.5
+                        }
                     }
                 },
                 "wysypka": {
                     "weight": 1,
-                    "condition": "czy brales antybiotyk od pojawienia sie objawow?",
                     "properties": {
-                        "miejsce wystapienia": ["nogi", "rece"],
-                        "kolor": ["czerwony"]
+                        "miejsce wystapienia": {
+                            "values": [
+                                "rece",
+                                "nogi"
+                            ],
+                            "weight": 1
+                        },
+                        "kolor": {
+                            "values": [
+                                "czerwony"
+                            ],
+                            "weight": 1
+                        }
                     }
                 }
             },

@@ -7,7 +7,15 @@ from enum import Enum
 from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 import os
-from definitions import SymptomDef, PropertyDef, Disease, property_types
+from definitions import (
+    SymptomDef,
+    PropertyDef,
+    Symptom,
+    Property,
+    Disease,
+    property_types,
+    property_definition_types,
+)
 import json
 
 
@@ -16,18 +24,35 @@ def parse_symptoms_definitions(symptoms: dict[str, dict]) -> dict[str, SymptomDe
     for symptom_name, symptom_def in symptoms.items():
         definition: SymptomDef = SymptomDef(name=symptom_name)
         for property_name, property_def in symptom_def["properties"].items():
-            type: str = property_def.pop("type")
-            property: PropertyDef = property_types[type](
+            property: PropertyDef = property_definition_types[property_def["type"]](
                 **property_def, name=property_name
             )
-            definition.properties_options.append(property)
+            definition.properties[property_name] = property
         output[symptom_name] = definition
 
     return output
 
 
-def parse_diseases(diseases: dict[str, dict]) -> dict[str, Disease]:
-    pass
+def parse_diseases(
+    diseases: dict[str, dict], definitions: dict[str, SymptomDef]
+) -> dict[str, Disease]:
+    output: dict[str, Disease] = {}
+    for disease_name, disease_def in diseases.items():
+        disease: Disease = Disease(name=disease_name)
+        for symptom_name, symptom_def in disease_def["symptoms"].items():
+            symptom: Symptom = Symptom(name=symptom_name, weight=symptom_def["weight"])
+            for property_name, property in symptom_def["properties"].items():
+                property_def: PropertyDef = definitions[symptom_name].properties[
+                    property_name
+                ]
+                property_object: Property = property_types[property_def.type](
+                    **property, **property_def.model_dump()
+                )
+                symptom.properties[property_name] = property_object
+            disease.symptoms[symptom_name] = symptom
+        output[disease_name] = disease
+
+    return output
 
 
 def parse_db(file: str) -> tuple[dict[str, Disease], dict[str, SymptomDef]]:
@@ -37,7 +62,12 @@ def parse_db(file: str) -> tuple[dict[str, Disease], dict[str, SymptomDef]]:
         parsed_symptoms_definitions: dict[str, SymptomDef] = parse_symptoms_definitions(
             content["symptoms"]
         )
-        parsed_diseases: dict[str, Disease] = parse_diseases(content["diseases"])
+        parsed_diseases: dict[str, Disease] = parse_diseases(
+            content["diseases"], parsed_symptoms_definitions
+        )
+
+        print(parsed_symptoms_definitions)
+        print(parsed_diseases)
 
         return parsed_diseases, parsed_symptoms_definitions
 

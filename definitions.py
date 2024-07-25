@@ -3,6 +3,7 @@ from pydantic import BaseModel
 
 class PropertyDef(BaseModel):
     name: str
+    type: str
 
 
 class Property(PropertyDef):
@@ -22,8 +23,8 @@ class NumberPropertyDef(PropertyDef):
 
 
 class NumberProperty(NumberPropertyDef, Property):
-    value_min: int
-    value_max: int
+    value_min: float = None
+    value_max: float = None
 
 
 class MultipleSelectPropertyDef(PropertyDef):
@@ -36,21 +37,27 @@ class MultipleSelectProperty(MultipleSelectPropertyDef, Property):
 
 class SymptomDef(BaseModel):
     name: str
-    properties_options: list[PropertyDef] = []
+    properties: dict[str, PropertyDef] = {}
 
 
 class Symptom(SymptomDef):
     weight: int
-    properties: list[Property]
+    properties: dict[str, Property] = {}
 
 
 class Disease(BaseModel):
     name: str
-    symptoms: list[Symptom] = []
+    symptoms: dict[str, Symptom] = {}
 
 
-property_types: dict[str, PropertyDef] = {
+property_definition_types: dict[str, PropertyDef] = {
     "bool": BoolPropertyDef,
     "number": NumberPropertyDef,
     "multiple_select": MultipleSelectPropertyDef,
+}
+
+property_types: dict[str, Property] = {
+    "bool": BoolProperty,
+    "number": NumberProperty,
+    "multiple_select": MultipleSelectProperty,
 }
