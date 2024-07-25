@@ -6,8 +6,11 @@ class PropertyDef(BaseModel):
     type: str
 
 
-class Property(PropertyDef):
+class Property(BaseModel):
     weight: int
+
+    def check_value(self, property) -> bool:
+        raise NotImplementedError
 
 
 class BoolPropertyDef(PropertyDef):
@@ -17,14 +20,21 @@ class BoolPropertyDef(PropertyDef):
 class BoolProperty(BoolPropertyDef, Property):
     value: bool
 
+    def check_value(self, property) -> bool:
+        return self.value == property.value
+
 
 class NumberPropertyDef(PropertyDef):
     pass
 
 
 class NumberProperty(NumberPropertyDef, Property):
-    value_min: float = None
-    value_max: float = None
+    value_min: float = -1e6
+    value_max: float = 1e6
+    value: float = None
+
+    def check_value(self, property) -> bool:
+        return property.value < self.value_max and property.value > self.value_min
 
 
 class MultipleSelectPropertyDef(PropertyDef):
@@ -33,6 +43,9 @@ class MultipleSelectPropertyDef(PropertyDef):
 
 class MultipleSelectProperty(MultipleSelectPropertyDef, Property):
     values: list[str]
+
+    def check_value(self, property) -> bool:
+        return set(property.values).issubset(set(self.values))
 
 
 class SymptomDef(BaseModel):

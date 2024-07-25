@@ -50,7 +50,7 @@
         "angina": {
             "symptoms": {
                 "bol gardla": {
-                    "weight": 1,
+                    "weight": 3,
                     "properties": {
                         "kolor": {
                             "values": [

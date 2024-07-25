@@ -13,6 +13,7 @@ session: Session = Session(db)
 engine.update_disease_probability(session)
 
 
+print(session.disease_ranking)
 # while not engine.finished(session):
 #     print(engine.get_question(session))
 

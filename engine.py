@@ -1,6 +1,6 @@
 from db import DiseaseDB
 from session import Session
-from definitions import Symptom
+from definitions import Symptom, Property
 
 """
 Algo for calculating most propable disease
@@ -42,12 +42,34 @@ class Engine:
         if session.disease_ranking[0].probability == 0:
             return "Czesc, podaj swoje objawy"
 
+        # TODO for [0] disease in ranking, sort symptoms by weight and loop. If symptom not in session,
+        # ask about it. If all symptoms in session, do the same with properties.
         return "TEST"
 
     def calculate_symptom_score(self, session: Session, symptom: Symptom):
-        pass
+        weights_sum: float = 0.0
+        properties_sum: float = 0.0
+        for p in symptom.properties:
+            weights_sum += symptom.properties[p].weight
+
+            user_property: dict[str, Property] = session.symptoms[
+                symptom.name
+            ].properties
+            # If property not defined, classify it as positive to then ask about it
+            if p in user_property:
+                multiplier = (
+                    1 if symptom.properties[p].check_value(user_property[p]) else 0
+                )
+                properties_sum += multiplier * symptom.properties[p].weight
+            else:
+                properties_sum += symptom.properties[p].weight
+
+        return properties_sum / weights_sum
 
     def update_disease_probability(self, session: Session):
+        # TODO Each disease should have 2 scores, diagnose_score and final score. Everything is done
+        # using diagnose score but we break out of the main loop only with final score and final ranking
+        # is done using final score
         for d in session.disease_ranking:
             weights_sum: float = 0.0
             symptoms_sum: float = 0.0
@@ -63,4 +85,5 @@ class Engine:
                 symptoms_sum += symptom_score * disease_symptom.weight
 
             d.probability = symptoms_sum / weights_sum
-            print(d)
+
+        session.disease_ranking.sort(key=lambda x: x.probability, reverse=True)
