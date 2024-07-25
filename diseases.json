@@ -53,13 +53,13 @@
                     "weight": 3,
                     "properties": {
                         "kolor": {
-                            "values": [
+                            "reference_values": [
                                 "czerwony"
                             ],
                             "weight": 1
                         },
                         "ropa": {
-                            "value": true,
+                            "reference_value": true,
                             "weight": 3
                         }
                     }
@@ -83,13 +83,13 @@
                     "weight": 1,
                     "properties": {
                         "kolor": {
-                            "values": [
+                            "reference_values": [
                                 "czerwony"
                             ],
                             "weight": 1
                         },
                         "ropa": {
-                            "value": false,
+                            "reference_value": false,
                             "weight": 1
                         }
                     }
@@ -107,14 +107,14 @@
                     "weight": 1,
                     "properties": {
                         "miejsce wystapienia": {
-                            "values": [
+                            "reference_values": [
                                 "rece",
                                 "nogi"
                             ],
                             "weight": 1
                         },
                         "kolor": {
-                            "values": [
+                            "reference_values": [
                                 "czerwony"
                             ],
                             "weight": 1

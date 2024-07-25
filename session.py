@@ -1,4 +1,8 @@
-from definitions import SymptomExtracted, NumberProperty
+from definitions import (
+    SymptomExtracted,
+    NumberPropertyExtracted,
+    MultipleSelectPropertyExtracted,
+)
 from pydantic import BaseModel
 from db import DiseaseDB
 
@@ -15,12 +19,21 @@ class Session:
             "goraczka": SymptomExtracted(
                 name="goraczka",
                 properties={
-                    "wysokosc": NumberProperty(
+                    "wysokosc": NumberPropertyExtracted(
                         type="number", name="wysokosc", value=40
-                    ),
+                    )
                 },
             ),
-            # "wysypka": SymptomExtracted(name="wysypka"),
+            "wysypka": SymptomExtracted(
+                name="wysypka",
+                properties={
+                    "miejsce wystapienia": MultipleSelectPropertyExtracted(
+                        name="miejsce wystapienia",
+                        type="multiple_select",
+                        values=["rece"],
+                    )
+                },
+            ),
             # "bol gardla": SymptomExtracted(name="bol gardla"),
         }
         self.disease_ranking: list[DiseaseRankingItem] = [

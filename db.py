@@ -1,11 +1,11 @@
 from definitions import (
     SymptomDef,
     PropertyDef,
-    Symptom,
-    Property,
+    SymptomReference,
+    PropertyReference,
     Disease,
-    property_types,
-    property_definition_types,
+    property_reference_types,
+    property_def_types,
 )
 import json
 
@@ -37,7 +37,7 @@ class DiseaseDB:
         for symptom_name, symptom_def in symptoms.items():
             definition: SymptomDef = SymptomDef(name=symptom_name)
             for property_name, property_def in symptom_def["properties"].items():
-                property: PropertyDef = property_definition_types[property_def["type"]](
+                property: PropertyDef = property_def_types[property_def["type"]](
                     **property_def, name=property_name
                 )
                 definition.properties[property_name] = property
@@ -50,16 +50,16 @@ class DiseaseDB:
         for disease_name, disease_def in diseases.items():
             disease: Disease = Disease(name=disease_name)
             for symptom_name, symptom_def in disease_def["symptoms"].items():
-                symptom: Symptom = Symptom(
+                symptom: SymptomReference = SymptomReference(
                     name=symptom_name, weight=symptom_def["weight"]
                 )
                 for property_name, property in symptom_def["properties"].items():
                     property_def: PropertyDef = self.__definitions[
                         symptom_name
                     ].properties[property_name]
-                    property_object: Property = property_types[property_def.type](
-                        **property, **property_def.model_dump()
-                    )
+                    property_object: PropertyReference = property_reference_types[
+                        property_def.type
+                    ](**property, **property_def.model_dump())
                     symptom.properties[property_name] = property_object
                 disease.symptoms[symptom_name] = symptom
             output[disease_name] = disease

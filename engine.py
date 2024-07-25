@@ -1,6 +1,6 @@
 from db import DiseaseDB
 from session import Session
-from definitions import Symptom, Property
+from definitions import SymptomReference, PropertyReference, PropertyExtracted
 
 """
 Algo for calculating most propable disease
@@ -36,10 +36,10 @@ class Engine:
         self.db: DiseaseDB = db
 
     def finished(self, session: Session) -> bool:
-        return session.disease_ranking[0].probability > self.PROBABILITY_THRESHOLD
+        return session.disease_ranking[0].final_score > self.PROBABILITY_THRESHOLD
 
     def get_question(self, session: Session) -> str:
-        if session.disease_ranking[0].probability == 0:
+        if session.disease_ranking[0].test_score == 0:
             return "Czesc, podaj swoje objawy"
 
         # TODO for [0] disease in ranking, sort symptoms by weight and loop. If symptom not in session,
@@ -47,15 +47,20 @@ class Engine:
         return "TEST"
 
     def calculate_symptom_score(
-        self, session: Session, symptom: Symptom
+        self, session: Session, symptom: SymptomReference
     ) -> tuple[float, float]:
+        """
+        This method calculates final_score and test_score for given symptom based on session.
+        Details described in "update_disease_probability" comment
+        """
+
         weights_sum: float = 0.0
         test_score_sum: float = 0.0
         final_score_sum: float = 0.0
         for p in symptom.properties:
             weights_sum += symptom.properties[p].weight
 
-            user_property: dict[str, Property] = session.symptoms[
+            user_property: dict[str, PropertyExtracted] = session.symptoms[
                 symptom.name
             ].properties
             # If property not defined, classify it as positive to then ask about it
@@ -71,21 +76,32 @@ class Engine:
         return (test_score_sum / weights_sum, final_score_sum / weights_sum)
 
     def update_disease_probability(self, session: Session):
-        # TODO Each disease should have 2 scores, diagnose_score and final score. Everything is done
-        # using diagnose score but we break out of the main loop only with final score and final ranking
-        # is done using final score
+        """
+        This method calculates the probability of every disease based on extracted symptoms and their's properties
+
+        Each disease has two scores: test_score and final_score.
+            - test_score is used for ranking diseases and choosing the next question to user.
+              It's different from final_score by treating missing properties in session positivly.
+
+            - final_score is used for final score ranking and for deciding if any disease is probable enough to and the process.
+              It's treating missing properties in session nagativly so it will never be higher the test_score
+
+        There is the difference between those scores becouse when interviewing user we have to assume that a symptom has given properties
+        in real life, they were just not extracted from user yet.
+
+        For every disease we calculate weighted average by multiplying multiplyer with symptom weight.
+        Multiplier = 0 if symptom not in session
+        Multiplier = weighted average of symptom's properties
+        """
         for d in session.disease_ranking:
-            print("Calculating", d.name, "\n=================")
             weights_sum: float = 0.0
             test_score_sum: float = 0.0
             final_score_sum: float = 0.0
             for disease_symptom in self.db.diseases[d.name].symptoms.values():
                 weights_sum += disease_symptom.weight
-                # If user doesn't have this symptom, score of disease drops down
                 if disease_symptom.name not in session.symptoms:
                     continue
 
-                print("Calculating", disease_symptom.name)
                 test_score_property, final_score_property = (
                     self.calculate_symptom_score(session, disease_symptom)
                 )
@@ -95,7 +111,5 @@ class Engine:
 
             d.test_score = test_score_sum / weights_sum
             d.final_score = final_score_sum / weights_sum
-            # print(test_score_property, final_score_property, weights_sum)
-            print("\n\n\n")
 
         session.disease_ranking.sort(key=lambda x: x.test_score, reverse=True)
