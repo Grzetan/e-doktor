@@ -1,14 +1,7 @@
-from langchain_openai import ChatOpenAI
-from typing import List
-from langchain.output_parsers import PydanticOutputParser
-from langchain_core.prompts import PromptTemplate
-from langchain_core.pydantic_v1 import BaseModel, Field, validator
-from enum import Enum
-from langchain_openai import ChatOpenAI
-from dotenv import load_dotenv
-import os
 from db import DiseaseDB
 from extractor import Extractor
+from session import Session
+from engine import Engine
 
 """
 Algo for calculating most propable disease
@@ -38,11 +31,16 @@ create a disease ranking based on session
 
 db: DiseaseDB = DiseaseDB()
 extractor: Extractor = Extractor(db)
+engine: Engine = Engine()
 
-print("Czesc, jestem doktorem online. Podaj prosze swoje objawy a sprobuje ci pomoc")
 
-while True:
+session: Session = Session(db)
+
+while not engine.finished(session):
+    print(engine.get_question(session))
+
     res: str = input()
 
-    new_symptoms: list[str] = extractor.extract_symptoms(res)
-    print(new_symptoms)
+    extractor.extract_symptoms(res, session)
+    print(session.symptoms)
+    engine.update_disease_probability(session)

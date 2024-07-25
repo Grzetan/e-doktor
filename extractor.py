@@ -5,13 +5,15 @@ from langchain_openai import ChatOpenAI
 from dotenv import load_dotenv
 import os
 from db import DiseaseDB
+from session import Session
+from definitions import SymptomExtracted
 
 load_dotenv()
 
 
 class Extractor:
     def __init__(self, db: DiseaseDB):
-        self.db = db
+        self.db: DiseaseDB = db
         llm: ChatOpenAI = ChatOpenAI(
             temperature=0,
             model="gpt-4o-mini",
@@ -41,7 +43,7 @@ class Extractor:
 
         self.chain = prompt | llm
 
-    def extract_symptoms(self, response: str) -> list[str]:
+    def extract_symptoms(self, response: str, session: Session) -> list[str]:
         res: str = self.chain.invoke({"query": response}).content
         symptoms: list[str] = [
             item
@@ -51,4 +53,8 @@ class Extractor:
             .split(",")
             if item in self.db.definitions.keys()
         ]
+        for s in symptoms:
+            if s not in session.symptoms:
+                session.symptoms[s] = SymptomExtracted(name=s)
+
         return symptoms

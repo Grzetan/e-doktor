@@ -45,6 +45,10 @@ class Symptom(SymptomDef):
     properties: dict[str, Property] = {}
 
 
+class SymptomExtracted(SymptomDef):
+    properties: dict[str, Property] = {}
+
+
 class Disease(BaseModel):
     name: str
     symptoms: dict[str, Symptom] = {}
