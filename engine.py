@@ -36,6 +36,7 @@ class Engine:
         self.db: DiseaseDB = db
 
     def finished(self, session: Session) -> bool:
+        # check for a case when symptoms dont match any disease
         return session.disease_ranking[0].final_score > self.PROBABILITY_THRESHOLD
 
     def get_question(self, session: Session) -> tuple[str, str | None, str | None]:
@@ -52,33 +53,38 @@ class Engine:
         if session.disease_ranking[0].test_score == 0:
             return "Czesc, podaj swoje objawy", None, None
 
-        first_disease: str = session.disease_ranking[0].name
-
-        symptoms = list(self.db.diseases[first_disease].symptoms.values())
-        symptoms.sort(key=lambda x: x.weight, reverse=True)
-        for symptom in symptoms:
-            if symptom.name not in session.symptoms:
-                return self.db.definitions[symptom.name].question, symptom.name, None
-
-            properties = [
-                val
-                for val in self.db.diseases[first_disease]
-                .symptoms[symptom.name]
-                .properties.values()
-                if val.name not in session.symptoms[symptom.name].properties
-            ]
-            properties.sort(key=lambda x: x.weight, reverse=True)
-            if len(properties) == 0:
-                continue
-
-            picked_property_name: str = properties[0].name
-            return (
-                self.db.definitions[symptom.name]
-                .properties[picked_property_name]
-                .question,
-                symptom.name,
-                picked_property_name,
+        for most_probable_disease in session.disease_ranking:
+            symptoms = list(
+                self.db.diseases[most_probable_disease.name].symptoms.values()
             )
+            symptoms.sort(key=lambda x: x.weight, reverse=True)
+            for symptom in symptoms:
+                if symptom.name not in session.symptoms:
+                    return (
+                        self.db.definitions[symptom.name].question,
+                        symptom.name,
+                        None,
+                    )
+
+                properties = [
+                    val
+                    for val in self.db.diseases[most_probable_disease.name]
+                    .symptoms[symptom.name]
+                    .properties.values()
+                    if val.name not in session.symptoms[symptom.name].properties
+                ]
+                properties.sort(key=lambda x: x.weight, reverse=True)
+                if len(properties) == 0:
+                    continue
+
+                picked_property_name: str = properties[0].name
+                return (
+                    self.db.definitions[symptom.name]
+                    .properties[picked_property_name]
+                    .question,
+                    symptom.name,
+                    picked_property_name,
+                )
 
         return "Wystapil blad, sprobuje pozniej"
 

@@ -125,7 +125,7 @@ class NumberPropertyReference(PropertyReference, BaseNumberProperty):
     value_max: float = float("inf")
 
     def check_value(self, property: NumberPropertyExtracted) -> bool:
-        return property.value < self.value_max and property.value > self.value_min
+        return property.value <= self.value_max and property.value >= self.value_min
 
 
 class MultipleSelectPropertyReference(PropertyReference, BaseMultipleSelectProperty):
