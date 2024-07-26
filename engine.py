@@ -1,6 +1,6 @@
 from db import DiseaseDB
 from session import Session
-from definitions import SymptomReference, PropertyReference, PropertyExtracted
+from definitions import SymptomReference, PropertyReference, PropertyExtracted, Disease
 
 """
 Algo for calculating most propable disease
@@ -36,6 +36,21 @@ class Engine:
     def __init__(self, db: DiseaseDB):
         self.db: DiseaseDB = db
 
+    def everything_confirmed(self, disease: Disease, session: Session) -> bool:
+        for symptom in disease.symptoms:
+            if symptom not in session.symptoms:
+                return False
+
+            # If symptom has confirmed absence, dont check properties
+            if not session.symptoms[symptom].present:
+                continue
+
+            for property in disease.symptoms[symptom].properties:
+                if property not in session.symptoms[symptom].properties:
+                    return False
+
+        return True
+
     def finished(self, session: Session) -> bool:
         """
         Return False if any on the top `N_FINAL` diseases have something to yet be confirmed by user
@@ -47,8 +62,7 @@ class Engine:
             if d.final_score > self.PROBABILITY_THRESHOLD:
                 return True
 
-            # TODO change to manually checking if every disease symptom is in session, the same with properties
-            if d.test_score != d.final_score or (d.test_score == 0.0 and i == 0):
+            if not self.everything_confirmed(self.db.diseases[d.name], session):
                 return False
 
         return True
