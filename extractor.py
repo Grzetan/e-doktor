@@ -52,10 +52,7 @@ class Extractor:
         res: str = self.chain.invoke({"query": response}).content
         symptoms: list[str] = [
             item
-            for item in res.replace("[", "")
-            .replace("]", "")
-            .replace(" ", "")
-            .split(",")
+            for item in res.replace("[", "").replace("]", "").split(",")
             if item in self.db.definitions.keys()
         ]
         for s in symptoms:

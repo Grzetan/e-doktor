@@ -30,6 +30,29 @@
                 }
             },
             "question": "Czy masz goraczke?"
+        },
+        "wysypka": {
+            "properties": {
+                "kolor": {
+                    "type": "multiple_select",
+                    "options": [
+                        "czerwony",
+                        "bialy"
+                    ],
+                    "question": "Jakiego koloru masz wysypke?"
+                },
+                "miejsce wystapienia": {
+                    "type": "multiple_select",
+                    "options": [
+                        "rece",
+                        "nogi",
+                        "brzuch",
+                        "plecy"
+                    ],
+                    "question": "Na jakich czesciach ciała masz wysypke?"
+                }
+            },
+            "question": "Czy masz wysypke?"
         }
     },
     "diseases": {
@@ -57,6 +80,52 @@
                             "weight": 1,
                             "value_min": 37,
                             "value_max": 39
+                        }
+                    }
+                }
+            }
+        },
+        "mononukleoza": {
+            "symptoms": {
+                "bol gardla": {
+                    "weight": 1,
+                    "properties": {
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony"
+                            ],
+                            "weight": 1
+                        },
+                        "ropa": {
+                            "reference_value": false,
+                            "weight": 1
+                        }
+                    }
+                },
+                "goraczka": {
+                    "weight": 1,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 1,
+                            "value_min": 37.5
+                        }
+                    }
+                },
+                "wysypka": {
+                    "weight": 2,
+                    "properties": {
+                        "miejsce wystapienia": {
+                            "reference_values": [
+                                "rece",
+                                "nogi"
+                            ],
+                            "weight": 1
+                        },
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony"
+                            ],
+                            "weight": 2
                         }
                     }
                 }

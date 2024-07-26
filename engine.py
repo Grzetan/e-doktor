@@ -42,11 +42,13 @@ class Engine:
         Return True if some disease reached final_score > PROBABILITY_THRESHOLD
         Return True if no disease reached threshold and there is nothing more to confirm in the top `N_FINAL` diseases
         """
-        for d in session.disease_ranking[0 : self.N_FINAL_RANKING_ITEMS]:
+
+        for i, d in enumerate(session.disease_ranking[0 : self.N_FINAL_RANKING_ITEMS]):
             if d.final_score > self.PROBABILITY_THRESHOLD:
                 return True
 
-            if d.test_score != d.final_score or d.test_score == 0:
+            # TODO change to manually checking if every disease symptom is in session, the same with properties
+            if d.test_score != d.final_score or (d.test_score == 0.0 and i == 0):
                 return False
 
         return True
