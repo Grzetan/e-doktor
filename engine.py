@@ -31,13 +31,25 @@ create a disease ranking based on session
 
 class Engine:
     PROBABILITY_THRESHOLD: float = 0.8
+    N_FINAL_RANKING_ITEMS: int = 5
 
     def __init__(self, db: DiseaseDB):
         self.db: DiseaseDB = db
 
     def finished(self, session: Session) -> bool:
-        # check for a case when symptoms dont match any disease
-        return session.disease_ranking[0].final_score > self.PROBABILITY_THRESHOLD
+        """
+        Return False if any on the top `N_FINAL` diseases have something to yet be confirmed by user
+        Return True if some disease reached final_score > PROBABILITY_THRESHOLD
+        Return True if no disease reached threshold and there is nothing more to confirm in the top `N_FINAL` diseases
+        """
+        for d in session.disease_ranking[0 : self.N_FINAL_RANKING_ITEMS]:
+            if d.final_score > self.PROBABILITY_THRESHOLD:
+                return True
+
+            if d.test_score != d.final_score or d.test_score == 0:
+                return False
+
+        return True
 
     def get_question(self, session: Session) -> tuple[str, str | None, str | None]:
         """

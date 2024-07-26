@@ -117,6 +117,9 @@ class BoolPropertyReference(PropertyReference, BaseBoolProperty):
     reference_value: bool
 
     def check_value(self, property: BoolPropertyExtracted) -> bool:
+        if property.value is None:
+            return False
+
         return self.reference_value == property.value
 
 
@@ -125,6 +128,9 @@ class NumberPropertyReference(PropertyReference, BaseNumberProperty):
     value_max: float = float("inf")
 
     def check_value(self, property: NumberPropertyExtracted) -> bool:
+        if property.value is None:
+            return False
+
         return property.value <= self.value_max and property.value >= self.value_min
 
 
@@ -132,7 +138,6 @@ class MultipleSelectPropertyReference(PropertyReference, BaseMultipleSelectPrope
     reference_values: list[str]
 
     def check_value(self, property: MultipleSelectPropertyExtracted) -> bool:
-        print(property.values)
         if property.values is None or len(property.values) == 0:
             return False
 
