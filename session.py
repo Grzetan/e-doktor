@@ -34,7 +34,7 @@ class Session:
                     )
                 },
             ),
-            # "bol gardla": SymptomExtracted(name="bol gardla"),
+            "bol gardla": SymptomExtracted(name="bol gardla"),
         }
         self.disease_ranking: list[DiseaseRankingItem] = [
             DiseaseRankingItem(name=item) for item in db.diseases.keys()

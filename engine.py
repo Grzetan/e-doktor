@@ -39,11 +39,38 @@ class Engine:
         return session.disease_ranking[0].final_score > self.PROBABILITY_THRESHOLD
 
     def get_question(self, session: Session) -> str:
+        """
+        This method calculates the most weighted and not confirmed symptom/property of the first disease in ranking and return a question about it
+
+        TODO Questions should be asked by LLM, for know we use hardcoded questions
+        """
+
         if session.disease_ranking[0].test_score == 0:
             return "Czesc, podaj swoje objawy"
 
         # TODO for [0] disease in ranking, sort symptoms by weight and loop. If symptom not in session,
         # ask about it. If all symptoms in session, do the same with properties.
+        first_disease: str = session.disease_ranking[0].name
+
+        symptoms = list(self.db.diseases[first_disease].symptoms.values())
+        symptoms.sort(key=lambda x: x.weight, reverse=True)
+        for symptom in symptoms:
+            if symptom.name not in session.symptoms:
+                return self.db.definitions[symptom.name].question
+
+            properties = [
+                val
+                for val in self.db.diseases[first_disease]
+                .symptoms[symptom.name]
+                .properties.values()
+                if val.name not in session.symptoms[symptom.name].properties
+            ]
+            properties.sort(key=lambda x: x.weight, reverse=True)
+            if len(properties) == 0:
+                continue
+
+            return properties[0].name
+
         return "TEST"
 
     def calculate_symptom_score(

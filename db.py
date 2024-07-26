@@ -35,7 +35,9 @@ class DiseaseDB:
     ) -> dict[str, SymptomDef]:
         output: dict[str, SymptomDef] = {}
         for symptom_name, symptom_def in symptoms.items():
-            definition: SymptomDef = SymptomDef(name=symptom_name)
+            definition: SymptomDef = SymptomDef(
+                name=symptom_name, question=symptom_def["question"]
+            )
             for property_name, property_def in symptom_def["properties"].items():
                 property: PropertyDef = property_def_types[property_def["type"]](
                     **property_def, name=property_name

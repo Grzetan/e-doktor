@@ -97,17 +97,21 @@ class MultipleSelectPropertyReference(MultipleSelectPropertyDef, PropertyReferen
 ###################################################
 
 
-class SymptomDef(BaseModel):
+class BaseSymptom(BaseModel):
     name: str
+
+
+class SymptomDef(BaseSymptom):
     properties: dict[str, PropertyDef] = {}
+    question: str
 
 
-class SymptomReference(SymptomDef):
+class SymptomReference(BaseSymptom):
     weight: int
     properties: dict[str, PropertyReference] = {}
 
 
-class SymptomExtracted(SymptomDef):
+class SymptomExtracted(BaseSymptom):
     properties: dict[str, PropertyExtracted] = {}
 
 

@@ -14,6 +14,9 @@ engine.update_disease_probability(session)
 
 
 print(session.disease_ranking)
+
+q = engine.get_question(session)
+print(q)
 # while not engine.finished(session):
 #     print(engine.get_question(session))
 

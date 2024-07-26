@@ -16,14 +16,16 @@
                 "powiekszenie wiezlow chlonnych": {
                     "type": "bool"
                 }
-            }
+            },
+            "question": "Czy boli cie gardlo?"
         },
         "goraczka": {
             "properties": {
                 "wysokosc": {
                     "type": "number"
                 }
-            }
+            },
+            "question": "Czy masz goraczke?"
         },
         "wysypka": {
             "properties": {
@@ -43,7 +45,8 @@
                         "plecy"
                     ]
                 }
-            }
+            },
+            "question": "Czy masz wysypke?"
         }
     },
     "diseases": {
@@ -104,7 +107,7 @@
                     }
                 },
                 "wysypka": {
-                    "weight": 1,
+                    "weight": 2,
                     "properties": {
                         "miejsce wystapienia": {
                             "reference_values": [
