@@ -59,6 +59,7 @@ class Engine:
             )
             symptoms.sort(key=lambda x: x.weight, reverse=True)
             for symptom in symptoms:
+                # If symptom is not is session, ask about it
                 if symptom.name not in session.symptoms:
                     return (
                         self.db.definitions[symptom.name].question,
@@ -66,6 +67,11 @@ class Engine:
                         None,
                     )
 
+                # If symptom has confirmed absence, skip to the next
+                if not session.symptoms[symptom.name].present:
+                    continue
+
+                # Get the most valuable property and ask about it
                 properties = [
                     val
                     for val in self.db.diseases[most_probable_disease.name]
@@ -86,7 +92,8 @@ class Engine:
                     picked_property_name,
                 )
 
-        return "Wystapil blad, sprobuje pozniej"
+        # Function "finished" should prevent this step to be ever taken
+        return "Twojej choroby nie ma w naszej bazie danych, przepraszamy", None, None
 
     def calculate_symptom_score(
         self, session: Session, symptom: SymptomReference
@@ -141,7 +148,11 @@ class Engine:
             final_score_sum: float = 0.0
             for disease_symptom in self.db.diseases[d.name].symptoms.values():
                 weights_sum += disease_symptom.weight
-                if disease_symptom.name not in session.symptoms:
+                # If symptom not in session or it has confirmed absence, score goes down
+                if (
+                    disease_symptom.name not in session.symptoms
+                    or not session.symptoms[disease_symptom.name].present
+                ):
                     continue
 
                 test_score_property, final_score_property = (

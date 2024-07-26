@@ -157,6 +157,7 @@ class SymptomReference(BaseSymptom):
 
 
 class SymptomExtracted(BaseSymptom):
+    present: bool = True
     properties: dict[str, PropertyExtracted] = {}
 
     @staticmethod

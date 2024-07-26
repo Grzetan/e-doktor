@@ -74,8 +74,10 @@ class Extractor:
             return
 
         if property_in_q is None:
-            if SymptomExtracted.add(response):
-                session.symptoms[symptom_in_q] = SymptomExtracted(name=symptom_in_q)
+            # Always add symptom to session, only the flag "present" is depandant on user's answear
+            session.symptoms[symptom_in_q] = SymptomExtracted(
+                name=symptom_in_q, present=SymptomExtracted.add(response)
+            )
             return
 
         property_def: PropertyDef = self.db.definitions[symptom_in_q].properties[
