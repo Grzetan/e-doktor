@@ -10,17 +10,20 @@ engine: Engine = Engine(db)
 
 session: Session = Session(db)
 
-engine.update_disease_probability(session)
+# engine.update_disease_probability(session)
 
 
-print(session.disease_ranking)
+# print(session.disease_ranking)
 
-q = engine.get_question(session)
-print(q)
-# while not engine.finished(session):
-#     print(engine.get_question(session))
+# q = engine.get_question(session)
+# print(q)
+while not engine.finished(session):
+    q, symptom_in_q, property_in_q = engine.get_question(session)
+    print("Question:", q)
 
-#     res: str = input()
+    res: str = input()
 
-#     extractor.extract_symptoms(res, session)
-#     engine.update_disease_probability(session)
+    extractor.extract(res, symptom_in_q, property_in_q, session)
+    print(session.symptoms)
+
+    engine.update_disease_probability(session)

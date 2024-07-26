@@ -38,25 +38,27 @@ class Engine:
     def finished(self, session: Session) -> bool:
         return session.disease_ranking[0].final_score > self.PROBABILITY_THRESHOLD
 
-    def get_question(self, session: Session) -> str:
+    def get_question(self, session: Session) -> tuple[str, str | None, str | None]:
         """
         This method calculates the most weighted and not confirmed symptom/property of the first disease in ranking and return a question about it
+        Tuple of (1,2,3) is retured where
+        1 - question
+        2 - symptom name that the question referes to
+        3 - property name that the question refers to
 
         TODO Questions should be asked by LLM, for know we use hardcoded questions
         """
 
         if session.disease_ranking[0].test_score == 0:
-            return "Czesc, podaj swoje objawy"
+            return "Czesc, podaj swoje objawy", None, None
 
-        # TODO for [0] disease in ranking, sort symptoms by weight and loop. If symptom not in session,
-        # ask about it. If all symptoms in session, do the same with properties.
         first_disease: str = session.disease_ranking[0].name
 
         symptoms = list(self.db.diseases[first_disease].symptoms.values())
         symptoms.sort(key=lambda x: x.weight, reverse=True)
         for symptom in symptoms:
             if symptom.name not in session.symptoms:
-                return self.db.definitions[symptom.name].question
+                return self.db.definitions[symptom.name].question, symptom.name, None
 
             properties = [
                 val
@@ -69,9 +71,16 @@ class Engine:
             if len(properties) == 0:
                 continue
 
-            return properties[0].name
+            picked_property_name: str = properties[0].name
+            return (
+                self.db.definitions[symptom.name]
+                .properties[picked_property_name]
+                .question,
+                symptom.name,
+                picked_property_name,
+            )
 
-        return "TEST"
+        return "Wystapil blad, sprobuje pozniej"
 
     def calculate_symptom_score(
         self, session: Session, symptom: SymptomReference
@@ -90,7 +99,7 @@ class Engine:
             user_property: dict[str, PropertyExtracted] = session.symptoms[
                 symptom.name
             ].properties
-            # If property not defined, classify it as positive to then ask about it
+
             if p in user_property:
                 multiplier = (
                     1 if symptom.properties[p].check_value(user_property[p]) else 0
@@ -140,3 +149,4 @@ class Engine:
             d.final_score = final_score_sum / weights_sum
 
         session.disease_ranking.sort(key=lambda x: x.test_score, reverse=True)
+        print(session.disease_ranking)

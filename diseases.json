@@ -8,13 +8,16 @@
                         "czerwony",
                         "bialy",
                         "rozowy"
-                    ]
+                    ],
+                    "question": "Jakiego koloru jest twoje gardlo?"
                 },
                 "ropa": {
-                    "type": "bool"
+                    "type": "bool",
+                    "question": "Czy masz rope w gardle?"
                 },
                 "powiekszenie wiezlow chlonnych": {
-                    "type": "bool"
+                    "type": "bool",
+                    "question": "Czy masz powiekszone wiezly chlonne?"
                 }
             },
             "question": "Czy boli cie gardlo?"
@@ -22,7 +25,8 @@
         "goraczka": {
             "properties": {
                 "wysokosc": {
-                    "type": "number"
+                    "type": "number",
+                    "question": "Ile masz stopni goraczki?"
                 }
             },
             "question": "Czy masz goraczke?"
@@ -34,7 +38,8 @@
                     "options": [
                         "czerwony",
                         "bialy"
-                    ]
+                    ],
+                    "question": "Jakiego koloru masz wysypke?"
                 },
                 "miejsce wystapienia": {
                     "type": "multiple_select",
@@ -43,7 +48,8 @@
                         "nogi",
                         "brzuch",
                         "plecy"
-                    ]
+                    ],
+                    "question": "Na jakich czesciach ciała masz wysypke?"
                 }
             },
             "question": "Czy masz wysypke?"
@@ -120,7 +126,7 @@
                             "reference_values": [
                                 "czerwony"
                             ],
-                            "weight": 1
+                            "weight": 2
                         }
                     }
                 }

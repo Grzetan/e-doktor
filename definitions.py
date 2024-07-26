@@ -1,56 +1,97 @@
 from pydantic import BaseModel
 
 
-class PropertyDef(BaseModel):
+class BaseProperty(BaseModel):
     """
-    PropertyDef stands for Property definition.
-    It's a structure used to parse symptoms and their's properties from db
+    This class has fields which are present in all types of properties
     """
 
     name: str
     type: str
 
 
-class BoolPropertyDef(PropertyDef):
+class BaseBoolProperty(BaseProperty):
     pass
 
 
-class NumberPropertyDef(PropertyDef):
+class BaseNumberProperty(BaseProperty):
     pass
 
 
-class MultipleSelectPropertyDef(PropertyDef):
+class BaseMultipleSelectProperty(BaseProperty):
     options: list[str]
+
+
+########################################################
+
+
+class PropertyDef(BaseProperty):
+    """
+    PropertyDef stands for Property definition.
+    It's a structure used to parse symptoms and their's properties from db
+    """
+
+    question: str
+
+
+class BoolPropertyDef(PropertyDef, BaseBoolProperty):
+    pass
+
+
+class NumberPropertyDef(PropertyDef, BaseNumberProperty):
+    pass
+
+
+class MultipleSelectPropertyDef(PropertyDef, BaseMultipleSelectProperty):
+    pass
 
 
 ##############################################
 
 
-class PropertyExtracted(PropertyDef):
+class PropertyExtracted(BaseProperty):
     """
     PropertyExtracted is a structure used in session.
     Each extracted property must have a value which is filled with information from user
     """
 
-    pass
+    def extract(self, response: str) -> bool:
+        raise NotImplementedError
 
 
-class BoolPropertyExtracted(PropertyExtracted):
-    value: bool
+class BoolPropertyExtracted(PropertyExtracted, BaseBoolProperty):
+    value: bool | None = None
+
+    def extract(self, response: str) -> bool:
+        self.value = response == "tak"
+        return True
 
 
-class NumberPropertyExtracted(PropertyExtracted):
-    value: float
+class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
+    value: float | None = None
+
+    def extract(self, response: str) -> bool:
+        try:
+            self.value = float(response)
+            return True
+        except:
+            return False
 
 
-class MultipleSelectPropertyExtracted(PropertyExtracted):
-    values: list[str]
+class MultipleSelectPropertyExtracted(PropertyExtracted, BaseMultipleSelectProperty):
+    values: list[str] | None = None
+
+    def extract(self, response: str) -> bool:
+        self.values = [
+            val.strip() for val in response.split(",") if val.strip() in self.options
+        ]
+        return True
 
 
 #################################################################
 
 
-class PropertyReference(PropertyDef):
+class PropertyReference(BaseProperty):
     """
     PropertyReference is used when parsing symptoms of a given disease
     Each PropertyReference must have a reference value or range of values
@@ -72,14 +113,14 @@ class PropertyReference(PropertyDef):
         raise NotImplementedError
 
 
-class BoolPropertyReference(BoolPropertyDef, PropertyReference):
+class BoolPropertyReference(PropertyReference, BaseBoolProperty):
     reference_value: bool
 
     def check_value(self, property: BoolPropertyExtracted) -> bool:
         return self.reference_value == property.value
 
 
-class NumberPropertyReference(NumberPropertyDef, PropertyReference):
+class NumberPropertyReference(PropertyReference, BaseNumberProperty):
     value_min: float = float("-inf")
     value_max: float = float("inf")
 
@@ -87,10 +128,14 @@ class NumberPropertyReference(NumberPropertyDef, PropertyReference):
         return property.value < self.value_max and property.value > self.value_min
 
 
-class MultipleSelectPropertyReference(MultipleSelectPropertyDef, PropertyReference):
+class MultipleSelectPropertyReference(PropertyReference, BaseMultipleSelectProperty):
     reference_values: list[str]
 
     def check_value(self, property: MultipleSelectPropertyExtracted) -> bool:
+        print(property.values)
+        if property.values is None or len(property.values) == 0:
+            return False
+
         return set(property.values).issubset(set(self.reference_values))
 
 
@@ -113,6 +158,13 @@ class SymptomReference(BaseSymptom):
 
 class SymptomExtracted(BaseSymptom):
     properties: dict[str, PropertyExtracted] = {}
+
+    @staticmethod
+    def add(response: str) -> bool:
+        return response == "tak"
+
+
+############################################
 
 
 class Disease(BaseModel):

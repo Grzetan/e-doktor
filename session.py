@@ -16,25 +16,25 @@ class DiseaseRankingItem(BaseModel):
 class Session:
     def __init__(self, db: DiseaseDB):
         self.symptoms: dict[str, SymptomExtracted] = {
-            "goraczka": SymptomExtracted(
-                name="goraczka",
-                properties={
-                    "wysokosc": NumberPropertyExtracted(
-                        type="number", name="wysokosc", value=40
-                    )
-                },
-            ),
-            "wysypka": SymptomExtracted(
-                name="wysypka",
-                properties={
-                    "miejsce wystapienia": MultipleSelectPropertyExtracted(
-                        name="miejsce wystapienia",
-                        type="multiple_select",
-                        values=["rece"],
-                    )
-                },
-            ),
-            "bol gardla": SymptomExtracted(name="bol gardla"),
+            # "goraczka": SymptomExtracted(
+            #     name="goraczka",
+            #     properties={
+            #         "wysokosc": NumberPropertyExtracted(
+            #             type="number", name="wysokosc", value=40
+            #         )
+            #     },
+            # ),
+            # "wysypka": SymptomExtracted(
+            #     name="wysypka",
+            #     properties={
+            #         # "miejsce wystapienia": MultipleSelectPropertyExtracted(
+            #         #     name="miejsce wystapienia",
+            #         #     type="multiple_select",
+            #         #     values=["rece"],
+            #         # )
+            #     },
+            # ),
+            # "bol gardla": SymptomExtracted(name="bol gardla"),
         }
         self.disease_ranking: list[DiseaseRankingItem] = [
             DiseaseRankingItem(name=item) for item in db.diseases.keys()
