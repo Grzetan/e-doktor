@@ -33,17 +33,39 @@ class PropertyDef(BaseProperty):
 
     question: str
 
+    def get_structure(self):
+        """
+        Structure that is passed to LLM as it know in what format to return extracted property
+        """
+        raise NotImplementedError
+
 
 class BoolPropertyDef(PropertyDef, BaseBoolProperty):
-    pass
+    def get_structure(self):
+        return {
+            "name": self.name,
+            "value": "true / false",
+            "comment": "Pole value jest typu bool.",
+        }
 
 
 class NumberPropertyDef(PropertyDef, BaseNumberProperty):
-    pass
+    def get_structure(self):
+        return {
+            "name": self.name,
+            "value": 0,
+            "comment": "Pole value jest typu number",
+        }
 
 
 class MultipleSelectPropertyDef(PropertyDef, BaseMultipleSelectProperty):
-    pass
+    def get_structure(self):
+        return {
+            "name": self.name,
+            "options": self.options,
+            "values": [],
+            "comment": "Pole values jest typu array, każdy element musi sie zawierać w options",
+        }
 
 
 ##############################################
@@ -154,6 +176,18 @@ class BaseSymptom(BaseModel):
 class SymptomDef(BaseSymptom):
     properties: dict[str, PropertyDef] = {}
     question: str
+
+    def get_structure(self) -> tuple[str, dict]:
+        return (
+            self.name,
+            {
+                "name": self.name,
+                "properties": {
+                    item.get_structure()["name"]: item.get_structure()
+                    for item in self.properties.values()
+                },
+            },
+        )
 
 
 class SymptomReference(BaseSymptom):

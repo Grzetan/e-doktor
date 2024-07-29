@@ -2,6 +2,8 @@ from langchain_openai import ChatOpenAI
 from typing import List
 from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
+from langchain_core.output_parsers import JsonOutputParser
+from langchain_core.exceptions import OutputParserException
 from dotenv import load_dotenv
 import os
 from db import DiseaseDB
@@ -10,8 +12,10 @@ from definitions import (
     SymptomExtracted,
     PropertyExtracted,
     PropertyDef,
+    SymptomDef,
     property_extraction_types,
 )
+import json
 
 load_dotenv()
 
@@ -25,7 +29,36 @@ class Extractor:
             openai_api_key=os.environ.get("OPENAI_API_KEY"),
         )
 
-        template = """
+        advanced_symptom_template = """
+        Jesteś asystenem który spisuje objawy pacjenta oraz jego właściwości do bazy danych, wyciągnij objawy z odpowiedzi użytkownika.
+        Każy objaw ma swoje właściwości, jeśli użytkownik wspomniał o którejs z nich, dodaj ją do pola "properties" danego objawu.
+
+        Lista objawów wraz z ich właściwościami:
+        {symptoms}
+
+        Odpowiedź użytkownika:
+        {query}
+
+        Jeśli o jakimś objawie nie ma mowy w odpowiedzi, nie dodawaj go do swojej odpowiedzi
+        Każda właściwość posiada pole "comment" które zawiera opis danej właściwosci.
+        Jeśli którejś z właściwosci nie ma w odpowiedzi użytkownika, nie dodawaj jej do swojej odpowiedzi.
+        Zwróc objawy i ich właściwosci w takim samym formacie JSON jak powyżej.
+        W swojej odpowiedzi pomiń pola "comment" 
+        """
+
+        advanced_symptom_prompt = PromptTemplate(
+            template=advanced_symptom_template,
+            input_variables=["query"],
+            partial_variables={
+                "symptoms": "\n".join(
+                    [f"{i}. {item}" for i, item in enumerate(db.definitions.keys())]
+                )
+            },
+        )
+
+        self.advanced_symptom_chain = advanced_symptom_prompt | llm | JsonOutputParser()
+
+        general_symptom_template = """
         Jesteś asystenem który spisuje objawy pacjęta do listy, wyciągnij objawy z odpowiedzi użytkownika.
         Objawy które zwrocisz musza zawierać sie w spisie objawów
 
@@ -35,29 +68,60 @@ class Extractor:
         Odpowiedź użytkownika:
         {query}
 
-        Zwróc tylko i wyłącznie objawy w formie [pierwszy objaw, drugi objaw]
+        Zwróc tylko i wyłącznie objawy w formie [numer pierwszego objawu, numer drugiego objawu]
         """
 
-        prompt = PromptTemplate(
-            template=template,
+        general_symptom_prompt = PromptTemplate(
+            template=general_symptom_template,
             input_variables=["query"],
             partial_variables={
-                "symptoms": ", ".join([item for item in self.db.definitions.keys()])
+                "symptoms": "\n".join(
+                    [f"{i}. {item}" for i, item in enumerate(db.definitions.keys())]
+                )
             },
         )
 
-        self.chain = prompt | llm
+        self.general_symptom_chain = general_symptom_prompt | llm
+
+    def extract_symptom_with_properties(self, response: str, symptoms: list[str]):
+        structures = {}
+        for symptom in symptoms:
+            name, structure = self.db.definitions[symptom].get_structure()
+            structures[name] = structure
+
+        structures_json = json.dumps(structures, ensure_ascii=False, indent=4)
+
+        try:
+            res: str = self.advanced_symptom_chain.invoke(
+                {"query": response, "symptoms": structures_json}
+            )
+            print(res)
+        except OutputParserException as e:
+            print(e)
+            # TODO Reask or try again to validate
 
     def extract_symptoms(self, response: str, session: Session):
-        res: str = self.chain.invoke({"query": response}).content
-        symptoms: list[str] = [
-            item.strip()
-            for item in res.replace("[", "").replace("]", "").split(",")
-            if item.strip() in self.db.definitions.keys()
-        ]
-        for s in symptoms:
-            if s not in session.symptoms:
-                session.symptoms[s] = SymptomExtracted(name=s)
+        res: str = self.general_symptom_chain.invoke({"query": response}).content
+        symptoms: list[str] = []
+        for item in res.replace("[", "").replace("]", "").split(","):
+            try:
+                item = int(item)
+                keys = list(self.db.definitions.keys())
+                if item >= len(keys):
+                    print("Skipping due to LLM")
+                    continue
+
+                symptom_name = self.db.definitions[keys[item]].name
+                if symptom_name in session.symptoms:
+                    continue
+
+                symptoms.append(symptom_name)
+                session.symptoms[symptom_name] = SymptomExtracted(name=symptom_name)
+            except ValueError:
+                print("Invalid response from general extractor LLM")
+                continue
+
+        self.extract_symptom_with_properties(response, symptoms)
 
     def extract(
         self,
