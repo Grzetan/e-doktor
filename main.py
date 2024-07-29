@@ -8,12 +8,12 @@ extractor: Extractor = Extractor(db)
 engine: Engine = Engine(db)
 session: Session = Session(db)
 
-extractor.extract(
-    "Boli mnie gardlo, pluje ropą i je czerwone, mam goraczke 38 stopni",
-    None,
-    None,
-    session,
-)
+# extractor.extract(
+#     "Boli mnie gardlo, pluje ropą i je czerwone, mam goraczke 38 stopni, wysypka grudkowana nie do zmiesienia",
+#     None,
+#     None,
+#     session,
+# )
 
 while not engine.finished(session):
     q, symptom_in_q, property_in_q = engine.get_question(session)

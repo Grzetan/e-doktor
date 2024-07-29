@@ -83,11 +83,14 @@ class Extractor:
 
         self.general_symptom_chain = general_symptom_prompt | llm
 
-    def extract_symptom_with_properties(self, response: str, symptoms: list[str]):
+    def extract_symptom_with_properties(
+        self, response: str, symptoms: list[str], session: Session
+    ):
         structures = {}
         for symptom in symptoms:
             name, structure = self.db.definitions[symptom].get_structure()
             structures[name] = structure
+            session.symptoms[name] = SymptomExtracted(name=name)
 
         structures_json = json.dumps(structures, ensure_ascii=False, indent=4)
 
@@ -96,7 +99,21 @@ class Extractor:
                 {"query": response, "symptoms": structures_json}
             )
             print(res)
-        except OutputParserException as e:
+            for symptom in res:
+                for property in res[symptom]["properties"]:
+                    property_def: PropertyDef = self.db.definitions[symptom].properties[
+                        property
+                    ]
+                    session.symptoms[symptom].properties[
+                        property
+                    ] = property_extraction_types[
+                        property_def.type
+                    ].create_from_definition(
+                        property_def, res[symptom]["properties"][property]
+                    )
+
+            print(session.symptoms)
+        except Exception as e:
             print(e)
             # TODO Reask or try again to validate
 
@@ -116,12 +133,11 @@ class Extractor:
                     continue
 
                 symptoms.append(symptom_name)
-                session.symptoms[symptom_name] = SymptomExtracted(name=symptom_name)
             except ValueError:
                 print("Invalid response from general extractor LLM")
                 continue
 
-        self.extract_symptom_with_properties(response, symptoms)
+        self.extract_symptom_with_properties(response, symptoms, session)
 
     def extract(
         self,

@@ -80,6 +80,10 @@ class PropertyExtracted(BaseProperty):
     def extract(self, response: str) -> bool:
         raise NotImplementedError
 
+    @classmethod
+    def create_from_definition(self, definition: PropertyDef, output: dict):
+        raise NotImplementedError
+
 
 class BoolPropertyExtracted(PropertyExtracted, BaseBoolProperty):
     value: bool | None = None
@@ -87,6 +91,12 @@ class BoolPropertyExtracted(PropertyExtracted, BaseBoolProperty):
     def extract(self, response: str) -> bool:
         self.value = response == "tak"
         return True
+
+    @classmethod
+    def create_from_definition(self, definition: BoolPropertyDef, output: dict):
+        return BoolPropertyExtracted(
+            name=definition.name, type=definition.type, value=output["value"]
+        )
 
 
 class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
@@ -99,6 +109,12 @@ class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
         except:
             return False
 
+    @classmethod
+    def create_from_definition(self, definition: NumberPropertyDef, output: dict):
+        return NumberPropertyExtracted(
+            name=definition.name, type=definition.type, value=output["value"]
+        )
+
 
 class MultipleSelectPropertyExtracted(PropertyExtracted, BaseMultipleSelectProperty):
     values: list[str] | None = None
@@ -108,6 +124,17 @@ class MultipleSelectPropertyExtracted(PropertyExtracted, BaseMultipleSelectPrope
             val.strip() for val in response.split(",") if val.strip() in self.options
         ]
         return True
+
+    @classmethod
+    def create_from_definition(
+        self, definition: MultipleSelectPropertyDef, output: dict
+    ):
+        return MultipleSelectPropertyExtracted(
+            name=definition.name,
+            type=definition.type,
+            options=definition.options,
+            values=output["values"],
+        )
 
 
 #################################################################
