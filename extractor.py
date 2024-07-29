@@ -51,9 +51,9 @@ class Extractor:
     def extract_symptoms(self, response: str, session: Session):
         res: str = self.chain.invoke({"query": response}).content
         symptoms: list[str] = [
-            item
+            item.strip()
             for item in res.replace("[", "").replace("]", "").split(",")
-            if item in self.db.definitions.keys()
+            if item.strip() in self.db.definitions.keys()
         ]
         for s in symptoms:
             if s not in session.symptoms:

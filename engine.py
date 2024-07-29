@@ -150,6 +150,9 @@ class Engine:
             else:
                 test_score_sum += symptom.properties[p].weight
 
+        if weights_sum == 0:
+            return (1, 1)
+
         return (test_score_sum / weights_sum, final_score_sum / weights_sum)
 
     def update_disease_probability(self, session: Session):

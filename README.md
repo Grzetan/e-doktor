@@ -30,7 +30,7 @@ W twojej odpowiedzi muszą znajesc sie dwie sekcje w formacie JSON
         },
         "question": "Czy boli cie gardlo?"
     },
-    "goraczka": {
+    "gorączka": {
         "properties": {
             "wysokosc": {
                 "type": "number",
@@ -62,7 +62,7 @@ W twojej odpowiedzi muszą znajesc sie dwie sekcje w formacie JSON
                     }
                 }
             },
-            "goraczka": {
+            "gorączka": {
                 "weight": 1,
                 "properties": {
                     "wysokosc": {

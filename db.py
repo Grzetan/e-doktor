@@ -11,7 +11,7 @@ import json
 
 
 class DiseaseDB:
-    def __init__(self, file: str = "./diseases.json"):
+    def __init__(self, file: str = "./db.json"):
         with open(file, "r") as f:
             content = json.loads(f.read())
 

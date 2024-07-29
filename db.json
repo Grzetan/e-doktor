@@ -1,0 +1,598 @@
+{
+    "symptoms": {
+        "bol gardla": {
+            "properties": {
+                "kolor": {
+                    "type": "multiple_select",
+                    "options": [
+                        "czerwony",
+                        "bialy",
+                        "rozowy"
+                    ],
+                    "question": "Jakiego koloru jest twoje gardlo?"
+                },
+                "ropa": {
+                    "type": "bool",
+                    "question": "Czy masz rope w gardle?"
+                },
+                "powiekszenie wezlow chlonnych": {
+                    "type": "bool",
+                    "question": "Czy masz powiekszone wezly chlonne?"
+                },
+                "bol podczas mowienia": {
+                    "type": "bool",
+                    "question": "Czy odczuwasz bol podczas mowienia?"
+                },
+                "chrypka": {
+                    "type": "bool",
+                    "question": "Czy masz chrypke?"
+                }
+            },
+            "question": "Czy boli cie gardlo?"
+        },
+        "gorączka": {
+            "properties": {
+                "wysokosc": {
+                    "type": "number",
+                    "question": "Ile masz stopni goraczki?"
+                }
+            },
+            "question": "Czy masz goraczke?"
+        },
+        "zmeczenie": {
+            "properties": {},
+            "question": "Czy czujesz sie zmeczony?"
+        },
+        "utrata smaku": {
+            "properties": {},
+            "question": "Czy straciłeś/aś smak?"
+        },
+        "utrata węchu": {
+            "properties": {},
+            "question": "Czy straciłeś/aś węch?"
+        },
+        "wysypka": {
+            "properties": {
+                "typ": {
+                    "type": "multiple_select",
+                    "options": [
+                        "plamkowa",
+                        "grudkowa"
+                    ],
+                    "question": "Jakiego typu jest wysypka?"
+                },
+                "rozpoczecie": {
+                    "type": "number",
+                    "question": "Ile dni temu zaczeła sie wysypka?"
+                },
+                "lokalizacja": {
+                    "type": "multiple_select",
+                    "options": [
+                        "twarz",
+                        "tułów",
+                        "ramiona",
+                        "nogi"
+                    ],
+                    "question": "Gdzie masz wysypke?"
+                }
+            },
+            "question": "Czy masz wysypke?"
+        },
+        "duszność": {
+            "properties": {},
+            "question": "Czy odczuwasz duszność?"
+        },
+        "kaszel": {
+            "properties": {
+                "rodzaj": {
+                    "type": "multiple_select",
+                    "options": [
+                        "suchy",
+                        "mokry"
+                    ],
+                    "question": "Jakiego rodzaju jest twój kaszel?"
+                },
+                "czas trwania": {
+                    "type": "number",
+                    "question": "Jak długo masz kaszel (w dniach)?"
+                }
+            },
+            "question": "Czy masz kaszel?"
+        },
+        "sapanie": {
+            "properties": {},
+            "question": "Czy słyszysz sapanie podczas oddychania?"
+        },
+        "uczucie ściskania w klatce piersiowej": {
+            "properties": {},
+            "question": "Czy odczuwasz ściskanie w klatce piersiowej?"
+        },
+        "bol glowy": {
+            "properties": {},
+            "question": "Czy boli cie glowa?"
+        },
+        "dreszcze": {
+            "properties": {},
+            "question": "Czy masz dreszcze?"
+        },
+        "ból w klatce piersiowej": {
+            "properties": {},
+            "question": "Czy odczuwasz ból w klatce piersiowej?"
+        },
+        "zapalenie spojowek": {
+            "properties": {},
+            "question": "Czy masz zapalenie spojowek?"
+        },
+        "katar": {
+            "properties": {},
+            "question": "Czy masz katar?"
+        },
+        "plamki Koplika": {
+            "properties": {},
+            "question": "Czy masz szarobiałe liczne grudki na błonie śluzowej policzków?"
+        }
+    },
+    "diseases": {
+        "grypa": {
+            "symptoms": {
+                "bol gardla": {
+                    "weight": 2,
+                    "properties": {
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony"
+                            ],
+                            "weight": 1
+                        },
+                        "ropa": {
+                            "reference_value": false,
+                            "weight": 1
+                        }
+                    }
+                },
+                "gorączka": {
+                    "weight": 3,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 2,
+                            "value_min": 38,
+                            "value_max": 40
+                        }
+                    }
+                },
+                "kaszel": {
+                    "weight": 2,
+                    "properties": {
+                        "rodzaj": {
+                            "reference_values": [
+                                "mokry"
+                            ],
+                            "weight": 1
+                        }
+                    }
+                },
+                "zmeczenie": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "dreszcze": {
+                    "weight": 1,
+                    "properties": {}
+                }
+            }
+        },
+        "zapalenie krtani": {
+            "symptoms": {
+                "bol gardla": {
+                    "weight": 3,
+                    "properties": {
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony"
+                            ],
+                            "weight": 1
+                        },
+                        "ropa": {
+                            "reference_value": false,
+                            "weight": 1
+                        },
+                        "powiekszenie wezlow chlonnych": {
+                            "reference_value": false,
+                            "weight": 1
+                        },
+                        "bol podczas mowienia": {
+                            "reference_value": true,
+                            "weight": 1
+                        },
+                        "chrypka": {
+                            "reference_value": true,
+                            "weight": 1
+                        }
+                    }
+                },
+                "kaszel": {
+                    "weight": 2,
+                    "properties": {
+                        "rodzaj": {
+                            "reference_values": [
+                                "suchy"
+                            ],
+                            "weight": 1
+                        }
+                    }
+                },
+                "gorączka": {
+                    "weight": 1,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 1,
+                            "value_min": 37,
+                            "value_max": 39
+                        }
+                    }
+                }
+            }
+        },
+        "covid": {
+            "symptoms": {
+                "kaszel": {
+                    "weight": 3,
+                    "properties": {
+                        "rodzaj": {
+                            "reference_values": [
+                                "suchy"
+                            ],
+                            "weight": 2
+                        }
+                    }
+                },
+                "gorączka": {
+                    "weight": 3,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 2,
+                            "value_min": 38,
+                            "value_max": 41
+                        }
+                    }
+                },
+                "duszność": {
+                    "weight": 3,
+                    "properties": {}
+                },
+                "zmeczenie": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "utrata smaku": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "utrata węchu": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "bol głowy": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "bol gardla": {
+                    "weight": 2,
+                    "properties": {
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony"
+                            ],
+                            "weight": 1
+                        },
+                        "ropa": {
+                            "reference_value": false,
+                            "weight": 1
+                        },
+                        "powiekszenie wezlow chlonnych": {
+                            "reference_value": false,
+                            "weight": 1
+                        }
+                    }
+                }
+            }
+        },
+        "mononukleoza": {
+            "symptoms": {
+                "bol gardla": {
+                    "weight": 3,
+                    "properties": {
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony",
+                                "bialy"
+                            ],
+                            "weight": 1
+                        },
+                        "powiekszenie wezlow chlonnych": {
+                            "reference_value": true,
+                            "weight": 2
+                        }
+                    }
+                },
+                "gorączka": {
+                    "weight": 2,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 1,
+                            "value_min": 38,
+                            "value_max": 40
+                        }
+                    }
+                },
+                "zmeczenie": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "wysypka": {
+                    "weight": 1,
+                    "properties": {
+                        "typ": {
+                            "reference_values": [
+                                "plamkowa",
+                                "grudkowa"
+                            ],
+                            "weight": 1
+                        }
+                    }
+                }
+            }
+        },
+        "astma": {
+            "symptoms": {
+                "duszność": {
+                    "weight": 3,
+                    "properties": {}
+                },
+                "kaszel": {
+                    "weight": 2,
+                    "properties": {
+                        "rodzaj": {
+                            "reference_values": [
+                                "suchy",
+                                "mokry"
+                            ],
+                            "weight": 1
+                        }
+                    }
+                },
+                "sapanie": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "uczucie ściskania w klatce piersiowej": {
+                    "weight": 2,
+                    "properties": {}
+                }
+            }
+        },
+        "angina": {
+            "symptoms": {
+                "bol gardla": {
+                    "weight": 3,
+                    "properties": {
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony"
+                            ],
+                            "weight": 1
+                        },
+                        "ropa": {
+                            "reference_value": true,
+                            "weight": 3
+                        },
+                        "powiekszenie wezlow chlonnych": {
+                            "reference_value": true,
+                            "weight": 2
+                        }
+                    }
+                },
+                "gorączka": {
+                    "weight": 2,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 1,
+                            "value_min": 37,
+                            "value_max": 39
+                        }
+                    }
+                },
+                "bol glowy": {
+                    "weight": 1,
+                    "properties": {}
+                },
+                "dreszcze": {
+                    "weight": 1,
+                    "properties": {}
+                }
+            }
+        },
+        "zapalenie pluc": {
+            "symptoms": {
+                "gorączka": {
+                    "weight": 3,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 2,
+                            "value_min": 38,
+                            "value_max": 40
+                        }
+                    }
+                },
+                "duszność": {
+                    "weight": 3,
+                    "properties": {}
+                },
+                "kaszel": {
+                    "weight": 3,
+                    "properties": {
+                        "rodzaj": {
+                            "reference_values": [
+                                "suchy",
+                                "mokry"
+                            ],
+                            "weight": 1
+                        }
+                    }
+                },
+                "ból w klatce piersiowej": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "zmeczenie": {
+                    "weight": 1,
+                    "properties": {}
+                }
+            }
+        },
+        "odra": {
+            "symptoms": {
+                "gorączka": {
+                    "weight": 3,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 2,
+                            "value_min": 38,
+                            "value_max": 40
+                        }
+                    }
+                },
+                "wysypka": {
+                    "weight": 3,
+                    "properties": {
+                        "rozpoczecie": {
+                            "weight": 1,
+                            "value_min": 3
+                        },
+                        "lokalizacja": {
+                            "reference_values": [
+                                "twarz",
+                                "tułów",
+                                "ramiona",
+                                "nogi"
+                            ],
+                            "weight": 1
+                        }
+                    }
+                },
+                "kaszel": {
+                    "weight": 2,
+                    "properties": {
+                        "rodzaj": {
+                            "reference_values": [
+                                "suchy"
+                            ],
+                            "weight": 1
+                        }
+                    }
+                },
+                "zapalenie spojowek": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "katar": {
+                    "weight": 1,
+                    "properties": {}
+                },
+                "plamki Koplika": {
+                    "weight": 3,
+                    "properties": {}
+                }
+            }
+        },
+        "zapalenie oskrzeli": {
+            "symptoms": {
+                "gorączka": {
+                    "weight": 2,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 1,
+                            "value_min": 37,
+                            "value_max": 39
+                        }
+                    }
+                },
+                "kaszel": {
+                    "weight": 3,
+                    "properties": {
+                        "rodzaj": {
+                            "reference_values": [
+                                "suchy",
+                                "mokry"
+                            ],
+                            "weight": 2
+                        },
+                        "czas trwania": {
+                            "weight": 1,
+                            "value_min": 5,
+                            "value_max": 14
+                        }
+                    }
+                },
+                "duszność": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "ból w klatce piersiowej": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "zmeczenie": {
+                    "weight": 1,
+                    "properties": {}
+                }
+            }
+        },
+        "ospa": {
+            "symptoms": {
+                "gorączka": {
+                    "weight": 3,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 2,
+                            "value_min": 38,
+                            "value_max": 40
+                        }
+                    }
+                },
+                "wysypka": {
+                    "weight": 3,
+                    "properties": {
+                        "typ": {
+                            "reference_values": [
+                                "plamkowa"
+                            ],
+                            "weight": 2
+                        },
+                        "lokalizacja": {
+                            "reference_values": [
+                                "twarz",
+                                "tułów",
+                                "ramiona",
+                                "nogi"
+                            ],
+                            "weight": 1
+                        }
+                    }
+                },
+                "bol glowy": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "zmeczenie": {
+                    "weight": 2,
+                    "properties": {}
+                },
+                "dreszcze": {
+                    "weight": 1,
+                    "properties": {}
+                }
+            }
+        }
+    }
+}
