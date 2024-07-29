@@ -53,7 +53,7 @@ class NumberPropertyDef(PropertyDef, BaseNumberProperty):
     def get_structure(self):
         return {
             "name": self.name,
-            "value": 0,
+            "value": "",
             "comment": "Pole value jest typu number",
         }
 

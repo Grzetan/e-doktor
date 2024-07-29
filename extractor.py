@@ -36,6 +36,9 @@ class Extractor:
         Lista objawów wraz z ich właściwościami:
         {symptoms}
 
+        Pytanie:
+        {question}
+
         Odpowiedź użytkownika:
         {query}
 
@@ -43,7 +46,8 @@ class Extractor:
         Każda właściwość posiada pole "comment" które zawiera opis danej właściwosci.
         Jeśli którejś z właściwosci nie ma w odpowiedzi użytkownika, nie dodawaj jej do swojej odpowiedzi.
         Zwróc objawy i ich właściwosci w takim samym formacie JSON jak powyżej.
-        W swojej odpowiedzi pomiń pola "comment" 
+        W swojej odpowiedzi pomiń pola "comment"
+        Jeśli odpowiedz użytkownika mowi ze nie ma objawu o którym jest pytanie, odpowiedz JSONem "null"
         """
 
         advanced_symptom_prompt = PromptTemplate(
@@ -84,7 +88,7 @@ class Extractor:
         self.general_symptom_chain = general_symptom_prompt | llm
 
     def extract_symptom_with_properties(
-        self, response: str, symptoms: list[str], session: Session
+        self, response: str, symptoms: list[str], question: str, session: Session
     ):
         structures = {}
         for symptom in symptoms:
@@ -96,9 +100,14 @@ class Extractor:
 
         try:
             res: str = self.advanced_symptom_chain.invoke(
-                {"query": response, "symptoms": structures_json}
+                {"query": response, "symptoms": structures_json, "question": question}
             )
-            print(res)
+
+            # Always add symptom to session, only the flag "present" is depandant on user's answea
+            for s in symptoms:
+                session.symptoms[s] = SymptomExtracted(
+                    name=s, present=False if res is None else True
+                )
             for symptom in res:
                 for property in res[symptom]["properties"]:
                     property_def: PropertyDef = self.db.definitions[symptom].properties[
@@ -111,13 +120,11 @@ class Extractor:
                     ].create_from_definition(
                         property_def, res[symptom]["properties"][property]
                     )
-
-            print(session.symptoms)
         except Exception as e:
             print(e)
             # TODO Reask or try again to validate
 
-    def extract_symptoms(self, response: str, session: Session):
+    def extract_symptoms(self, response: str, question: str, session: Session):
         res: str = self.general_symptom_chain.invoke({"query": response}).content
         symptoms: list[str] = []
         for item in res.replace("[", "").replace("]", "").split(","):
@@ -137,23 +144,23 @@ class Extractor:
                 print("Invalid response from general extractor LLM")
                 continue
 
-        self.extract_symptom_with_properties(response, symptoms, session)
+        self.extract_symptom_with_properties(response, symptoms, question, session)
 
     def extract(
         self,
         response: str,
         symptom_in_q: str | None,
         property_in_q: str | None,
+        question: str,
         session: Session,
     ) -> None:
         if symptom_in_q is None:
-            self.extract_symptoms(response, session)
+            self.extract_symptoms(response, question, session)
             return
 
         if property_in_q is None:
-            # Always add symptom to session, only the flag "present" is depandant on user's answear
-            session.symptoms[symptom_in_q] = SymptomExtracted(
-                name=symptom_in_q, present=SymptomExtracted.add(response)
+            self.extract_symptom_with_properties(
+                response, [symptom_in_q], question, session
             )
             return
 

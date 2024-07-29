@@ -21,7 +21,7 @@ while not engine.finished(session):
 
     res: str = input()
 
-    extractor.extract(res, symptom_in_q, property_in_q, session)
+    extractor.extract(res, symptom_in_q, property_in_q, q, session)
     print(session.symptoms)
 
     engine.update_disease_probability(session)
