@@ -23,7 +23,7 @@ load_dotenv()
 class Extractor:
     def __init__(self, db: DiseaseDB):
         self.db: DiseaseDB = db
-        llm: ChatOpenAI = ChatOpenAI(
+        self.llm: ChatOpenAI = ChatOpenAI(
             temperature=0,
             model="gpt-4o-mini",
             openai_api_key=os.environ.get("OPENAI_API_KEY"),
@@ -60,7 +60,9 @@ class Extractor:
             },
         )
 
-        self.advanced_symptom_chain = advanced_symptom_prompt | llm | JsonOutputParser()
+        self.advanced_symptom_chain = (
+            advanced_symptom_prompt | self.llm | JsonOutputParser()
+        )
 
         general_symptom_template = """
         Jesteś asystenem który spisuje objawy pacjęta do listy, wyciągnij objawy z odpowiedzi użytkownika.
@@ -85,7 +87,7 @@ class Extractor:
             },
         )
 
-        self.general_symptom_chain = general_symptom_prompt | llm
+        self.general_symptom_chain = general_symptom_prompt | self.llm
 
     def extract_symptom_with_properties(
         self, response: str, symptoms: list[str], question: str, session: Session
@@ -172,9 +174,11 @@ class Extractor:
         )
         session.symptoms[symptom_in_q].properties[property_in_q] = property
 
-        if (
-            not session.symptoms[symptom_in_q]
-            .properties[property_in_q]
-            .extract(response)
-        ):
-            print("Didnt understand sorry")
+        try:
+            session.symptoms[symptom_in_q].properties[property_in_q].extract(
+                response,
+                self.db.definitions[symptom_in_q].properties[property_in_q].question,
+                self.llm,
+            )
+        except Exception as e:
+            print(e)

@@ -1,4 +1,7 @@
 from pydantic import BaseModel
+from langchain_core.prompts import PromptTemplate
+from langchain_core.language_models.chat_models import BaseChatModel
+from langchain_core.runnables import RunnableSequence
 
 
 class BaseProperty(BaseModel):
@@ -77,7 +80,7 @@ class PropertyExtracted(BaseProperty):
     Each extracted property must have a value which is filled with information from user
     """
 
-    def extract(self, response: str) -> bool:
+    def extract(self, response: str, question: str, llm: BaseChatModel):
         raise NotImplementedError
 
     @classmethod
@@ -88,9 +91,29 @@ class PropertyExtracted(BaseProperty):
 class BoolPropertyExtracted(PropertyExtracted, BaseBoolProperty):
     value: bool | None = None
 
-    def extract(self, response: str) -> bool:
-        self.value = response == "tak"
-        return True
+    def extract(self, response: str, question: str, llm: BaseChatModel):
+        prompt: str = """
+        Jesteś asystentem który spisuje informacje o objawach użytkownika.
+                
+        Pytanie:
+        {question}
+
+        Odpowiedz:
+        {answear}
+
+        Jeśli użytkownik ma to o czym jest pytanie zwróc "YES", jeśli nie ma zwróc "NO".
+        Jeśli użytkownik wogóle nie odniósł się do pytania, zwróć "ERROR".
+        """
+        prompt = PromptTemplate.from_template(prompt)
+        chain: RunnableSequence = prompt | llm
+        llm_res: str = chain.invoke({"question": question, "answear": response}).content
+
+        if llm_res == "YES":
+            self.value = True
+        elif llm_res == "NO":
+            self.value = False
+        else:
+            raise ValueError("Invalid response returned by LLM")
 
     @classmethod
     def create_from_definition(self, definition: BoolPropertyDef, output: dict):
@@ -102,12 +125,23 @@ class BoolPropertyExtracted(PropertyExtracted, BaseBoolProperty):
 class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
     value: float | None = None
 
-    def extract(self, response: str) -> bool:
-        try:
-            self.value = float(response)
-            return True
-        except:
-            return False
+    def extract(self, response: str, question: str, llm: BaseChatModel):
+        prompt: str = """
+        Jesteś asystentem który spisuje informacje o objawach użytkownika.
+        
+        Pytanie:
+        {question}
+
+        Odpowiedz:
+        {answear}
+
+        Twoim zadaniem jest zwrócenie TYLKO liczby reprezentującej odpowiedź użytkownika
+        Jeśli użytkownik wogóle nie odniósł się do pytania, zwróć "ERROR".
+        """
+        prompt = PromptTemplate.from_template(prompt)
+        chain: RunnableSequence = prompt | llm
+        llm_res: str = chain.invoke({"question": question, "answear": response}).content
+        self.value = float(llm_res)
 
     @classmethod
     def create_from_definition(self, definition: NumberPropertyDef, output: dict):
@@ -119,11 +153,41 @@ class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
 class MultipleSelectPropertyExtracted(PropertyExtracted, BaseMultipleSelectProperty):
     values: list[str] | None = None
 
-    def extract(self, response: str) -> bool:
-        self.values = [
-            val.strip() for val in response.split(",") if val.strip() in self.options
-        ]
-        return True
+    def extract(self, response: str, question: str, llm: BaseChatModel):
+        prompt: str = """
+        Jesteś asystentem który spisuje informacje o objawach użytkownika.
+        
+        Pytanie:
+        {question}
+
+        Odpowiedz:
+        {answear}
+
+        Lista opcji:
+        {options}
+
+        Twoim zadaniem jest zwrócenie indeksów TYLKO tych opcji które zgadzają sie z odpowiedzą użytkownika
+        oraz sa obecne w liście opcji.
+        Wybrane opcje zwróc w takim formacie:
+        indeks_opcji_1, indeks_opcji_2
+
+        Jeśli użytkownik wogóle nie odniósł się do pytania, zwróć "ERROR".
+        """
+        prompt = PromptTemplate.from_template(prompt)
+        chain: RunnableSequence = prompt | llm
+        options_str = "\n".join([f"{i}. {item}" for i, item in enumerate(self.options)])
+        llm_res: str = chain.invoke(
+            {"question": question, "answear": response, "options": options_str}
+        ).content
+
+        try:
+            self.values = []
+            for i in llm_res.split(","):
+                index = int(i)
+                self.values.append(self.options[index])
+        except:
+            self.values = None
+            raise ValueError("Error when parsing LLM output")
 
     @classmethod
     def create_from_definition(
