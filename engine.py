@@ -1,32 +1,13 @@
 from db import DiseaseDB
 from session import Session
 from definitions import SymptomReference, PropertyReference, PropertyExtracted, Disease
+from pydantic import BaseModel
 
-"""
-Algo for calculating most propable disease
 
-session = current symptoms with properties
-extract first symptoms from user into session
-
-while threshold not reached with any disease:
-
-    for every disease
-        for every symptom
-            symptom_score = 0 if symptom not in session
-                            else weighted avg of all properties where properties not in session = 1, only properties that are wrong = 0
-            symptom_score into weighted_avg for disease
-
-    for disease in sorted diseases by scores:
-        for symptom in sorted symptoms by weight:
-            if symptom not in session:
-                ask for symptom and continue on while
-            else:
-                ask for most weightes property that is not in session.
-                if there are non or all are in session:
-                    continue on sorted symptoms
-
-create a disease ranking based on session
-"""
+class RankedQuestion(BaseModel):
+    symptom: str | None
+    property: str | None = None
+    normalized_weight: float
 
 
 class Engine:
@@ -67,15 +48,58 @@ class Engine:
 
         return True
 
+    def compare_questions(self, current: RankedQuestion, best: RankedQuestion | None):
+        print("comparing", current, "with bast: ", best)
+        if best is None or best.normalized_weight < current.normalized_weight:
+            return current
+        else:
+            return best
+
+    def get_most_influential_question(
+        self, session: Session, symptoms: list[SymptomReference]
+    ) -> RankedQuestion | None:
+        output: RankedQuestion | None = None
+        for s in symptoms:
+            # If symptom is not is session
+            if s.name in session.symptoms:
+                # If symptom has confirmed absence, dont include it and it's properties
+                if not session.symptoms[s.name].present:
+                    continue
+
+                properties_sum_weights: int = sum(
+                    [item.weight for item in s.properties.values()]
+                )
+                for p in s.properties.values():
+                    # Skip if property already in session
+                    if p.name in session.symptoms[s.name].properties:
+                        continue
+
+                    # Calculate how much impact this property has
+                    normalized_weight: float = s.properties_weights_impact * (
+                        p.weight / float(properties_sum_weights)
+                    )
+                    current: RankedQuestion = RankedQuestion(
+                        symptom=s.name,
+                        property=p.name,
+                        normalized_weight=normalized_weight,
+                    )
+                    output = self.compare_questions(current, output)
+            else:
+                current: RankedQuestion = RankedQuestion(
+                    symptom=s.name, normalized_weight=s.weight
+                )
+                output = self.compare_questions(current, output)
+
+        return output
+
     def get_question(self, session: Session) -> tuple[str, str | None, str | None]:
         """
-        This method calculates the most weighted and not confirmed symptom/property of the first disease in ranking and return a question about it
+        This method calculates the most weighted and not confirmed symptom/property of the most probable
+        diseases in ranking and return a question about it
         Tuple of (1,2,3) is retured where
         1 - question
         2 - symptom name that the question referes to
         3 - property name that the question refers to
-
-        TODO Questions should be asked by LLM, for know we use hardcoded questions
         """
 
         if session.disease_ranking[0].test_score == 0:
@@ -85,40 +109,26 @@ class Engine:
             symptoms = list(
                 self.db.diseases[most_probable_disease.name].symptoms.values()
             )
-            symptoms.sort(key=lambda x: x.weight, reverse=True)
-            for symptom in symptoms:
-                # If symptom is not is session, ask about it
-                if symptom.name not in session.symptoms:
-                    return (
-                        self.db.definitions[symptom.name].question,
-                        symptom.name,
-                        None,
-                    )
+            most_influential_question: RankedQuestion | None = (
+                self.get_most_influential_question(session, symptoms)
+            )
+            if most_influential_question is None:
+                continue
 
-                # If symptom has confirmed absence, skip to the next
-                if not session.symptoms[symptom.name].present:
-                    continue
-
-                # Get the most valuable property and ask about it
-                properties = [
-                    val
-                    for val in self.db.diseases[most_probable_disease.name]
-                    .symptoms[symptom.name]
-                    .properties.values()
-                    if val.name not in session.symptoms[symptom.name].properties
-                ]
-                properties.sort(key=lambda x: x.weight, reverse=True)
-                if len(properties) == 0:
-                    continue
-
-                picked_property_name: str = properties[0].name
+            if most_influential_question.property is None:
                 return (
-                    self.db.definitions[symptom.name]
-                    .properties[picked_property_name]
-                    .question,
-                    symptom.name,
-                    picked_property_name,
+                    self.db.definitions[most_influential_question.symptom].question,
+                    most_influential_question.symptom,
+                    None,
                 )
+
+            return (
+                self.db.definitions[most_influential_question.symptom]
+                .properties[most_influential_question.property]
+                .question,
+                most_influential_question.symptom,
+                most_influential_question.property,
+            )
 
         # Function "finished" should prevent this step to be ever taken
         return "Twojej choroby nie ma w naszej bazie danych, przepraszamy", None, None

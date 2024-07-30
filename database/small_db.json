@@ -76,7 +76,7 @@
                 },
                 "goraczka": {
                     "weight": 1,
-                    "properties_weights_impact": 1,
+                    "properties_weights_impact": 0.3,
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
@@ -107,7 +107,7 @@
                 },
                 "goraczka": {
                     "weight": 1,
-                    "properties_weights_impact": 1,
+                    "properties_weights_impact": 0.3,
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
