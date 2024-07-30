@@ -137,6 +137,7 @@
             "symptoms": {
                 "bol gardla": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "kolor": {
                             "reference_values": [
@@ -152,6 +153,7 @@
                 },
                 "gorączka": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
@@ -162,6 +164,7 @@
                 },
                 "kaszel": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "rodzaj": {
                             "reference_values": [
@@ -173,10 +176,12 @@
                 },
                 "zmeczenie": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "dreszcze": {
                     "weight": 1,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 }
             }
@@ -185,6 +190,7 @@
             "symptoms": {
                 "bol gardla": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "kolor": {
                             "reference_values": [
@@ -212,6 +218,7 @@
                 },
                 "kaszel": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "rodzaj": {
                             "reference_values": [
@@ -223,6 +230,7 @@
                 },
                 "gorączka": {
                     "weight": 1,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
@@ -237,6 +245,7 @@
             "symptoms": {
                 "kaszel": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "rodzaj": {
                             "reference_values": [
@@ -248,6 +257,7 @@
                 },
                 "gorączka": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
@@ -258,26 +268,32 @@
                 },
                 "duszność": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "zmeczenie": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "utrata smaku": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "utrata węchu": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "bol glowy": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "bol gardla": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "kolor": {
                             "reference_values": [
@@ -301,6 +317,7 @@
             "symptoms": {
                 "bol gardla": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "kolor": {
                             "reference_values": [
@@ -317,6 +334,7 @@
                 },
                 "gorączka": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
@@ -327,10 +345,12 @@
                 },
                 "zmeczenie": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "wysypka": {
                     "weight": 1,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "typ": {
                             "reference_values": [
@@ -347,10 +367,12 @@
             "symptoms": {
                 "duszność": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "kaszel": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "rodzaj": {
                             "reference_values": [
@@ -363,10 +385,12 @@
                 },
                 "sapanie": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "uczucie ściskania w klatce piersiowej": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 }
             }
@@ -375,6 +399,7 @@
             "symptoms": {
                 "bol gardla": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "kolor": {
                             "reference_values": [
@@ -394,6 +419,7 @@
                 },
                 "gorączka": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
@@ -404,10 +430,12 @@
                 },
                 "bol glowy": {
                     "weight": 1,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "dreszcze": {
                     "weight": 1,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 }
             }
@@ -416,6 +444,7 @@
             "symptoms": {
                 "gorączka": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
@@ -426,10 +455,12 @@
                 },
                 "duszność": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "kaszel": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "rodzaj": {
                             "reference_values": [
@@ -442,10 +473,12 @@
                 },
                 "ból w klatce piersiowej": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "zmeczenie": {
                     "weight": 1,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 }
             }
@@ -454,6 +487,7 @@
             "symptoms": {
                 "gorączka": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
@@ -464,6 +498,7 @@
                 },
                 "wysypka": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "rozpoczecie": {
                             "weight": 1,
@@ -482,6 +517,7 @@
                 },
                 "kaszel": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "rodzaj": {
                             "reference_values": [
@@ -493,14 +529,17 @@
                 },
                 "zapalenie spojowek": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "katar": {
                     "weight": 1,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "plamki Koplika": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 }
             }
@@ -509,6 +548,7 @@
             "symptoms": {
                 "gorączka": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
@@ -519,6 +559,7 @@
                 },
                 "kaszel": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "rodzaj": {
                             "reference_values": [
@@ -536,14 +577,17 @@
                 },
                 "duszność": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "ból w klatce piersiowej": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "zmeczenie": {
                     "weight": 1,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 }
             }
@@ -552,6 +596,7 @@
             "symptoms": {
                 "gorączka": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
@@ -562,6 +607,7 @@
                 },
                 "wysypka": {
                     "weight": 3,
+                    "properties_weights_impact": 1,
                     "properties": {
                         "typ": {
                             "reference_values": [
@@ -582,14 +628,17 @@
                 },
                 "bol glowy": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "zmeczenie": {
                     "weight": 2,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 },
                 "dreszcze": {
                     "weight": 1,
+                    "properties_weights_impact": 1,
                     "properties": {}
                 }
             }

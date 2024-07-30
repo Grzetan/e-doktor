@@ -1,0 +1,140 @@
+{
+    "symptoms": {
+        "bol gardla": {
+            "properties": {
+                "kolor": {
+                    "type": "multiple_select",
+                    "options": [
+                        "czerwony",
+                        "bialy",
+                        "rozowy"
+                    ],
+                    "question": "Jakiego koloru jest twoje gardlo?"
+                },
+                "ropa": {
+                    "type": "bool",
+                    "question": "Czy masz rope w gardle?"
+                },
+                "powiekszenie wiezlow chlonnych": {
+                    "type": "bool",
+                    "question": "Czy masz powiekszone wiezly chlonne?"
+                }
+            },
+            "question": "Czy boli cie gardlo?"
+        },
+        "goraczka": {
+            "properties": {
+                "wysokosc": {
+                    "type": "number",
+                    "question": "Ile masz stopni goraczki?"
+                }
+            },
+            "question": "Czy masz goraczke?"
+        },
+        "wysypka": {
+            "properties": {
+                "kolor": {
+                    "type": "multiple_select",
+                    "options": [
+                        "czerwony",
+                        "bialy"
+                    ],
+                    "question": "Jakiego koloru masz wysypke?"
+                },
+                "miejsce wystapienia": {
+                    "type": "multiple_select",
+                    "options": [
+                        "rece",
+                        "nogi",
+                        "brzuch",
+                        "plecy"
+                    ],
+                    "question": "Na jakich czesciach ciała masz wysypke?"
+                }
+            },
+            "question": "Czy masz wysypke?"
+        }
+    },
+    "diseases": {
+        "angina": {
+            "symptoms": {
+                "bol gardla": {
+                    "weight": 3,
+                    "properties_weights_impact": 1,
+                    "properties": {
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony"
+                            ],
+                            "weight": 1
+                        },
+                        "ropa": {
+                            "reference_value": true,
+                            "weight": 3
+                        }
+                    }
+                },
+                "goraczka": {
+                    "weight": 1,
+                    "properties_weights_impact": 1,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 1,
+                            "value_min": 37,
+                            "value_max": 39
+                        }
+                    }
+                }
+            }
+        },
+        "mononukleoza": {
+            "symptoms": {
+                "bol gardla": {
+                    "weight": 1,
+                    "properties_weights_impact": 1,
+                    "properties": {
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony"
+                            ],
+                            "weight": 1
+                        },
+                        "ropa": {
+                            "reference_value": false,
+                            "weight": 1
+                        }
+                    }
+                },
+                "goraczka": {
+                    "weight": 1,
+                    "properties_weights_impact": 1,
+                    "properties": {
+                        "wysokosc": {
+                            "weight": 1,
+                            "value_min": 37.5
+                        }
+                    }
+                },
+                "wysypka": {
+                    "weight": 2,
+                    "properties_weights_impact": 1,
+                    "properties": {
+                        "miejsce wystapienia": {
+                            "reference_values": [
+                                "rece",
+                                "nogi"
+                            ],
+                            "weight": 1
+                        },
+                        "kolor": {
+                            "reference_values": [
+                                "czerwony"
+                            ],
+                            "weight": 2
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -150,10 +150,21 @@ class Engine:
             else:
                 test_score_sum += symptom.properties[p].weight
 
+        # If symptom has no properties, scores will be 1
         if weights_sum == 0:
             return (1, 1)
 
-        return (test_score_sum / weights_sum, final_score_sum / weights_sum)
+        # Calculate test and final scores including properties_weights_impact which decides
+        # how much of symptom weight is controlled by properties
+        test_score_after_impact = (
+            1 - symptom.properties_weights_impact
+        ) + symptom.properties_weights_impact * (test_score_sum / weights_sum)
+
+        final_score_after_impact = (
+            1 - symptom.properties_weights_impact
+        ) + symptom.properties_weights_impact * (final_score_sum / weights_sum)
+
+        return test_score_after_impact, final_score_after_impact
 
     def update_disease_probability(self, session: Session):
         """

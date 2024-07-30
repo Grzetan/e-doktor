@@ -136,6 +136,7 @@ class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
         {answear}
 
         Twoim zadaniem jest zwrócenie TYLKO liczby reprezentującej odpowiedź użytkownika
+        Ważne: Twoją odpowiedzą musi byc JEDNA liczba, jeśli użytkowniik poda przedział, wyciągnij średnią
         Jeśli użytkownik wogóle nie odniósł się do pytania, zwróć "ERROR".
         """
         prompt = PromptTemplate.from_template(prompt)
@@ -283,6 +284,7 @@ class SymptomDef(BaseSymptom):
 
 class SymptomReference(BaseSymptom):
     weight: int
+    properties_weights_impact: float
     properties: dict[str, PropertyReference] = {}
 
 

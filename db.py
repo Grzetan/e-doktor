@@ -11,7 +11,7 @@ import json
 
 
 class DiseaseDB:
-    def __init__(self, file: str = "./db.json"):
+    def __init__(self, file: str = "./database/small_db.json"):
         with open(file, "r") as f:
             content = json.loads(f.read())
 
@@ -53,7 +53,9 @@ class DiseaseDB:
             disease: Disease = Disease(name=disease_name)
             for symptom_name, symptom_def in disease_def["symptoms"].items():
                 symptom: SymptomReference = SymptomReference(
-                    name=symptom_name, weight=symptom_def["weight"]
+                    name=symptom_name,
+                    weight=symptom_def["weight"],
+                    properties_weights_impact=symptom_def["properties_weights_impact"],
                 )
                 for property_name, property in symptom_def["properties"].items():
                     property_def: PropertyDef = self.__definitions[
