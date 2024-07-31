@@ -1,5 +1,5 @@
 from db import DiseaseDB
-from session import Session
+from session import Session, DiseaseRankingItem
 from definitions import SymptomReference, PropertyReference, PropertyExtracted, Disease
 from pydantic import BaseModel
 
@@ -175,6 +175,13 @@ class Engine:
 
         return test_score_after_impact, final_score_after_impact
 
+    def ranking_function(self, item: DiseaseRankingItem) -> float:
+        """
+        Calculate overal score based on test and final scores of given item
+        """
+        score: float = (item.test_score + item.final_score) / 2.0
+        return score
+
     def update_disease_probability(self, session: Session):
         """
         This method calculates the probability of every disease based on extracted symptoms and their's properties
@@ -216,4 +223,4 @@ class Engine:
             d.test_score = test_score_sum / weights_sum
             d.final_score = final_score_sum / weights_sum
 
-        session.disease_ranking.sort(key=lambda x: x.test_score, reverse=True)
+        session.disease_ranking.sort(key=self.ranking_function, reverse=True)
