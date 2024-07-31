@@ -237,9 +237,9 @@ class PropertyReference(BaseProperty):
 
     weight: int = 0
 
-    def check_value(self, extracted: PropertyExtracted) -> bool:
+    def calculate_multiplier(self, extracted: PropertyExtracted) -> float:
         """
-        true if value in extacted is valid, false if not
+        Calculated mutiplier based on extracted value
         """
         raise NotImplementedError
 
@@ -247,20 +247,36 @@ class PropertyReference(BaseProperty):
 class BoolPropertyReference(PropertyReference, BaseBoolProperty):
     reference_value: bool
 
-    def check_value(self, property: BoolPropertyExtracted) -> bool:
+    def calculate_multiplier(self, property: BoolPropertyExtracted) -> float:
         if property.value is None:
-            return False
+            return 0.0
 
-        return self.reference_value == property.value
+        return float(self.reference_value == property.value)
 
 
 class NumberPropertyReference(PropertyReference, BaseNumberProperty):
-    value_min: float = float("-inf")
-    value_max: float = float("inf")
+    reference_value: float
+    limit_value: float
+    min_weight: float = 0.0
 
-    def check_value(self, property: NumberPropertyExtracted) -> bool:
+    def check_value(self, property: NumberPropertyExtracted) -> float:
+        """
+        flip checks in which way the graph is directed and flips the < or > sign to avoid double ifs
+        """
         if property.value is None:
-            return False
+            return 0.0
+
+        flip: float = 1.0 if self.reference_value > self.limit_value else -1.0
+
+        # If value is on the flat part of the graph, return max weight
+        if property.value * flip >= self.reference_value * flip:
+            return 1.0
+
+        # If value doesnt qualify, return min weight
+        if property.value * flip < self.limit_value * flip:
+            return 0.0
+
+        # TODO finish
 
         return property.value <= self.value_max and property.value >= self.value_min
 

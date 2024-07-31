@@ -157,8 +157,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
-                            "value_min": 38,
-                            "value_max": 40
+                            "reference_value": 39.0,
+                            "limit_value": 36.6,
+                            "min_weight": 0.3
                         }
                     }
                 },
@@ -234,8 +235,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
-                            "value_min": 37,
-                            "value_max": 39
+                            "reference_value": 38.0,
+                            "limit_value": 36.6,
+                            "min_weight": 0.3
                         }
                     }
                 }
@@ -261,8 +263,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
-                            "value_min": 38,
-                            "value_max": 41
+                            "reference_value": 39.0,
+                            "limit_value": 36.6,
+                            "min_weight": 0.3
                         }
                     }
                 },
@@ -338,8 +341,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
-                            "value_min": 38,
-                            "value_max": 40
+                            "reference_value": 39.0,
+                            "limit_value": 36.6,
+                            "min_weight": 0.3
                         }
                     }
                 },
@@ -423,8 +427,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
-                            "value_min": 37,
-                            "value_max": 39
+                            "reference_value": 38.0,
+                            "limit_value": 36.6,
+                            "min_weight": 0.3
                         }
                     }
                 },
@@ -448,8 +453,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
-                            "value_min": 38,
-                            "value_max": 40
+                            "reference_value": 39.0,
+                            "limit_value": 36.6,
+                            "min_weight": 0.3
                         }
                     }
                 },
@@ -491,8 +497,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
-                            "value_min": 38,
-                            "value_max": 40
+                            "reference_value": 39.0,
+                            "limit_value": 36.6,
+                            "min_weight": 0.3
                         }
                     }
                 },
@@ -502,7 +509,9 @@
                     "properties": {
                         "rozpoczecie": {
                             "weight": 1,
-                            "value_min": 3
+                            "reference_value": 4,
+                            "limit_value": 3,
+                            "min_weight": 1
                         },
                         "lokalizacja": {
                             "reference_values": [
@@ -552,8 +561,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
-                            "value_min": 37,
-                            "value_max": 39
+                            "reference_value": 38.0,
+                            "limit_value": 36.6,
+                            "min_weight": 0.3
                         }
                     }
                 },
@@ -570,8 +580,9 @@
                         },
                         "czas trwania": {
                             "weight": 1,
-                            "value_min": 5,
-                            "value_max": 14
+                            "reference_value": 10.0,
+                            "limit_value": 5,
+                            "min_weight": 0.8
                         }
                     }
                 },
@@ -600,20 +611,21 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 2,
-                            "value_min": 38,
-                            "value_max": 40
+                            "reference_value": 39.0,
+                            "limit_value": 36.6,
+                            "min_weight": 0.3
                         }
                     }
                 },
                 "wysypka": {
                     "weight": 3,
-                    "properties_weights_impact": 1,
+                    "properties_weights_impact": 0.4,
                     "properties": {
                         "typ": {
                             "reference_values": [
                                 "plamkowa"
                             ],
-                            "weight": 2
+                            "weight": 1
                         },
                         "lokalizacja": {
                             "reference_values": [

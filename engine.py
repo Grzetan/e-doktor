@@ -151,8 +151,8 @@ class Engine:
             ].properties
 
             if p in user_property:
-                multiplier = (
-                    1 if symptom.properties[p].check_value(user_property[p]) else 0
+                multiplier = symptom.properties[p].calculate_multiplier(
+                    user_property[p]
                 )
                 test_score_sum += multiplier * symptom.properties[p].weight
                 final_score_sum += multiplier * symptom.properties[p].weight
