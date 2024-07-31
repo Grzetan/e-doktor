@@ -4,6 +4,8 @@ from langchain_core.prompts import PromptTemplate
 from langchain_openai import ChatOpenAI
 from langchain_core.output_parsers import JsonOutputParser
 from langchain_core.exceptions import OutputParserException
+from langchain_core.runnables import RunnableLambda
+from langchain_core.messages import AIMessage
 from dotenv import load_dotenv
 import os
 from db import DiseaseDB
@@ -16,6 +18,7 @@ from definitions import (
     property_extraction_types,
 )
 import json
+import re
 
 load_dotenv()
 
@@ -42,9 +45,9 @@ class Extractor:
         Odpowiedź użytkownika:
         {query}
 
-        Jeśli o jakimś objawie nie ma mowy w odpowiedzi, nie dodawaj go do swojej odpowiedzi
+        Jeśli o jakimś objawie nie ma mowy w odpowiedzi, NIE MOZESZ dodac go do swojej odpowiedzi.
         Każda właściwość posiada pole "comment" które zawiera opis danej właściwosci.
-        Jeśli którejś z właściwosci nie ma w odpowiedzi użytkownika, nie dodawaj jej do swojej odpowiedzi.
+        Jeśli którejś z właściwosci nie ma w odpowiedzi użytkownika, NIE MOZESZ dodac jej do swojej odpowiedzi.
         Zwróc objawy i ich właściwosci w takim samym formacie JSON jak powyżej.
         W swojej odpowiedzi pomiń pola "comment"
         Jeśli odpowiedz użytkownika mowi ze nie ma objawu o którym jest pytanie, odpowiedz JSONem "null"
@@ -61,7 +64,10 @@ class Extractor:
         )
 
         self.advanced_symptom_chain = (
-            advanced_symptom_prompt | self.llm | JsonOutputParser()
+            advanced_symptom_prompt
+            | self.llm
+            | RunnableLambda(self.remove_trailing_commas_from_json)
+            | JsonOutputParser()
         )
 
         general_symptom_template = """
@@ -89,6 +95,10 @@ class Extractor:
 
         self.general_symptom_chain = general_symptom_prompt | self.llm
 
+    def remove_trailing_commas_from_json(self, msg: AIMessage):
+        new_content: str = re.sub(r",\s*}", "}", msg.content)
+        return AIMessage(content=new_content)
+
     def extract_symptom_with_properties(
         self, response: str, symptoms: list[str], question: str, session: Session
     ):
@@ -115,13 +125,19 @@ class Extractor:
                     property_def: PropertyDef = self.db.definitions[symptom].properties[
                         property
                     ]
-                    session.symptoms[symptom].properties[
-                        property
-                    ] = property_extraction_types[
+                    new_property: PropertyExtracted | None = property_extraction_types[
                         property_def.type
                     ].create_from_definition(
                         property_def, res[symptom]["properties"][property]
                     )
+                    if new_property is None:
+                        print(
+                            "Invalid structure for",
+                            res[symptom]["properties"][property],
+                        )
+                        continue
+
+                    session.symptoms[symptom].properties[property] = new_property
         except Exception as e:
             print(e)
             # TODO Reask or try again to validate

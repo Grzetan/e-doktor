@@ -49,7 +49,6 @@ class Engine:
         return True
 
     def compare_questions(self, current: RankedQuestion, best: RankedQuestion | None):
-        print("comparing", current, "with bast: ", best)
         if best is None or best.normalized_weight < current.normalized_weight:
             return current
         else:
@@ -218,4 +217,3 @@ class Engine:
             d.final_score = final_score_sum / weights_sum
 
         session.disease_ranking.sort(key=lambda x: x.test_score, reverse=True)
-        print(session.disease_ranking)

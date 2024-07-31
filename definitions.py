@@ -84,7 +84,9 @@ class PropertyExtracted(BaseProperty):
         raise NotImplementedError
 
     @classmethod
-    def create_from_definition(self, definition: PropertyDef, output: dict):
+    def create_from_definition(
+        self, definition: PropertyDef, output: dict
+    ) -> BaseProperty | None:
         raise NotImplementedError
 
 
@@ -117,9 +119,13 @@ class BoolPropertyExtracted(PropertyExtracted, BaseBoolProperty):
 
     @classmethod
     def create_from_definition(self, definition: BoolPropertyDef, output: dict):
-        return BoolPropertyExtracted(
-            name=definition.name, type=definition.type, value=output["value"]
-        )
+        try:
+            value = bool(output["value"])
+            return BoolPropertyExtracted(
+                name=definition.name, type=definition.type, value=value
+            )
+        except:
+            return None
 
 
 class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
@@ -146,9 +152,13 @@ class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
 
     @classmethod
     def create_from_definition(self, definition: NumberPropertyDef, output: dict):
-        return NumberPropertyExtracted(
-            name=definition.name, type=definition.type, value=output["value"]
-        )
+        try:
+            value = float(output["value"])
+            return NumberPropertyExtracted(
+                name=definition.name, type=definition.type, value=value
+            )
+        except:
+            return None
 
 
 class MultipleSelectPropertyExtracted(PropertyExtracted, BaseMultipleSelectProperty):
@@ -194,12 +204,19 @@ class MultipleSelectPropertyExtracted(PropertyExtracted, BaseMultipleSelectPrope
     def create_from_definition(
         self, definition: MultipleSelectPropertyDef, output: dict
     ):
-        return MultipleSelectPropertyExtracted(
-            name=definition.name,
-            type=definition.type,
-            options=definition.options,
-            values=output["values"],
-        )
+        try:
+            values = list(output["values"])
+            if len(values) == 0:
+                raise ValueError()
+
+            return MultipleSelectPropertyExtracted(
+                name=definition.name,
+                type=definition.type,
+                options=definition.options,
+                values=values,
+            )
+        except:
+            return None
 
 
 #################################################################

@@ -8,13 +8,6 @@ extractor: Extractor = Extractor(db)
 engine: Engine = Engine(db)
 session: Session = Session(db)
 
-# extractor.extract(
-#     "Boli mnie gardlo, pluje ropą i je czerwone, mam goraczke 38 stopni, wysypka grudkowana nie do zmiesienia",
-#     None,
-#     None,
-#     session,
-# )
-
 while not engine.finished(session):
     q, symptom_in_q, property_in_q = engine.get_question(session)
     print("Question:", q)
@@ -22,8 +15,10 @@ while not engine.finished(session):
     res: str = input()
 
     extractor.extract(res, symptom_in_q, property_in_q, q, session)
-    print(session.symptoms)
+    print("\nCurrent symptoms:", session.symptoms)
 
     engine.update_disease_probability(session)
+    print("\n\nCurrent disease ranking: ", session.disease_ranking)
 
-print("Your disease ranking:", session.disease_ranking)
+
+print("\n\nYour final disease ranking:", session.disease_ranking)
