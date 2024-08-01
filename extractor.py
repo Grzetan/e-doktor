@@ -19,6 +19,7 @@ from definitions import (
 )
 import json
 import re
+import traceback
 
 load_dotenv()
 
@@ -111,7 +112,7 @@ class Extractor:
         structures_json = json.dumps(structures, ensure_ascii=False, indent=4)
 
         try:
-            res: str = self.advanced_symptom_chain.invoke(
+            res: dict | None = self.advanced_symptom_chain.invoke(
                 {"query": response, "symptoms": structures_json, "question": question}
             )
 
@@ -120,6 +121,11 @@ class Extractor:
                 session.symptoms[s] = SymptomExtracted(
                     name=s, present=False if res is None else True
                 )
+
+            # If llm failed, return
+            if res is None:
+                return
+
             for symptom in res:
                 for property in res[symptom]["properties"]:
                     property_def: PropertyDef = self.db.definitions[symptom].properties[
@@ -139,7 +145,8 @@ class Extractor:
 
                     session.symptoms[symptom].properties[property] = new_property
         except Exception as e:
-            print(e)
+            print("Error while extracting symptoms with properties: ")
+            print(traceback.format_exc())
             # TODO Reask or try again to validate
 
     def extract_symptoms(self, response: str, question: str, session: Session):
@@ -197,4 +204,5 @@ class Extractor:
                 self.llm,
             )
         except Exception as e:
-            print(e)
+            print("Error while extracting single property")
+            print(traceback.format_exc())

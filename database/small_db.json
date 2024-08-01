@@ -80,8 +80,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
-                            "value_min": 37,
-                            "value_max": 39
+                            "reference_value": 39.0,
+                            "limit_value": 37,
+                            "min_weight": 0.4
                         }
                     }
                 }
@@ -111,7 +112,9 @@
                     "properties": {
                         "wysokosc": {
                             "weight": 1,
-                            "value_min": 37.5
+                            "reference_value": 39.0,
+                            "limit_value": 37,
+                            "min_weight": 0.4
                         }
                     }
                 },

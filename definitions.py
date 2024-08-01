@@ -259,7 +259,7 @@ class NumberPropertyReference(PropertyReference, BaseNumberProperty):
     limit_value: float
     min_weight: float = 0.0
 
-    def check_value(self, property: NumberPropertyExtracted) -> float:
+    def calculate_multiplier(self, property: NumberPropertyExtracted) -> float:
         """
         flip checks in which way the graph is directed and flips the < or > sign to avoid double ifs
         """
@@ -267,18 +267,22 @@ class NumberPropertyReference(PropertyReference, BaseNumberProperty):
             return 0.0
 
         flip: float = 1.0 if self.reference_value > self.limit_value else -1.0
+        flipped_value: float = property.value * flip
+        flipped_reference_value: float = self.reference_value * flip
+        flipped_limit_value: float = self.limit_value * flip
 
         # If value is on the flat part of the graph, return max weight
-        if property.value * flip >= self.reference_value * flip:
+        if flipped_value >= flipped_reference_value:
             return 1.0
 
         # If value doesnt qualify, return min weight
-        if property.value * flip < self.limit_value * flip:
+        if flipped_value < flipped_limit_value:
             return 0.0
 
-        # TODO finish
-
-        return property.value <= self.value_max and property.value >= self.value_min
+        # Calculate the ratio between value and reference & limit value and adjust it to min weight
+        return (flipped_value - flipped_limit_value) / (
+            flipped_reference_value - flipped_limit_value
+        ) * (1 - self.min_weight) + self.min_weight
 
 
 class MultipleSelectPropertyReference(PropertyReference, BaseMultipleSelectProperty):
@@ -355,3 +359,16 @@ property_reference_types: dict[str, PropertyReference] = {
     "number": NumberPropertyReference,
     "multiple_select": MultipleSelectPropertyReference,
 }
+
+if __name__ == "__main__":
+    ref = NumberPropertyReference(
+        name="wysokosc",
+        type="number",
+        weight=1,
+        reference_value=38,
+        limit_value=36,
+        min_weight=0.5,
+    )
+    ext = NumberPropertyExtracted(name="wysokosc", type="number", value=37)
+
+    print(ref.calculate_multiplier(ext))
