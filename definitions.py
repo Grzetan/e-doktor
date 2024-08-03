@@ -288,11 +288,12 @@ class NumberPropertyReference(PropertyReference, BaseNumberProperty):
 class MultipleSelectPropertyReference(PropertyReference, BaseMultipleSelectProperty):
     reference_values: list[str]
 
-    def check_value(self, property: MultipleSelectPropertyExtracted) -> bool:
+    def calculate_multiplier(self, property: MultipleSelectPropertyExtracted) -> float:
+        # TODO implement better way of doimng this
         if property.values is None or len(property.values) == 0:
             return False
 
-        return set(property.values).issubset(set(self.reference_values))
+        return float(set(property.values).issubset(set(self.reference_values)))
 
 
 ###################################################
