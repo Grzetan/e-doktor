@@ -3,6 +3,8 @@ from django.http import HttpRequest
 from .models import *
 from rest_framework.views import APIView
 from interactions.models import Interaction
+from edoctor.utils import get_engine, get_object_or_throw
+from engine.utils import EnginePack
 from .serializers import *
 import string
 import random
@@ -26,10 +28,19 @@ class ChatView(APIView):
         interaction.start_time = datetime.datetime.now()
         interaction.symptoms = "{}"
         interaction.save()
-        return Response({"hash": interaction.hash})
+
+        engine: EnginePack = get_engine()
+        return Response(
+            {"hash": interaction.hash, "question": engine.get_first_message()}
+        )
 
     def post(self, request: HttpRequest):
         serializer: MessageInputSerializer = MessageInputSerializer(data=request.data)
         serializer.is_valid(raise_exception=True)
+        interaction: Interaction = get_object_or_throw(
+            Interaction, "Invalid interaction hash", hash=serializer.data["hash"]
+        )
+
+        engine: EnginePack = get_engine()
 
         return Response("OKOK")
