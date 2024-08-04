@@ -1,6 +1,12 @@
 from db import DiseaseDB
-from session import Session, DiseaseRankingItem
-from definitions import SymptomReference, PropertyReference, PropertyExtracted, Disease
+from session import Session
+from definitions import (
+    SymptomReference,
+    PropertyReference,
+    PropertyExtracted,
+    Disease,
+    DiseaseRankingItem,
+)
 from pydantic import BaseModel
 
 
@@ -32,14 +38,14 @@ class Engine:
 
         return True
 
-    def finished(self, session: Session) -> bool:
+    def finished(self, session: Session, ranking: list[DiseaseRankingItem]) -> bool:
         """
         Return False if any on the top `N_FINAL` diseases have something to yet be confirmed by user
         Return True if some disease reached final_score > PROBABILITY_THRESHOLD
         Return True if no disease reached threshold and there is nothing more to confirm in the top `N_FINAL` diseases
         """
 
-        for i, d in enumerate(session.disease_ranking[0 : self.N_FINAL_RANKING_ITEMS]):
+        for i, d in enumerate(ranking[0 : self.N_FINAL_RANKING_ITEMS]):
             if d.final_score > self.PROBABILITY_THRESHOLD:
                 return True
 
@@ -91,7 +97,9 @@ class Engine:
 
         return output
 
-    def get_question(self, session: Session) -> tuple[str, str | None, str | None]:
+    def get_question(
+        self, session: Session, ranking: list[DiseaseRankingItem]
+    ) -> tuple[str, str | None, str | None]:
         """
         This method calculates the most weighted and not confirmed symptom/property of the most probable
         diseases in ranking and return a question about it
@@ -101,10 +109,10 @@ class Engine:
         3 - property name that the question refers to
         """
 
-        if session.disease_ranking[0].test_score == 0:
+        if ranking[0].test_score == 0:
             return "Czesc, podaj swoje objawy", None, None
 
-        for most_probable_disease in session.disease_ranking:
+        for most_probable_disease in ranking:
             symptoms = list(
                 self.db.diseases[most_probable_disease.name].symptoms.values()
             )
@@ -182,7 +190,7 @@ class Engine:
         score: float = (item.test_score + item.final_score) / 2.0
         return score
 
-    def update_disease_probability(self, session: Session):
+    def update_disease_probability(self, session: Session) -> list[DiseaseRankingItem]:
         """
         This method calculates the probability of every disease based on extracted symptoms and their's properties
 
@@ -200,11 +208,13 @@ class Engine:
         Multiplier = 0 if symptom not in session
         Multiplier = weighted average of symptom's properties
         """
-        for d in session.disease_ranking:
+        ranking: list[DiseaseRankingItem] = []
+
+        for disease in self.db.diseases.values():
             weights_sum: float = 0.0
             test_score_sum: float = 0.0
             final_score_sum: float = 0.0
-            for disease_symptom in self.db.diseases[d.name].symptoms.values():
+            for disease_symptom in disease.symptoms.values():
                 weights_sum += disease_symptom.weight
                 # If symptom not in session or it has confirmed absence, score goes down
                 if (
@@ -220,7 +230,13 @@ class Engine:
                 test_score_sum += test_score_property * disease_symptom.weight
                 final_score_sum += final_score_property * disease_symptom.weight
 
-            d.test_score = test_score_sum / weights_sum
-            d.final_score = final_score_sum / weights_sum
+            test_score: float = test_score_sum / weights_sum
+            final_score: float = final_score_sum / weights_sum
+            ranking.append(
+                DiseaseRankingItem(
+                    name=disease.name, test_score=test_score, final_score=final_score
+                )
+            )
 
-        session.disease_ranking.sort(key=self.ranking_function, reverse=True)
+        ranking.sort(key=self.ranking_function, reverse=True)
+        return ranking

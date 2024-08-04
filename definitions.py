@@ -343,6 +343,12 @@ class Disease(BaseModel):
     symptoms: dict[str, SymptomReference] = {}
 
 
+class DiseaseRankingItem(BaseModel):
+    name: str
+    final_score: float = 0.0
+    test_score: float = 0.0
+
+
 property_def_types: dict[str, PropertyDef] = {
     "bool": BoolPropertyDef,
     "number": NumberPropertyDef,
