@@ -27,11 +27,6 @@ load_dotenv()
 class Extractor:
     def __init__(self, db: DiseaseDB):
         self.db: DiseaseDB = db
-        self.llm: ChatOpenAI = ChatOpenAI(
-            temperature=0,
-            model="gpt-4o-mini",
-            openai_api_key=os.environ.get("OPENAI_API_KEY"),
-        )
 
         advanced_symptom_template = """
         Jesteś asystenem który spisuje objawy pacjenta oraz jego właściwości do bazy danych, wyciągnij objawy z odpowiedzi użytkownika.
@@ -54,7 +49,7 @@ class Extractor:
         Jeśli odpowiedz użytkownika mowi ze nie ma objawu o którym jest pytanie, odpowiedz JSONem "null"
         """
 
-        advanced_symptom_prompt = PromptTemplate(
+        self.advanced_symptom_prompt = PromptTemplate(
             template=advanced_symptom_template,
             input_variables=["query"],
             partial_variables={
@@ -62,13 +57,6 @@ class Extractor:
                     [f"{i}. {item}" for i, item in enumerate(db.definitions.keys())]
                 )
             },
-        )
-
-        self.advanced_symptom_chain = (
-            advanced_symptom_prompt
-            | self.llm
-            | RunnableLambda(self.remove_trailing_commas_from_json)
-            | JsonOutputParser()
         )
 
         general_symptom_template = """
@@ -84,7 +72,7 @@ class Extractor:
         Zwróc tylko i wyłącznie objawy w formie [numer pierwszego objawu, numer drugiego objawu]
         """
 
-        general_symptom_prompt = PromptTemplate(
+        self.general_symptom_prompt = PromptTemplate(
             template=general_symptom_template,
             input_variables=["query"],
             partial_variables={
@@ -94,7 +82,38 @@ class Extractor:
             },
         )
 
-        self.general_symptom_chain = general_symptom_prompt | self.llm
+        self.create_chains()
+
+    def create_chains(self):
+        self.llm: ChatOpenAI = ChatOpenAI(
+            temperature=0,
+            model="gpt-4o-mini",
+            openai_api_key=os.environ.get("OPENAI_API_KEY"),
+        )
+        self.general_symptom_chain = self.general_symptom_prompt | self.llm
+        self.advanced_symptom_chain = (
+            self.advanced_symptom_prompt
+            | self.llm
+            | RunnableLambda(self.remove_trailing_commas_from_json)
+            | JsonOutputParser()
+        )
+
+    def __getstate__(self):
+        """
+        Delete langhchain objects from being pickled
+        """
+        d = dict(self.__dict__)
+        del d["advanced_symptom_chain"]
+        del d["general_symptom_chain"]
+        del d["llm"]
+        return d
+
+    def __setstate__(self, d: dict):
+        """
+        Create langhchain objects when loading pickle
+        """
+        self.__dict__.update(d)
+        self.create_chains()
 
     def remove_trailing_commas_from_json(self, msg: AIMessage):
         new_content: str = re.sub(r",\s*}", "}", msg.content)

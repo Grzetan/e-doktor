@@ -7,7 +7,7 @@ class Interaction(models.Model):
     start_time = models.DateTimeField(null=False)
     end_time = models.DateTimeField(null=True)
     hash = models.CharField(max_length=64, null=False)
-    symptoms = models.TextField(null=False)
+    session = models.TextField(null=False)
 
     class Meta:
         db_table = "interactions"

@@ -4,7 +4,8 @@ from .models import *
 from rest_framework.views import APIView
 from interactions.models import Interaction
 from edoctor.utils import get_engine, get_object_or_throw
-from engine.utils import EnginePack
+from engine.utils import EnginePack, EngineOutput
+from engine.session import Session
 from .serializers import *
 import string
 import random
@@ -26,7 +27,7 @@ class ChatView(APIView):
         interaction: Interaction = Interaction()
         interaction.hash = generate_random_string(64)
         interaction.start_time = datetime.datetime.now()
-        interaction.symptoms = "{}"
+        interaction.session = "{}"
         interaction.save()
 
         engine: EnginePack = get_engine()
@@ -42,5 +43,16 @@ class ChatView(APIView):
         )
 
         engine: EnginePack = get_engine()
+        session: Session = Session()
+        if interaction.session != "{}":
+            session.load_json(interaction.session)
+        session.response = serializer.data["message"]
 
-        return Response("OKOK")
+        output: EngineOutput = engine.process(session)
+
+        interaction.session = session.to_json()
+        interaction.save()
+
+        response: dict = output.model_dump()
+        response["question"] = session.last_question.model_dump()
+        return Response(response)

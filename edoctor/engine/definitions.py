@@ -334,6 +334,21 @@ class SymptomExtracted(BaseSymptom):
     def add(response: str) -> bool:
         return response == "tak"
 
+    def to_json(self):
+        return {
+            "name": self.name,
+            "present": self.present,
+            "properties": {k: v.model_dump() for k, v in self.properties.items()},
+        }
+
+    @classmethod
+    def from_json(self, present: bool, properties: dict, name: str):
+        instance: SymptomExtracted = SymptomExtracted(name=name, present=present)
+        instance.properties = {
+            k: property_extraction_types[v["type"]](**v) for k, v in properties.items()
+        }
+        return instance
+
 
 ############################################
 
