@@ -40,11 +40,11 @@ const routes: Routes = [
     children: [
       {
         path: '',
-        redirectTo: 'calendar',
+        redirectTo: 'chat',
         pathMatch: 'full',
       },
       {
-        path: 'chat',
+        path: ':hash',
         component: ChatComponent
       },
     ]

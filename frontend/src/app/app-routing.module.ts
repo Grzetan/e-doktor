@@ -11,10 +11,14 @@ const routes: Routes = [
     canActivate: [AuthGuard],
     children: [
       {
-        path: 'apps',
+        path: 'chat',
         loadChildren: () => import('./views/pages/apps/apps.module').then(m => m.AppsModule)
       },
-      { path: '', redirectTo: 'dashboard', pathMatch: 'full' }, 
+      {
+        path: 'homepage',
+        loadChildren: () => import('./views/pages/homepage/homepage.module').then(m => m.HomepageModule)
+      },
+      { path: '', redirectTo: 'homepage', pathMatch: 'full' }, 
       // { path: '**', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },

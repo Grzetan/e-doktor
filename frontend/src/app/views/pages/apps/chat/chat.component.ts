@@ -1,4 +1,5 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
+import { ActivatedRoute } from '@angular/router';
 
 @Component({
   selector: 'app-chat',
@@ -6,12 +7,14 @@ import { Component, OnInit, AfterViewInit } from '@angular/core';
   styleUrls: ['./chat.component.scss']
 })
 export class ChatComponent implements OnInit, AfterViewInit {
-
+  interactionHash: string | null;
   defaultNavActiveId = 1;
 
-  constructor() { }
+  constructor(private route: ActivatedRoute) { }
 
-  ngOnInit(): void { }
+  ngOnInit(): void {
+    this.interactionHash = this.route.snapshot.paramMap.get('hash');
+  }
 
   ngAfterViewInit(): void {
 
