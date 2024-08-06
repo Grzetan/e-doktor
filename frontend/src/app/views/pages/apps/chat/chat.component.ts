@@ -1,40 +1,43 @@
 import { Component, OnInit, AfterViewInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
+import { Message } from 'src/app/interfaces';
+import { ApiService } from 'src/app/services/api.service';
 
 @Component({
   selector: 'app-chat',
   templateUrl: './chat.component.html',
   styleUrls: ['./chat.component.scss']
 })
-export class ChatComponent implements OnInit, AfterViewInit {
+export class ChatComponent implements OnInit {
   interactionHash: string | null;
-  defaultNavActiveId = 1;
+  message: string = "";
+  messages: Message[] = [{ author: "AI", message: "Witaj, podaj swoje objawy" }];
+  blockedInput: boolean = false;
 
-  constructor(private route: ActivatedRoute) { }
+  constructor(private route: ActivatedRoute, private api: ApiService) { }
 
-  ngOnInit(): void {
+  async ngOnInit() {
     this.interactionHash = this.route.snapshot.paramMap.get('hash');
+    let res = await this.api.getMessages(this.interactionHash!)
+    this.messages = this.messages.concat(res)
   }
 
-  ngAfterViewInit(): void {
 
-    // Show chat-content when clicking on chat-item for tablet and mobile devices
-    document.querySelectorAll('.chat-list .chat-item').forEach(item => {
-      item.addEventListener('click', event => {
-        document.querySelector('.chat-content')!.classList.toggle('show');
-      })
-    });
-
-  }
-
-  // back to chat-list for tablet and mobile devices
-  backToChatList() {
-    document.querySelector('.chat-content')!.classList.toggle('show');
-  }
-
-  save() {
-    console.log('passs');
-    
+  async sendMessage() {
+    this.messages.push({ author: "USER", message: this.message })
+    let promise = this.api.sendMessage(this.interactionHash!, this.message);
+    this.message = "";
+    this.blockedInput = true;
+    let res = await promise;
+    if (res) {
+      if (res.isFinal) {
+        console.log(res)
+        this.messages.push({ author: "AI", message: "Twoja diagnoza sie zakonczyla" })
+      } else {
+        this.messages.push({ author: "AI", message: res.question });
+        this.blockedInput = false;
+      }
+    }
   }
 
 }

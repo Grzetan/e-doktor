@@ -11,19 +11,19 @@ import Swal from 'sweetalert2';
 export class ApiService {
   constructor(private http: HttpClient) { }
 
-  async logout(){
-    return this.handleObservable(this.http.delete(environment.backend + "auth/logout"));
+  async sendMessage(hash: string, message: string): Promise<any> {
+    return this.handleObservable(this.http.post(environment.backend + "chat/", { hash, message }));
   }
 
-  async login(email: string, password: string): Promise<Response>{
-    return this.handleObservable(this.http.post(environment.backend + "auth/login", {email, password}));
-  }
-
-  async newDiagnose(): Promise<any>{
+  async newDiagnose(): Promise<any> {
     return this.handleObservable(this.http.get(environment.backend + "chat/"))
   }
 
-  async handleObservable(observable: Observable<any>){
+  async getMessages(hash: string): Promise<any> {
+    return this.handleObservable(this.http.get(environment.backend + "interaction/" + hash + "/messages"))
+  }
+
+  async handleObservable(observable: Observable<any>) {
     let promise = observable.pipe(
       map((e: any) => {
         return {
@@ -42,10 +42,10 @@ export class ApiService {
     return await this.getData(lastValueFrom(promise));
   }
 
-  async getData(response: Promise<Response>){
+  async getData(response: Promise<Response>) {
     let result: Response = await response;
 
-    if(!result.valid){
+    if (!result.valid) {
       console.log(result.message)
       Swal.fire({ toast: true, position: 'top-end', showConfirmButton: true, timer: 5000, timerProgressBar: true, title: result.message.statusText, text: result.message.error.detail, icon: 'error' })
       return undefined;
