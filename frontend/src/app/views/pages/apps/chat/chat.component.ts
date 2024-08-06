@@ -30,9 +30,11 @@ export class ChatComponent implements OnInit {
     this.blockedInput = true;
     let res = await promise;
     if (res) {
-      if (res.isFinal) {
-        console.log(res)
-        this.messages.push({ author: "AI", message: "Twoja diagnoza sie zakonczyla" })
+      if (res.is_final) {
+        this.messages.push({ author: "AI", message: "Oto najbardziej prawdopodobne choroby:" })
+        let formatted = res.ranking.map((item: any) => { return `${item.name}: ${(item.final_score * 100).toFixed(1)}%` }).join("\n")
+        this.messages.push({ author: "AI", message: formatted })
+        this.messages.push({ author: "AI", message: "Dziękuje za skorzystanie z diagnozy" })
       } else {
         this.messages.push({ author: "AI", message: res.question });
         this.blockedInput = false;
