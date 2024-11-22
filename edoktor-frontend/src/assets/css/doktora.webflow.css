@@ -1,0 +1,3435 @@
+.w-layout-blockcontainer {
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+  display: block;
+}
+
+.w-layout-layout {
+  grid-row-gap: 20px;
+  grid-column-gap: 20px;
+  grid-auto-columns: 1fr;
+  justify-content: center;
+  padding: 20px;
+}
+
+.w-layout-cell {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  display: flex;
+}
+
+@media screen and (max-width: 991px) {
+  .w-layout-blockcontainer {
+    max-width: 728px;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .w-layout-blockcontainer {
+    max-width: none;
+  }
+}
+
+a {
+  text-decoration: underline;
+}
+
+.navbar-logo-left-container {
+  z-index: 5;
+  background-color: #0000;
+  width: 1030px;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 15px 20px;
+}
+
+.navbar-logo-left-container.shadow-three {
+  width: 100%;
+  max-width: 1140px;
+  margin-bottom: 0;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 940px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.navbar-wrapper {
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.nav-menu-two {
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0;
+  display: flex;
+}
+
+.nav-link {
+  color: #1a1b1f;
+  letter-spacing: .25px;
+  margin-left: 5px;
+  margin-right: 5px;
+  padding: 5px 10px;
+  font-size: 14px;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.nav-link:hover {
+  color: #1a1b1fbf;
+}
+
+.nav-link:focus-visible {
+  outline-offset: 0px;
+  color: #0050bd;
+  border-radius: 4px;
+  outline: 2px solid #0050bd;
+}
+
+.nav-link[data-wf-focus-visible] {
+  outline-offset: 0px;
+  color: #0050bd;
+  border-radius: 4px;
+  outline: 2px solid #0050bd;
+}
+
+.nav-dropdown {
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.nav-dropdown-toggle {
+  letter-spacing: .25px;
+  padding: 5px 30px 5px 10px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.nav-dropdown-toggle:hover {
+  color: #1a1b1fbf;
+}
+
+.nav-dropdown-toggle:focus-visible {
+  outline-offset: 0px;
+  color: #0050bd;
+  border-radius: 5px;
+  outline: 2px solid #0050bd;
+}
+
+.nav-dropdown-toggle[data-wf-focus-visible] {
+  outline-offset: 0px;
+  color: #0050bd;
+  border-radius: 5px;
+  outline: 2px solid #0050bd;
+}
+
+.nav-dropdown-icon {
+  margin-right: 10px;
+}
+
+.nav-dropdown-list {
+  background-color: #fff;
+  border-radius: 12px;
+}
+
+.nav-dropdown-list.w--open {
+  padding-top: 10px;
+  padding-bottom: 10px;
+}
+
+.nav-dropdown-link {
+  padding-top: 5px;
+  padding-bottom: 5px;
+  font-size: 14px;
+}
+
+.nav-dropdown-link:focus-visible {
+  outline-offset: 0px;
+  color: #0050bd;
+  border-radius: 5px;
+  outline: 2px solid #0050bd;
+}
+
+.nav-dropdown-link[data-wf-focus-visible] {
+  outline-offset: 0px;
+  color: #0050bd;
+  border-radius: 5px;
+  outline: 2px solid #0050bd;
+}
+
+.nav-divider {
+  background-color: #e4ebf3;
+  width: 1px;
+  height: 22px;
+  margin-left: 15px;
+  margin-right: 15px;
+}
+
+.nav-link-accent {
+  color: #1a1b1f;
+  letter-spacing: .25px;
+  margin-left: 5px;
+  margin-right: 20px;
+  padding: 5px 10px;
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 20px;
+  text-decoration: none;
+}
+
+.nav-link-accent:hover {
+  color: #1a1b1fbf;
+}
+
+.button-primary {
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background-color: #1a1b1f;
+  padding: 12px 25px;
+  font-size: 12px;
+  line-height: 20px;
+  transition: all .2s;
+}
+
+.button-primary:hover {
+  color: #fff;
+  background-color: #32343a;
+}
+
+.button-primary:active {
+  background-color: #43464d;
+}
+
+.top-index {
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  display: flex;
+}
+
+.kontener-top-index {
+  flex-flow: column;
+  justify-content: center;
+  align-items: flex-start;
+  max-width: none;
+  display: flex;
+  position: relative;
+  top: -104px;
+}
+
+.div-napis-doktor {
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10px;
+  display: flex;
+  position: relative;
+  top: auto;
+  right: auto;
+}
+
+.tekst_doktor_duzy {
+  color: #e8eaec;
+  font-family: Yeseva One, sans-serif;
+  font-size: 450px;
+  position: relative;
+  top: 400px;
+}
+
+.text-block {
+  font-size: 22px;
+}
+
+.f-logo {
+  width: 100px;
+}
+
+.f-navigation-button {
+  outline-offset: 0px;
+  color: #fff;
+  text-align: center;
+  letter-spacing: -.02em;
+  background-color: #8837fb;
+  background-image: url('../images/client_1client.avif');
+  background-position: 5%;
+  background-repeat: no-repeat;
+  background-size: 15%;
+  border-radius: 0;
+  outline: 2px solid #0000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px 20px 20px 53px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+  transition-property: all;
+  transition-duration: .2s;
+  transition-timing-function: ease;
+  display: flex;
+}
+
+.f-navigation-button:hover {
+  background-color: #282556;
+}
+
+.f-navigation-logo-link {
+  text-decoration: none;
+  display: none;
+}
+
+.napis-logo-top {
+  color: #fff;
+  text-align: left;
+  flex-flow: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding-left: 10px;
+  font-size: 22px;
+  line-height: 20px;
+  text-decoration: none;
+  display: flex;
+}
+
+.napis-logo-top:hover {
+  text-decoration: none;
+}
+
+.f-navigation {
+  z-index: 99;
+  color: #000;
+  background-color: #fff0;
+  align-items: center;
+  width: 100%;
+  min-height: 88px;
+  margin-top: 0;
+  padding: 24px 5%;
+  font-family: Clashdisplay, Arial, sans-serif;
+  display: flex;
+  position: relative;
+  top: 0;
+  bottom: auto;
+}
+
+.f-navigation-button-jezyk {
+  outline-offset: 0px;
+  color: #fff;
+  text-align: center;
+  letter-spacing: -.02em;
+  background-color: #8837fb;
+  border-radius: 0;
+  outline: 2px solid #0000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+  transition-property: all;
+  transition-duration: .2s;
+  transition-timing-function: ease;
+  display: flex;
+}
+
+.f-navigation-button-jezyk:hover {
+  background-color: #282556;
+}
+
+.f-navigation-content {
+  grid-column-gap: 8px;
+  align-items: center;
+  display: flex;
+}
+
+.f-navigation-container {
+  justify-content: flex-end;
+  align-items: center;
+  width: 100%;
+  max-width: 1350px;
+  margin-left: auto;
+  margin-right: auto;
+  display: flex;
+}
+
+.f-navigation-menu {
+  grid-column-gap: 6px;
+  align-items: center;
+  display: flex;
+  position: static;
+}
+
+.f-navigation-button-mobile {
+  outline-offset: 0px;
+  color: #fff;
+  text-align: center;
+  letter-spacing: -.02em;
+  background-color: #0d2249;
+  border-radius: 25px;
+  outline: 2px solid #0000;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+  transition-property: all;
+  transition-duration: .2s;
+  transition-timing-function: ease;
+  display: block;
+}
+
+.f-navigation-button-mobile:hover {
+  color: #0d2249;
+  background-color: #26aae3;
+}
+
+.f-navigation-link {
+  color: #000;
+  letter-spacing: -.01em;
+  white-space: nowrap;
+  background-color: #0000;
+  border-radius: 50px;
+  margin-right: 29px;
+  padding: 8px 24px;
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 24px;
+  text-decoration: none;
+  transition: all .35s;
+  position: relative;
+}
+
+.f-navigation-link:hover {
+  color: #160042;
+  background-color: #ebebeb;
+  border-radius: 25px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.f-navigation-link.w--current {
+  color: #000;
+}
+
+.bold-logo-top {
+  font-size: 28px;
+  font-weight: 600;
+}
+
+.div-obrazek-doktor {
+  position: relative;
+  top: 140px;
+}
+
+.div-top-opis {
+  flex-flow: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  width: 100%;
+  font-family: Yeseva One, sans-serif;
+  font-size: 59px;
+  line-height: 60px;
+  display: flex;
+  position: relative;
+  top: -300px;
+}
+
+.tekst-opis-top {
+  color: #0c2047;
+  text-align: left;
+  width: 740px;
+  margin-bottom: 45px;
+}
+
+.niebieski {
+  color: #26aae3;
+  text-align: left;
+}
+
+.butto-czat {
+  background-color: #0d2249;
+  border-radius: 20px;
+  margin-right: 29px;
+  padding: 10px 30px;
+  font-size: 35px;
+}
+
+.div-logo-duze {
+  position: absolute;
+  inset: 135px auto auto 0%;
+}
+
+.img-logo-duze {
+  width: 105px;
+}
+
+.sekcja2 {
+  background-image: url('../images/bg_odcisk.jpg');
+  background-position: 0%;
+  background-repeat: no-repeat;
+  background-size: auto;
+  height: 1400px;
+  position: relative;
+  top: -200px;
+}
+
+.kontener2 {
+  max-width: 960px;
+}
+
+.div-zdrowie {
+  background-color: #f1f5fa;
+  border-radius: 20px;
+  width: 790px;
+  padding: 100px 40px;
+  position: relative;
+  left: 59px;
+}
+
+.tekst-naglowek-zdrowie {
+  color: #0c2148;
+  padding-top: 0;
+  padding-bottom: 40px;
+  font-family: Yeseva One, sans-serif;
+  font-size: 50px;
+}
+
+.teks-opis-boxy {
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 35px;
+}
+
+.div-zalety {
+  background-color: #0d2249;
+  background-image: url('../images/bg_zalety.png');
+  background-position: 100%;
+  background-repeat: no-repeat;
+  background-size: 400px;
+  border-radius: 20px;
+  width: 790px;
+  padding: 60px 60px 100px 40px;
+  position: relative;
+  top: 104px;
+}
+
+.tekst-naglowek-zalety {
+  color: #fff;
+  text-align: right;
+  padding-top: 0;
+  padding-bottom: 40px;
+  font-family: Yeseva One, sans-serif;
+  font-size: 50px;
+}
+
+.teks-opis-boxy-bialy {
+  color: #fff;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 28px;
+  font-weight: 300;
+  line-height: 35px;
+}
+
+.lista-zalety-edoktor {
+  text-align: right;
+  padding-bottom: 20px;
+}
+
+.lista-e-doktor {
+  list-style-type: none;
+}
+
+.kontener-jak-to-dziala {
+  width: 1660px;
+  max-width: none;
+  position: relative;
+  top: 350px;
+}
+
+.cell-naglowek-jak-to-dziala, .cell-boxy-jak-to-dziala {
+  justify-content: center;
+  align-items: center;
+}
+
+.tekst-naglowek-jak-to-dziala {
+  color: #0c2148;
+  padding-top: 0;
+  padding-bottom: 40px;
+  font-family: Yeseva One, sans-serif;
+  font-size: 85px;
+}
+
+.box-dziala {
+  background-color: #f1f5fa;
+  border-radius: 25px;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  width: 400px;
+  height: 400px;
+  display: flex;
+}
+
+.tekst-box-pisanie {
+  color: #0c2148;
+  text-align: center;
+  width: 80%;
+  margin-bottom: 20px;
+  padding-top: 0;
+  font-family: Yeseva One, sans-serif;
+  font-size: 32px;
+  line-height: 30px;
+}
+
+.img-box-jak-to-dziala {
+  max-width: none;
+  padding-bottom: 40px;
+}
+
+.tekst-male-literki {
+  text-align: center;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 19px;
+  font-weight: 300;
+}
+
+.img-box-jak-to-dziala-copy {
+  max-width: 80%;
+  padding-top: 44px;
+  padding-bottom: 20px;
+}
+
+.kontener3 {
+  flex-flow: row;
+  justify-content: center;
+  align-items: center;
+  max-width: 1500px;
+  display: flex;
+}
+
+.div-telefon {
+  background-color: #00800000;
+  background-image: url('../images/telefon.png');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: auto;
+  justify-content: center;
+  align-items: center;
+  width: 964px;
+  height: 1200px;
+  display: flex;
+  position: relative;
+}
+
+.loader-wrapper {
+  grid-column-gap: .5rem;
+  grid-row-gap: .5rem;
+  border: 1px #000;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
+  display: flex;
+}
+
+.typedjs-wrapper {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  color: #000;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  display: flex;
+}
+
+.typedjs-repeats {
+  display: inline;
+}
+
+.text-color-grey {
+  color: #000;
+}
+
+.div-block-10 {
+  flex: 0 auto;
+  align-items: center;
+  height: auto;
+  padding: 0;
+  display: flex;
+  position: static;
+  inset: 0% 0% auto auto;
+}
+
+.typedjs-simple {
+  display: inline;
+}
+
+.typedjs-wrapper-2 {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #7ccd95;
+  flex-flow: row;
+  justify-content: flex-start;
+  align-items: center;
+  width: 60%;
+  height: 80px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-weight: 300;
+  display: flex;
+}
+
+.typedjs-multiple {
+  display: inline;
+}
+
+.text-field {
+  background-color: #28272980;
+  border: 1px solid #28272980;
+  border-radius: 4rem;
+}
+
+.text-field.typedjs-input {
+  color: #fbf9fc;
+  margin-bottom: -.625rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+  font-size: 1.25rem;
+  display: inline-block;
+}
+
+.text-color-grey-2 {
+  color: #fbf9fc80;
+}
+
+.warning-message-wrapper {
+  background-color: #0000;
+  flex: 1;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  padding: 0;
+  display: flex;
+}
+
+.typedjs-cursor {
+  display: inline;
+}
+
+.main-wrapper {
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  background-color: #000;
+  grid-template-rows: 1fr;
+  grid-template-columns: 1fr;
+  grid-auto-columns: 1fr;
+  align-items: stretch;
+  height: 100vh;
+  display: grid;
+  overflow: hidden;
+}
+
+.form-block {
+  margin-bottom: 0;
+}
+
+.tips-container {
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  grid-template-rows: auto;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  grid-auto-columns: 1fr;
+  place-items: center;
+  display: grid;
+}
+
+.warning-message_component {
+  z-index: 9999;
+  background-color: #eedf14f5;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  padding: 8px 16px;
+  display: flex;
+  position: absolute;
+  inset: 0% 0% auto;
+}
+
+.text-size-small {
+  font-size: .875rem;
+}
+
+.typedjs-smart {
+  display: inline;
+}
+
+.image-2 {
+  cursor: pointer;
+  height: auto;
+}
+
+.typedjs-fade {
+  display: inline;
+}
+
+.typedjs-no-cursor {
+  height: 1.5rem;
+}
+
+.loader-wrapper-2 {
+  grid-column-gap: .5rem;
+  grid-row-gap: .5rem;
+  border: 1px solid #0000;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 45%;
+  height: 350px;
+  margin-top: 69px;
+  margin-left: 62px;
+  display: flex;
+}
+
+.typedjs-wrapper-2a {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #7ccd95;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 40%;
+  padding-top: 20px;
+  padding-bottom: 10px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-weight: 300;
+  display: flex;
+}
+
+.typedjs-simple2 {
+  display: inline;
+}
+
+.typedjs-wrapper-szary {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #0c2148;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 60%;
+  height: 80px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-weight: 300;
+  display: flex;
+}
+
+.typedjs-wrapper3 {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #7ccd95;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 60%;
+  height: 80px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-weight: 300;
+  display: flex;
+}
+
+.typedjs-simple3 {
+  display: inline;
+}
+
+.hero-heading-left {
+  background-color: #f5f7fa00;
+  border: 1px #000;
+  padding: 80px 30px 0;
+  position: relative;
+}
+
+.kontener-sekcja4 {
+  width: 100%;
+  max-width: 1660px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero-wrapper {
+  justify-content: space-between;
+  align-items: center;
+  display: flex;
+}
+
+.hero-split {
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  max-width: 46%;
+  display: flex;
+}
+
+.margin-bottom-24px {
+  margin-bottom: 24px;
+}
+
+.button-primary-2 {
+  color: #fff;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  background-color: #1a1b1f;
+  padding: 12px 25px;
+  font-size: 12px;
+  line-height: 20px;
+  transition: all .2s;
+}
+
+.button-primary-2:hover {
+  color: #fff;
+  background-color: #32343a;
+}
+
+.button-primary-2:active {
+  background-color: #43464d;
+}
+
+.shadow-two {
+  box-shadow: 0 4px 24px #96a3b514;
+}
+
+.liczba100 {
+  color: #0c2148;
+  font-family: Yeseva One, sans-serif;
+  font-size: 120px;
+}
+
+.div-liczba-100 {
+  flex-flow: row;
+  align-items: center;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  display: flex;
+}
+
+.tekst-liczba-100 {
+  color: #0c2148;
+  width: 70%;
+  padding-left: 29px;
+  font-family: Yeseva One, sans-serif;
+  font-size: 55px;
+  line-height: 50px;
+}
+
+.cell-lewa-liczba100 {
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.div-obrazek-kobieta-chora {
+  width: 877px;
+}
+
+.sekcja5 {
+  background-image: url('../images/bg-sekcja5.jpg');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: auto;
+  height: 936px;
+  margin-bottom: 72px;
+  position: relative;
+}
+
+.kontener5 {
+  max-width: 1680px;
+}
+
+.cell-liczba1 {
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.div-liczba1 {
+  text-align: center;
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  display: flex;
+}
+
+.tekst-liczba {
+  color: #0c2148;
+  padding-bottom: 50px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 122px;
+  font-weight: 600;
+}
+
+.tekst-napis-pod-liczba {
+  color: #0c2148;
+  width: 65%;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 33px;
+  font-weight: 200;
+  line-height: 30px;
+}
+
+.tekst-liczba-mniejsza {
+  color: #0c2148;
+  padding-bottom: 20px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 88px;
+  font-weight: 600;
+}
+
+.quick-stack {
+  height: 950px;
+}
+
+.cell-liczba2 {
+  justify-content: center;
+  align-items: center;
+}
+
+.cell3 {
+  padding-top: 140px;
+}
+
+.cell4 {
+  padding-top: 350px;
+  padding-left: 113px;
+}
+
+.foot {
+  background-color: #132646;
+}
+
+.kontener-foot {
+  max-width: 1350px;
+  margin-top: 0;
+  padding-top: 53px;
+  padding-bottom: 60px;
+}
+
+.cell-foot-lewa {
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.cell-foot-prawa {
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+  flex-flow: row;
+  justify-content: space-around;
+  align-items: flex-end;
+}
+
+.div-logo-foot {
+  width: 192px;
+  padding-bottom: 14px;
+}
+
+.tekst-pisanie-foot {
+  color: #fff;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+}
+
+.quick-stack-foot {
+  grid-column-gap: 0px;
+  grid-row-gap: 20px;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.link {
+  color: #fff;
+  text-decoration: none;
+  transition: color .2s;
+}
+
+.link:hover {
+  color: #26aae3;
+  text-decoration: underline;
+}
+
+.tekst_doktor_duzy-tets {
+  color: #fff;
+  -webkit-text-stroke-width: 1px;
+  -webkit-text-stroke-color: #cf4949;
+  font-family: Yeseva One, sans-serif;
+  font-size: 450px;
+  position: relative;
+  top: 400px;
+}
+
+.napis1 {
+  position: absolute;
+  inset: 2% auto auto 29%;
+}
+
+.div-napis2 {
+  width: 150px;
+  position: absolute;
+  inset: 17% auto auto 9%;
+}
+
+.tekst-telefon-okrag {
+  color: #0c2148;
+  text-align: right;
+  width: 150px;
+  font-family: Yeseva One, sans-serif;
+  font-size: 26px;
+  line-height: 25px;
+}
+
+.div-napis3 {
+  position: absolute;
+  top: 36%;
+  bottom: auto;
+  left: -101px;
+}
+
+.div-napis4 {
+  position: absolute;
+  top: 62%;
+  left: -101px;
+}
+
+.div-napis5 {
+  position: absolute;
+  top: 86%;
+  left: 365px;
+}
+
+.div-napis6 {
+  position: absolute;
+  top: 28%;
+  right: -190px;
+}
+
+.div-napis7 {
+  position: absolute;
+  top: 62%;
+  right: -158px;
+}
+
+.tekst-telefon-okrag-wiecej {
+  color: #0c2148;
+  text-align: center;
+  width: 200px;
+  font-family: Yeseva One, sans-serif;
+  font-size: 26px;
+  line-height: 25px;
+}
+
+.tekst-telefon-okra-prawa {
+  color: #0c2148;
+  text-align: left;
+  width: 200px;
+  font-family: Yeseva One, sans-serif;
+  font-size: 26px;
+  line-height: 25px;
+}
+
+.tekst-telefon-czat {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.teks-telefon-czat-bialy {
+  color: #fff;
+}
+
+.typedjs-wrapper-szary4 {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #0c2148;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 60%;
+  height: 80px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-weight: 300;
+  display: flex;
+}
+
+.sekcja3-mobile {
+  height: 1400px;
+  display: none;
+}
+
+.div-telefon-mobile {
+  background-color: #00800000;
+  background-image: url('../images/telefon.png');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: auto;
+  justify-content: center;
+  align-items: center;
+  width: 964px;
+  height: 1200px;
+  display: flex;
+  position: relative;
+}
+
+.kontener3-mobile {
+  flex-flow: row;
+  justify-content: center;
+  align-items: center;
+  max-width: 1500px;
+  display: flex;
+}
+
+.typedjs-wrapper-2-mobile {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #7ccd95;
+  flex-flow: row;
+  justify-content: flex-start;
+  align-items: center;
+  width: 60%;
+  height: 80px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-weight: 300;
+  display: flex;
+}
+
+.typedjs-wrapper-szary-mobile {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #0c2148;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 60%;
+  height: 80px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-weight: 300;
+  display: flex;
+}
+
+.typedjs-wrapper3-mobile {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #7ccd95;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 60%;
+  height: 80px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-weight: 300;
+  display: flex;
+}
+
+.typedjs-wrapper-szary4-mobile {
+  grid-column-gap: 1rem;
+  grid-row-gap: 1rem;
+  background-color: #0c2148;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 60%;
+  height: 80px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+  padding-left: 20px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-weight: 300;
+  display: flex;
+}
+
+.tekst-telefon-czat-mobile {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.loader-wrapper-2-mobile {
+  grid-column-gap: .5rem;
+  grid-row-gap: .5rem;
+  border: 1px solid #0000;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 45%;
+  height: 350px;
+  margin-left: 62px;
+  display: flex;
+}
+
+.loader-wrapper-3-mobile {
+  grid-column-gap: .5rem;
+  grid-row-gap: .5rem;
+  border: 1px solid #0000;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  width: 45%;
+  height: 350px;
+  margin-left: 62px;
+  display: none;
+}
+
+.kontener2-chat {
+  max-width: 1660px;
+}
+
+.div-dymek-zielony2 {
+  background-color: #5f7a67;
+  border-radius: 20px;
+  width: 70%;
+  margin-top: 27px;
+  margin-left: 35px;
+  padding: 20px;
+}
+
+.div-block-miniaturka-doktor {
+  justify-content: flex-start;
+  align-items: center;
+  margin-bottom: 0;
+  padding-top: 30px;
+  padding-bottom: 10px;
+  padding-left: 20px;
+  display: flex;
+}
+
+.div-dymek-bialy {
+  background-color: #fff;
+  border-radius: 20px;
+  width: 70%;
+  margin-top: 27px;
+  margin-left: auto;
+  margin-right: 60px;
+  padding: 20px;
+}
+
+.tekst-infomracja-medyczna {
+  width: 80%;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 11px;
+}
+
+.div-dymek-szary {
+  background-color: #e8eaec00;
+  border-radius: 20px;
+  flex-flow: row;
+  justify-content: center;
+  align-items: center;
+  width: 70%;
+  margin-top: 63px;
+  margin-left: auto;
+  margin-right: 0;
+  padding: 0;
+  display: flex;
+}
+
+.div-dymek-granat {
+  color: #fff;
+  background-color: #132646;
+  border-radius: 20px;
+  width: 100%;
+  margin-top: 0;
+  margin-left: 0;
+  padding: 20px;
+}
+
+.div-dymek-oczekiwanie {
+  background-color: #13264600;
+  border-radius: 20px;
+  width: 70%;
+  margin-top: 27px;
+  margin-left: 35px;
+  padding: 20px;
+}
+
+.div-ikona-wyslij {
+  flex-flow: column;
+  justify-content: center;
+  align-items: flex-start;
+  width: 80px;
+  padding-left: 9px;
+  display: flex;
+}
+
+.cell-informacja-medyczna {
+  justify-content: flex-start;
+  align-items: center;
+}
+
+.tekst-dymek-rozmowa {
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  width: 100%;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 18px;
+}
+
+.tekst-dymek-rozmowa-podsumowanie {
+  color: #fff;
+  white-space: normal;
+  word-break: normal;
+  overflow-wrap: anywhere;
+  width: 100%;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 18px;
+}
+
+.div-chat-diagnoza {
+  background-color: #e8eaec66;
+  border-radius: 0;
+  flex: 0 auto;
+  width: 80%;
+  height: 65vh;
+  padding-bottom: 20px;
+  overflow: auto;
+}
+
+.cell-chat {
+  justify-content: center;
+  align-items: center;
+}
+
+.sekcja2-chat {
+  height: auto;
+  margin-bottom: 87px;
+  display: block;
+  position: static;
+  top: -200px;
+}
+
+.div-chat-belka-gora {
+  background-color: #132646;
+  flex-flow: row;
+  justify-content: center;
+  align-items: center;
+  width: 80%;
+  display: block;
+}
+
+.button {
+  background-color: #3898ec00;
+  background-image: url('../images/arrow_send.png');
+  background-position: 50%;
+  background-repeat: no-repeat;
+  background-size: contain;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.tekst-gorna-belka {
+  color: #fff;
+  padding-left: 20px;
+  font-family: Yeseva One, sans-serif;
+  font-size: 22px;
+}
+
+.img-doktor-chat-miniaturka {
+  width: 5%;
+  max-width: 35%;
+}
+
+.div-dymek-zielony {
+  background-color: #7ccd95;
+  border-radius: 20px;
+  width: 70%;
+  margin-top: 27px;
+  margin-left: 35px;
+  padding: 20px;
+}
+
+.div-obrazek-choroba {
+  display: none;
+  position: relative;
+  top: -100px;
+  right: -95px;
+}
+
+.div-top-opis-choroba {
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  font-family: Yeseva One, sans-serif;
+  font-size: 59px;
+  line-height: 60px;
+  display: flex;
+  position: absolute;
+  inset: 170px auto auto;
+}
+
+.tekst_choroba_duzy {
+  color: #e8eaec;
+  text-align: right;
+  font-family: Yeseva One, sans-serif;
+  font-size: 240px;
+  line-height: 150px;
+  position: relative;
+  top: auto;
+  left: auto;
+  right: auto;
+}
+
+.kontener-top-index-choroba {
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  width: 1560px;
+  max-width: none;
+  display: flex;
+  position: relative;
+  top: auto;
+}
+
+.tekst-opis-top-choroba {
+  color: #0c2047;
+  text-align: right;
+  width: 100%;
+  margin-bottom: 45px;
+  margin-right: 50px;
+}
+
+.top-index-choroba {
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  height: 550px;
+  display: flex;
+}
+
+.overage-butt {
+  background-color: #0d2249;
+  width: 150px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 16px;
+}
+
+.popup-terms-text {
+  text-align: center;
+  margin-top: 30px;
+  font-family: Clashdisplay, Arial, sans-serif;
+}
+
+.age-verif-parent {
+  z-index: 99;
+  background-color: #191712bf;
+  border: 1px solid #000;
+  flex-direction: column-reverse;
+  justify-content: center;
+  align-items: center;
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  position: fixed;
+  top: 0;
+}
+
+.popup-head {
+  color: #0d2249;
+  text-align: center;
+  margin-top: 15px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 600;
+}
+
+.underage-butt {
+  color: #0d2249;
+  background-color: #fff;
+  border: 2px solid #0d2249;
+  width: 150px;
+  margin-left: 15px;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 16px;
+}
+
+.popup-button-div {
+  text-align: center;
+}
+
+.error-msg {
+  text-align: center;
+  background-color: #282828;
+  border: 1px solid #282828;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+  width: 100%;
+  padding-top: 10px;
+  padding-bottom: 10px;
+  display: none;
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.error-text {
+  color: #fff;
+  font-size: 18px;
+}
+
+.age-popup {
+  background-color: #fff;
+  border-radius: 15px;
+  align-self: center;
+  width: 400px;
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 35px 30px;
+  position: relative;
+  top: 0%;
+  left: 0;
+}
+
+.sekcja6-baza-chorob {
+  margin-top: 150px;
+  padding-bottom: 100px;
+}
+
+.kontener6 {
+  max-width: 1680px;
+}
+
+.quick-baza-chorob {
+  grid-column-gap: 0px;
+  grid-row-gap: 0px;
+}
+
+.cell-baza-chorob {
+  border-right: 1px solid #0000001a;
+  justify-content: flex-start;
+  align-items: center;
+  transition: background-color .2s cubic-bezier(.165, .84, .44, 1);
+}
+
+.cell-baza-chorob:hover {
+  background-color: #3e698833;
+}
+
+.div-nazwa-choroby {
+  border-bottom: 1px solid #0000001a;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  height: 250px;
+  padding-top: 100px;
+  padding-bottom: 100px;
+  display: flex;
+}
+
+.tekst-nazwa-choroby {
+  color: #0c2148;
+  text-align: center;
+  width: 80%;
+  font-family: Yeseva One, sans-serif;
+  font-size: 36px;
+}
+
+.tekst-nazwa-choroby:hover {
+  color: #fff;
+}
+
+.cell-baza-chorob-bez-lini {
+  border-right: 1px #0000001a;
+  justify-content: flex-start;
+  align-items: center;
+  transition: background-color .2s cubic-bezier(.165, .84, .44, 1);
+}
+
+.cell-baza-chorob-bez-lini:hover {
+  background-color: #3e698833;
+}
+
+.button-lista-chor-b {
+  background-color: #0d2249;
+  border-radius: 18px;
+  margin-top: 45px;
+  padding: 25px 40px;
+  font-family: Yeseva One, sans-serif;
+  font-size: 25px;
+}
+
+.div-nazwa-choroby-dol-bez-linii {
+  border-bottom: 1px #0000001a;
+  flex-flow: column;
+  justify-content: flex-start;
+  align-items: center;
+  width: 100%;
+  height: 250px;
+  padding-top: 100px;
+  padding-bottom: 100px;
+  display: flex;
+}
+
+.butto-baza {
+  background-color: #0d2249;
+  border-radius: 20px;
+  margin-right: 29px;
+  padding: 10px 30px;
+  font-size: 35px;
+}
+
+.div-napis-choroba {
+  flex-flow: column;
+  justify-content: center;
+  align-items: center;
+  padding-top: 10px;
+  display: flex;
+  position: relative;
+  top: auto;
+  right: auto;
+}
+
+.cell {
+  border-top: 1px solid #ffffff1a;
+  justify-content: flex-start;
+  align-items: flex-end;
+  padding-top: 29px;
+  padding-right: 20px;
+}
+
+.tekst-pisanie-foot-projekt {
+  color: #ffffff80;
+  font-family: Clashdisplay, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 300;
+}
+
+.link-dol {
+  color: #fff6;
+  text-decoration: none;
+}
+
+.link-dol:hover {
+  color: #26aae340;
+}
+
+@media screen and (max-width: 991px) {
+  .container {
+    max-width: 728px;
+  }
+
+  .nav-menu-wrapper {
+    background-color: #0000;
+  }
+
+  .nav-menu-two {
+    background-color: #fff;
+    border-radius: 50px;
+    flex-wrap: wrap;
+    justify-content: space-around;
+    align-items: center;
+    margin-top: 10px;
+    padding: 20px;
+    display: flex;
+    box-shadow: 0 8px 50px #0000000d;
+  }
+
+  .nav-link {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .nav-dropdown-list.shadow-three.w--open {
+    position: absolute;
+  }
+
+  .menu-button {
+    padding: 12px;
+  }
+
+  .menu-button.w--open {
+    color: #fff;
+    background-color: #a6b1bf;
+  }
+
+  .kontener-top-index {
+    justify-content: center;
+    align-items: center;
+    position: static;
+    top: auto;
+  }
+
+  .div-napis-doktor {
+    padding-top: 0;
+  }
+
+  .tekst_doktor_duzy {
+    font-size: 200px;
+    top: 200px;
+  }
+
+  .f-logo {
+    width: 80px;
+  }
+
+  .f-navigation-menu-button {
+    color: #fff;
+    background-color: #0d2249;
+    border: 1px solid #f3f5fb;
+    border-radius: 0;
+    padding: 10px;
+  }
+
+  .f-navigation-menu-button.w--open {
+    background-color: #160042;
+    border-color: #fff;
+  }
+
+  .f-navigation-button {
+    display: block;
+  }
+
+  .f-navigation-logo-link {
+    margin-right: 0;
+  }
+
+  .f-navigation {
+    justify-content: flex-start;
+    align-items: center;
+    margin-top: 0;
+    position: relative;
+  }
+
+  .f-navigation-button-jezyk {
+    display: block;
+  }
+
+  .f-navigation-content {
+    align-items: center;
+    width: auto;
+    display: flex;
+  }
+
+  .f-navigation-container {
+    justify-content: flex-end;
+  }
+
+  .f-navigation-menu {
+    color: #fff;
+    background-color: #fff;
+    padding: 12px;
+    position: absolute;
+  }
+
+  .f-navigation-menu.w--open {
+    background-color: #282556;
+    border-color: #fff;
+  }
+
+  .f-navigation-button-mobile {
+    display: none;
+  }
+
+  .f-navigation-link {
+    color: #160042;
+    width: 100%;
+    font-size: 22px;
+  }
+
+  .div-obrazek-doktor {
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+    display: flex;
+    top: auto;
+  }
+
+  .img-doktor {
+    width: 580px;
+    max-width: 80%;
+  }
+
+  .div-top-opis {
+    justify-content: center;
+    align-items: center;
+    top: -26px;
+  }
+
+  .tekst-opis-top {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 50px;
+    line-height: 45px;
+  }
+
+  .div-logo-duze {
+    top: 45px;
+  }
+
+  .img-logo-duze {
+    max-width: 80%;
+  }
+
+  .sekcja2 {
+    height: auto;
+    position: static;
+  }
+
+  .cell-zdrowie-pod-kontrola, .cell-zalety {
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .div-zdrowie {
+    flex-flow: column;
+    justify-content: center;
+    align-items: flex-start;
+    width: 90%;
+    height: 450px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    display: flex;
+    position: static;
+    left: auto;
+  }
+
+  .tekst-naglowek-zdrowie {
+    text-align: center;
+    font-size: 35px;
+  }
+
+  .teks-opis-boxy {
+    text-align: center;
+    font-size: 22px;
+  }
+
+  .div-zalety {
+    text-align: left;
+    flex-flow: column;
+    justify-content: center;
+    align-items: flex-end;
+    width: 90%;
+    height: 450px;
+    padding-bottom: 60px;
+    padding-right: 40px;
+    display: flex;
+    position: static;
+  }
+
+  .tekst-naglowek-zalety {
+    text-align: center;
+    font-size: 35px;
+  }
+
+  .teks-opis-boxy-bialy {
+    text-align: right;
+    font-size: 22px;
+  }
+
+  .kontener-jak-to-dziala {
+    max-width: 90%;
+    position: static;
+  }
+
+  .quick-jak-to-dziala {
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+  }
+
+  .tekst-naglowek-jak-to-dziala {
+    font-size: 50px;
+  }
+
+  .box-dziala {
+    width: 90%;
+  }
+
+  .sekcja3 {
+    display: none;
+  }
+
+  .div-telefon {
+    background-size: 1000px;
+    width: 90%;
+  }
+
+  .loader-wrapper {
+    width: 100%;
+  }
+
+  .div-block-10 {
+    flex: 0 auto;
+    align-items: center;
+    height: 100%;
+    padding: 0;
+    display: flex;
+    position: static;
+    inset: 0% 0% auto auto;
+  }
+
+  .typedjs-wrapper-2 {
+    width: 40%;
+  }
+
+  .warning-message-wrapper {
+    background-color: #0000;
+    padding: 0;
+  }
+
+  .warning-message_component {
+    background-color: #eedf14f5;
+    padding: 8px;
+  }
+
+  .loader-wrapper-2 {
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .typedjs-wrapper-szary, .typedjs-wrapper3 {
+    width: 40%;
+  }
+
+  .kontener-sekcja4 {
+    width: 95%;
+    max-width: 728px;
+  }
+
+  .hero-wrapper {
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    margin-bottom: -40px;
+  }
+
+  .hero-split {
+    max-width: 100%;
+    margin-bottom: 40px;
+  }
+
+  .quick-stack4 {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .cell-lewa-liczba100 {
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 40px;
+  }
+
+  .cell-prawa-liczba100 {
+    text-align: left;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .div-obrazek-kobieta-chora {
+    width: auto;
+    max-width: 80%;
+  }
+
+  .kontener5 {
+    max-width: 90%;
+  }
+
+  .div-liczba1 {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .cell3 {
+    justify-content: center;
+    align-items: center;
+    padding-top: 20px;
+  }
+
+  .cell4 {
+    padding-top: 0;
+    padding-left: 0;
+  }
+
+  .kontener-foot {
+    padding-bottom: 20px;
+  }
+
+  .cell-foot-lewa {
+    justify-content: center;
+    align-items: center;
+    padding-bottom: 46px;
+  }
+
+  .cell-foot-prawa {
+    grid-column-gap: 16px;
+    grid-row-gap: 16px;
+    flex-flow: column;
+    justify-content: space-around;
+    align-items: center;
+  }
+
+  .tekst_doktor_duzy-tets {
+    font-size: 200px;
+    top: 200px;
+  }
+
+  .tekst-telefon-czat, .teks-telefon-czat-bialy {
+    font-size: 12px;
+  }
+
+  .typedjs-wrapper-szary4 {
+    width: 40%;
+  }
+
+  .sekcja3-mobile {
+    height: auto;
+    display: flex;
+  }
+
+  .div-telefon-mobile {
+    background-size: 1000px;
+    width: 99%;
+    height: 850px;
+    padding-top: 40px;
+  }
+
+  .kontener3-mobile {
+    width: 95%;
+    padding-top: 109px;
+  }
+
+  .typedjs-wrapper-2-mobile {
+    width: 27%;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .typedjs-wrapper-szary-mobile {
+    width: 27%;
+    padding-right: 20px;
+  }
+
+  .typedjs-wrapper3-mobile {
+    width: 27%;
+    padding-right: 0;
+  }
+
+  .typedjs-wrapper-szary4-mobile {
+    width: 38%;
+    display: none;
+  }
+
+  .tekst-telefon-czat-mobile {
+    font-size: 12px;
+  }
+
+  .loader-wrapper-2-mobile, .loader-wrapper-3-mobile {
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+  }
+
+  .icon {
+    font-size: 45px;
+  }
+
+  .div-chat-diagnoza {
+    height: 65vh;
+    padding-top: 20px;
+    padding-bottom: 40px;
+  }
+
+  .sekcja2-chat {
+    height: auto;
+    position: static;
+  }
+
+  .img-doktor-chat-miniaturka {
+    width: 15%;
+    max-width: none;
+  }
+
+  .div-obrazek-choroba {
+    justify-content: center;
+    align-items: center;
+    max-width: 100%;
+    display: none;
+    top: auto;
+    right: auto;
+  }
+
+  .img-choroba {
+    width: 580px;
+    max-width: 80%;
+  }
+
+  .div-top-opis-choroba {
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    top: auto;
+  }
+
+  .tekst_choroba_duzy {
+    font-size: 110px;
+    top: auto;
+  }
+
+  .kontener-top-index-choroba {
+    justify-content: center;
+    align-items: center;
+    width: auto;
+    max-width: 95%;
+    position: static;
+    top: auto;
+  }
+
+  .tekst-opis-top-choroba {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 50px;
+    line-height: 45px;
+  }
+
+  .top-index-choroba {
+    height: auto;
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+
+  .age-verif-parent {
+    display: flex;
+  }
+
+  .sekcja6-baza-chorob {
+    margin-top: 100px;
+  }
+
+  .kontener6 {
+    max-width: 90%;
+  }
+
+  .tekst-nazwa-choroby {
+    font-size: 25px;
+  }
+
+  .div-napis-choroba {
+    padding-top: 0;
+  }
+
+  .cell {
+    justify-content: center;
+    align-items: center;
+    padding-right: 0;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .navbar-logo-left-container {
+    max-width: 100%;
+  }
+
+  .navbar-brand {
+    padding-left: 0;
+  }
+
+  .nav-menu-two {
+    border-radius: 20px;
+    flex-direction: column;
+    padding-bottom: 30px;
+  }
+
+  .nav-link {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: inline-block;
+  }
+
+  .nav-dropdown {
+    flex-direction: column;
+    align-items: center;
+    display: flex;
+  }
+
+  .nav-dropdown-toggle {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .nav-dropdown-list.shadow-three {
+    box-shadow: 0 8px 50px #0000000d;
+  }
+
+  .nav-dropdown-list.shadow-three.w--open {
+    position: relative;
+  }
+
+  .nav-dropdown-list.shadow-three.mobile-shadow-hide {
+    box-shadow: none;
+  }
+
+  .nav-divider {
+    width: 200px;
+    max-width: 100%;
+    height: 1px;
+    margin-top: 10px;
+    margin-bottom: 10px;
+  }
+
+  .nav-link-accent {
+    margin-right: 5px;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: inline-block;
+  }
+
+  .mobile-margin-top-10 {
+    margin-top: 10px;
+  }
+
+  .kontener-top-index {
+    max-width: 100%;
+    position: relative;
+    top: auto;
+  }
+
+  .div-napis-doktor {
+    position: relative;
+    top: auto;
+  }
+
+  .tekst_doktor_duzy {
+    font-size: 150px;
+  }
+
+  .f-navigation-menu-button {
+    background-color: #0d2249;
+  }
+
+  .f-navigation-button {
+    display: none;
+  }
+
+  .f-navigation-logo-link {
+    display: block;
+  }
+
+  .napis-logo-top {
+    padding-left: 5px;
+  }
+
+  .f-navigation {
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .f-navigation-button-jezyk {
+    display: block;
+  }
+
+  .f-navigation-container {
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .f-navigation-button-mobile {
+    text-align: left;
+    background-image: none;
+    background-repeat: repeat;
+    background-size: auto;
+    padding-left: 20px;
+    display: block;
+  }
+
+  .div-obrazek-doktor {
+    justify-content: center;
+    align-items: center;
+    max-width: none;
+    position: relative;
+    top: -47px;
+  }
+
+  .img-doktor {
+    max-width: 70%;
+  }
+
+  .div-top-opis {
+    width: auto;
+    max-width: 90%;
+    top: -62px;
+  }
+
+  .tekst-opis-top {
+    width: auto;
+    font-size: 35px;
+    line-height: 30px;
+  }
+
+  .butto-czat {
+    margin-right: 0;
+    font-size: 28px;
+  }
+
+  .div-logo-duze {
+    top: 85px;
+  }
+
+  .img-logo-duze {
+    max-width: 60%;
+  }
+
+  .sekcja2 {
+    padding-left: 0;
+  }
+
+  .kontener2 {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .div-zdrowie {
+    width: 100%;
+    margin-left: 0;
+    padding-bottom: 60px;
+  }
+
+  .tekst-naglowek-zdrowie {
+    text-align: center;
+    font-size: 35px;
+  }
+
+  .teks-opis-boxy {
+    font-size: 20px;
+  }
+
+  .div-zalety {
+    width: 100%;
+    padding-bottom: 60px;
+    padding-right: 40px;
+    position: static;
+  }
+
+  .tekst-naglowek-zalety {
+    text-align: center;
+    font-size: 35px;
+  }
+
+  .teks-opis-boxy-bialy {
+    font-size: 20px;
+  }
+
+  .lista-zalety-edoktor {
+    text-align: center;
+  }
+
+  .quick-jak-to-dziala {
+    grid-column-gap: 45px;
+    grid-row-gap: 45px;
+  }
+
+  .cell-boxy-jak-to-dziala {
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+  }
+
+  .tekst-naglowek-jak-to-dziala {
+    text-align: center;
+    font-size: 35px;
+  }
+
+  .box-dziala {
+    width: 80%;
+    height: auto;
+    padding-top: 30px;
+    padding-bottom: 20px;
+  }
+
+  .tekst-box-pisanie {
+    font-size: 22px;
+  }
+
+  .img-box-jak-to-dziala, .img-box-jak-to-dziala-copy {
+    max-width: 25%;
+  }
+
+  .sekcja3 {
+    display: none;
+  }
+
+  .div-telefon {
+    width: 95%;
+    height: 800px;
+    display: none;
+  }
+
+  .loader-wrapper {
+    border-bottom: 1px solid #141314;
+    border-right-style: solid;
+    flex-direction: column-reverse;
+    justify-content: center;
+  }
+
+  .typedjs-wrapper-2 {
+    width: 50%;
+    font-size: 12px;
+  }
+
+  .warning-message-wrapper {
+    display: block;
+  }
+
+  .main-wrapper {
+    grid-template-columns: 100%;
+    width: 100%;
+    overflow: auto;
+  }
+
+  .tips-container {
+    grid-template-columns: 1fr 1fr;
+    position: relative;
+  }
+
+  .warning-message_component {
+    display: none;
+  }
+
+  .loader-wrapper-2 {
+    border: 1px solid #0000;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .typedjs-wrapper-szary, .typedjs-wrapper3 {
+    width: 50%;
+    font-size: 12px;
+  }
+
+  .hero-heading-left {
+    padding: 60px 15px;
+  }
+
+  .liczba100 {
+    padding-bottom: 40px;
+  }
+
+  .div-liczba-100 {
+    flex-flow: column;
+    width: 100%;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .tekst-liczba-100 {
+    text-align: center;
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 40px;
+    font-size: 35px;
+    line-height: 30px;
+  }
+
+  .cell-liczba1 {
+    justify-content: center;
+    align-items: center;
+  }
+
+  .tekst-liczba {
+    padding-bottom: 20px;
+    font-size: 65px;
+  }
+
+  .tekst-napis-pod-liczba {
+    font-size: 25px;
+    font-weight: 500;
+  }
+
+  .tekst-liczba-mniejsza {
+    font-size: 65px;
+  }
+
+  .quick-stack {
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+  }
+
+  .cell3 {
+    padding-top: 0;
+  }
+
+  .cell-foot-lewa {
+    padding-bottom: 20px;
+  }
+
+  .tekst_doktor_duzy-tets {
+    font-size: 150px;
+  }
+
+  .typedjs-wrapper-szary4 {
+    width: 50%;
+    font-size: 12px;
+  }
+
+  .sekcja3-mobile {
+    background-image: url('../images/telefon-mobile.png');
+    background-position: 50%;
+    background-repeat: no-repeat;
+    background-size: auto;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    height: 1200px;
+    display: flex;
+  }
+
+  .div-telefon-mobile {
+    width: 95%;
+    height: 800px;
+    display: none;
+  }
+
+  .typedjs-wrapper-2-mobile, .typedjs-wrapper-szary-mobile {
+    width: 45%;
+    font-size: 12px;
+  }
+
+  .typedjs-wrapper3-mobile {
+    width: 45%;
+    padding-right: 10px;
+    font-size: 12px;
+  }
+
+  .typedjs-wrapper-szary4-mobile {
+    width: 50%;
+    font-size: 12px;
+  }
+
+  .loader-wrapper-2-mobile {
+    border: 1px solid #0000;
+    flex-direction: column-reverse;
+    justify-content: flex-start;
+    align-items: center;
+  }
+
+  .loader-wrapper-3-mobile {
+    grid-column-gap: 2.3rem;
+    grid-row-gap: 2.3rem;
+    border: 1px solid #0000;
+    flex-direction: column-reverse;
+    justify-content: flex-end;
+    align-items: center;
+    padding-left: 20px;
+    padding-right: 20px;
+    display: flex;
+  }
+
+  .icon {
+    font-size: 35px;
+  }
+
+  .tekst-logo-top {
+    color: #0d2249;
+    font-size: 32px;
+    font-weight: 600;
+  }
+
+  .tekst-logo-top2linia {
+    color: #26aae3;
+    letter-spacing: normal;
+    white-space: normal;
+    overflow-wrap: normal;
+    font-size: 13px;
+    font-style: normal;
+  }
+
+  .kontener2-chat {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .div-dymek-zielony2 {
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .div-dymek-bialy {
+    width: 90%;
+    margin-right: 5px;
+  }
+
+  .div-dymek-szary {
+    background-color: #d1d7dd00;
+    width: 95%;
+  }
+
+  .div-dymek-oczekiwanie {
+    width: 95%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .sekcja2-chat {
+    padding-left: 0;
+  }
+
+  .tekst-gorna-belka {
+    font-size: 20px;
+  }
+
+  .img-doktor-chat-miniaturka {
+    width: 35%;
+  }
+
+  .div-dymek-zielony {
+    width: 90%;
+    margin-left: 10px;
+  }
+
+  .div-obrazek-choroba {
+    justify-content: center;
+    align-items: center;
+    max-width: none;
+    position: relative;
+    top: -47px;
+  }
+
+  .img-choroba {
+    max-width: 70%;
+  }
+
+  .div-top-opis-choroba {
+    width: auto;
+    max-width: 90%;
+    top: auto;
+  }
+
+  .tekst_choroba_duzy {
+    font-size: 90px;
+  }
+
+  .kontener-top-index-choroba {
+    max-width: 100%;
+    position: relative;
+    top: auto;
+  }
+
+  .tekst-opis-top-choroba {
+    width: auto;
+    font-size: 35px;
+    line-height: 30px;
+  }
+
+  .age-verif-parent {
+    display: flex;
+  }
+
+  .sekcja6-baza-chorob {
+    margin-top: 21px;
+  }
+
+  .quick-baza-chorob {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .tekst-nazwa-choroby {
+    word-break: break-all;
+    overflow-wrap: normal;
+    font-size: 20px;
+  }
+
+  .butto-baza {
+    margin-right: 0;
+    font-size: 28px;
+  }
+
+  .div-napis-choroba {
+    position: relative;
+    top: auto;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  .container {
+    max-width: none;
+  }
+
+  .nav-menu-two {
+    flex-direction: column;
+  }
+
+  .div-napis-doktor {
+    top: -47px;
+  }
+
+  .tekst_doktor_duzy {
+    font-size: 105px;
+  }
+
+  .text-block {
+    font-size: 18px;
+  }
+
+  .f-navigation-menu-button {
+    background-color: #0d2249;
+    justify-content: flex-end;
+    align-items: center;
+    display: block;
+  }
+
+  .f-navigation-button {
+    display: none;
+  }
+
+  .f-navigation-logo-link {
+    display: block;
+  }
+
+  .napis-logo-top {
+    font-size: 18px;
+  }
+
+  .f-navigation-button-jezyk {
+    display: none;
+  }
+
+  .f-navigation-container {
+    justify-content: space-between;
+  }
+
+  .f-navigation-button-mobile {
+    padding-top: 10px;
+    padding-bottom: 10px;
+    display: block;
+  }
+
+  .f-navigation-link {
+    font-size: 18px;
+  }
+
+  .bold-logo-top {
+    font-size: 22px;
+  }
+
+  .div-top-opis {
+    font-size: 45px;
+  }
+
+  .tekst-opis-top {
+    font-size: 25px;
+    line-height: 25px;
+  }
+
+  .butto-czat {
+    font-size: 20px;
+  }
+
+  .div-logo-duze {
+    top: 125px;
+  }
+
+  .img-logo-duze {
+    max-width: 40%;
+  }
+
+  .kontener2 {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .quick-zalety-i-zrdowei {
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .div-zdrowie {
+    width: 90%;
+    height: auto;
+    padding-top: 40px;
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+
+  .tekst-naglowek-zdrowie {
+    font-size: 30px;
+    line-height: 25px;
+  }
+
+  .teks-opis-boxy {
+    line-height: 30px;
+  }
+
+  .div-zalety {
+    width: 90%;
+    height: auto;
+    padding-right: 40px;
+  }
+
+  .tekst-naglowek-zalety {
+    text-align: center;
+    font-size: 30px;
+    line-height: 25px;
+  }
+
+  .teks-opis-boxy-bialy {
+    line-height: 20px;
+  }
+
+  .lista-e-doktor {
+    max-width: 100%;
+    padding-left: 0;
+  }
+
+  .quick-jak-to-dziala {
+    grid-column-gap: 16px;
+    grid-row-gap: 16px;
+    margin-top: 129px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .tekst-naglowek-jak-to-dziala {
+    font-size: 28px;
+    line-height: 25px;
+  }
+
+  .box-dziala {
+    width: 90%;
+    height: 300px;
+    padding-top: 20px;
+  }
+
+  .tekst-box-pisanie {
+    line-height: 20px;
+  }
+
+  .img-box-jak-to-dziala {
+    width: auto;
+    max-width: 30%;
+  }
+
+  .tekst-male-literki {
+    text-align: center;
+    font-size: 16px;
+    font-weight: 300;
+  }
+
+  .img-box-jak-to-dziala-copy {
+    max-width: 30%;
+  }
+
+  .sekcja3 {
+    height: 500px;
+    display: none;
+  }
+
+  .div-telefon {
+    background-position: 50% 0;
+    background-size: 600px;
+    height: auto;
+  }
+
+  .typedjs-wrapper-2 {
+    width: 60%;
+  }
+
+  .tips-container {
+    grid-column-gap: 0px;
+    grid-row-gap: 0px;
+    flex-direction: column;
+    grid-template-rows: auto;
+    grid-template-columns: 1fr 1fr;
+    grid-auto-columns: 1fr;
+  }
+
+  .warning-message_component {
+    display: none;
+  }
+
+  .loader-wrapper-2 {
+    justify-content: center;
+    align-items: center;
+    margin-top: 0;
+    margin-left: 30px;
+  }
+
+  .typedjs-wrapper-szary, .typedjs-wrapper3 {
+    width: 60%;
+  }
+
+  .kontener-sekcja4 {
+    width: 100%;
+    max-width: none;
+  }
+
+  .quick-stack4 {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .liczba100 {
+    padding-bottom: 10px;
+    font-size: 60px;
+  }
+
+  .tekst-liczba-100 {
+    font-size: 25px;
+  }
+
+  .div-obrazek-kobieta-chora {
+    max-width: 100%;
+  }
+
+  .cell-foot-lewa {
+    text-align: left;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .cell-foot-prawa {
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .tekst-pisanie-foot {
+    text-align: center;
+  }
+
+  .quick-stack-foot {
+    padding-bottom: 10px;
+  }
+
+  .tekst_doktor_duzy-tets {
+    font-size: 105px;
+  }
+
+  .tekst-telefon-czat {
+    text-align: left;
+    font-size: 11px;
+  }
+
+  .teks-telefon-czat-bialy {
+    font-size: 11px;
+  }
+
+  .typedjs-wrapper-szary4 {
+    width: 60%;
+  }
+
+  .sekcja3-mobile {
+    background-position: 54%;
+    background-size: 900px;
+    flex-flow: column;
+    justify-content: center;
+    align-items: center;
+    height: 700px;
+    display: flex;
+  }
+
+  .div-telefon-mobile {
+    background-position: 50% 0;
+    background-size: 600px;
+    height: auto;
+  }
+
+  .kontener3-mobile {
+    background-image: url('../images/telefon.png');
+    background-position: 50%;
+    background-repeat: no-repeat;
+    height: auto;
+    display: none;
+  }
+
+  .typedjs-wrapper-2-mobile {
+    width: 70%;
+    padding-left: 10px;
+    padding-right: 10px;
+    font-size: 11px;
+  }
+
+  .typedjs-wrapper-szary-mobile {
+    justify-content: center;
+    align-items: flex-start;
+    width: 70%;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .typedjs-wrapper3-mobile {
+    width: 70%;
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+
+  .typedjs-wrapper-szary4-mobile {
+    width: 60%;
+  }
+
+  .tekst-telefon-czat-mobile {
+    font-size: 11px;
+  }
+
+  .loader-wrapper-2-mobile {
+    grid-column-gap: .8rem;
+    grid-row-gap: .8rem;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    margin-top: 0;
+    margin-left: 0;
+    padding-top: 46px;
+  }
+
+  .loader-wrapper-3-mobile {
+    grid-column-gap: .8rem;
+    grid-row-gap: .8rem;
+    justify-content: center;
+    align-items: center;
+    width: 90%;
+    margin-top: 0;
+    margin-left: 0;
+    padding-top: 40px;
+    padding-left: 42px;
+    padding-right: 40px;
+  }
+
+  .icon {
+    font-size: 25px;
+  }
+
+  .tekst-logo-top {
+    font-size: 25px;
+    font-weight: 600;
+  }
+
+  .tekst-logo-top2linia {
+    font-size: 10px;
+  }
+
+  .kontener2-chat {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  .div-dymek-zielony2 {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .div-dymek-bialy {
+    width: 90%;
+    margin-left: auto;
+    margin-right: 10px;
+  }
+
+  .tekst-infomracja-medyczna {
+    width: 90%;
+  }
+
+  .div-dymek-szary {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 12px;
+  }
+
+  .quick-stack-chat {
+    grid-column-gap: 20px;
+    grid-row-gap: 20px;
+    padding-left: 0;
+    padding-right: 0;
+  }
+
+  .div-dymek-granat {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+    font-size: 12px;
+  }
+
+  .div-dymek-oczekiwanie {
+    width: 90%;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .div-ikona-wyslij {
+    width: 40px;
+  }
+
+  .tekst-dymek-rozmowa, .tekst-dymek-rozmowa-podsumowanie {
+    font-size: 14px;
+  }
+
+  .div-chat-diagnoza, .div-chat-belka-gora {
+    width: 95%;
+  }
+
+  .div-dymek-zielony {
+    width: 90%;
+    margin-left: 10px;
+    margin-right: auto;
+    font-size: 12px;
+  }
+
+  .div-top-opis-choroba {
+    justify-content: center;
+    align-items: center;
+    font-size: 45px;
+  }
+
+  .tekst_choroba_duzy {
+    text-align: center;
+    font-size: 50px;
+    line-height: 45px;
+    bottom: auto;
+  }
+
+  .kontener-top-index-choroba {
+    justify-content: center;
+    align-items: center;
+    margin-top: auto;
+    position: static;
+  }
+
+  .tekst-opis-top-choroba {
+    margin-top: -36px;
+    margin-right: 0;
+    padding-left: 40px;
+    padding-right: 40px;
+    font-size: 25px;
+    line-height: 25px;
+  }
+
+  .age-verif-parent {
+    display: flex;
+  }
+
+  .popup-head {
+    line-height: 30px;
+  }
+
+  .popup-button-div {
+    display: flex;
+  }
+
+  .error-msg, .error-text {
+    font-family: Clashdisplay, Arial, sans-serif;
+    font-size: 12px;
+  }
+
+  .age-popup {
+    width: 80%;
+    padding-left: 20px;
+    padding-right: 20px;
+    font-family: Clashdisplay, Arial, sans-serif;
+  }
+
+  .tekst-nazwa-choroby {
+    font-size: 21px;
+  }
+
+  .button-lista-chor-b {
+    text-align: center;
+    font-size: 20px;
+    line-height: 25px;
+  }
+
+  .butto-baza {
+    font-size: 20px;
+  }
+
+  .div-napis-choroba {
+    top: -47px;
+  }
+
+  .cell {
+    border-top-style: none;
+  }
+
+  .tekst-pisanie-foot-projekt {
+    text-align: center;
+  }
+}
+
+#w-node-b1cdaea5-4c55-7193-8ab6-7363d6816b1f-27922597 {
+  grid-template-rows: auto;
+  grid-template-columns: 1fr 1fr;
+}
+
+#w-node-d061f3a3-9cba-5929-188d-13072bfe6bdf-27922597 {
+  grid-template-rows: auto auto;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+
+#w-node-d061f3a3-9cba-5929-188d-13072bfe6be0-27922597 {
+  grid-column: span 3 / span 3;
+}
+
+#w-node-cda98ab9-4d87-f806-8432-3c16d7721e10-27922597 {
+  grid-template-rows: auto;
+  grid-template-columns: 1fr 1fr;
+}
+
+#w-node-_0045dc9a-291f-5f0e-9d84-2ae810843ccc-27922597 {
+  grid-template-rows: auto;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+#w-node-_65e73d3a-1ffc-9b71-4afa-768975cdf689-27922597 {
+  grid-template-rows: auto auto;
+  grid-template-columns: .25fr .5fr;
+}
+
+#w-node-b1757b92-bf80-c399-ba66-f6e19b3d7d7a-ad6d287c, #w-node-b1757b92-bf80-c399-ba66-f6e19b3d7d94-ad6d287c {
+  grid-template-rows: auto;
+  grid-template-columns: 1fr;
+}
+
+#w-node-_81b3397b-3746-e551-044c-4d76c48a857d-ad6d287c {
+  grid-template-rows: auto auto;
+  grid-template-columns: .25fr .5fr;
+}
+
+#w-node-_45f3d545-c3a4-a976-8935-bd09ff9994c8-c3cb3be4 {
+  grid-template-rows: auto auto auto;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+}
+
+#w-node-_62b66fca-6e16-a85d-0ac8-8990ee10dcce-c3cb3be4 {
+  grid-template-rows: auto auto;
+  grid-template-columns: .25fr .5fr;
+}
+
+@media screen and (max-width: 991px) {
+  #w-node-b1cdaea5-4c55-7193-8ab6-7363d6816b1f-27922597 {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr;
+  }
+
+  #w-node-d061f3a3-9cba-5929-188d-13072bfe6bdf-27922597 {
+    grid-template-rows: auto auto;
+    grid-template-columns: 1fr;
+  }
+
+  #w-node-cda98ab9-4d87-f806-8432-3c16d7721e10-27922597, #w-node-_0045dc9a-291f-5f0e-9d84-2ae810843ccc-27922597 {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr;
+  }
+
+  #w-node-_65e73d3a-1ffc-9b71-4afa-768975cdf689-27922597, #w-node-_81b3397b-3746-e551-044c-4d76c48a857d-ad6d287c, #w-node-_62b66fca-6e16-a85d-0ac8-8990ee10dcce-c3cb3be4 {
+    grid-template-rows: auto;
+    grid-template-columns: .75fr;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  #w-node-b1cdaea5-4c55-7193-8ab6-7363d6816b1f-27922597 {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr;
+  }
+
+  #w-node-d061f3a3-9cba-5929-188d-13072bfe6bdf-27922597 {
+    grid-template-rows: auto auto;
+    grid-template-columns: 1fr;
+  }
+
+  #w-node-_2724d579-bb32-4472-6761-8b431c395cf8-27922597, #w-node-c77bbfe2-09cb-88e7-589f-9f1644a51e4e-27922597, #w-node-ede92574-2b61-b788-4dbd-c16cf7c675b9-27922597 {
+    grid-column: span 3 / span 3;
+  }
+
+  #w-node-_45f3d545-c3a4-a976-8935-bd09ff9994c8-c3cb3be4 {
+    grid-template-rows: auto auto auto;
+    grid-template-columns: 1fr 1fr 1fr 1fr;
+  }
+}
+
+@media screen and (max-width: 479px) {
+  #w-node-_65e73d3a-1ffc-9b71-4afa-768975cdf689-27922597, #w-node-_81b3397b-3746-e551-044c-4d76c48a857d-ad6d287c {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr;
+  }
+
+  #w-node-_45f3d545-c3a4-a976-8935-bd09ff9994c8-c3cb3be4 {
+    grid-template-rows: auto auto auto;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  #w-node-_62b66fca-6e16-a85d-0ac8-8990ee10dcce-c3cb3be4 {
+    grid-template-rows: auto;
+    grid-template-columns: 1fr;
+  }
+}
+
+
+@font-face {
+  font-family: 'Clashdisplay';
+  src: url('../fonts/ClashDisplay-Bold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clashdisplay';
+  src: url('../fonts/ClashDisplay-Light.otf') format('opentype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clashdisplay';
+  src: url('../fonts/ClashDisplay-Extralight.otf') format('opentype');
+  font-weight: 200;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clashdisplay';
+  src: url('../fonts/ClashDisplay-Semibold.otf') format('opentype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Clashdisplay';
+  src: url('../fonts/ClashDisplay-Medium.otf') format('opentype');
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
