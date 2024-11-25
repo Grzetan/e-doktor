@@ -39,14 +39,9 @@ const routes: Routes = [
     component: AppsComponent,
     children: [
       {
-        path: '',
-        redirectTo: 'chat',
-        pathMatch: 'full',
-      },
-      {
         path: ':hash',
         component: ChatComponent
-      },
+      }
     ]
   }
 ]

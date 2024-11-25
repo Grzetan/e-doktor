@@ -7,19 +7,12 @@ import { AuthGuard } from './core/guard/auth.guard';
 const routes: Routes = [
   {
     path: '',
-    component: BaseComponent,
     canActivate: [AuthGuard],
     children: [
       {
-        path: 'chat',
+        path: '',
         loadChildren: () => import('./views/pages/apps/apps.module').then(m => m.AppsModule)
       },
-      {
-        path: 'homepage',
-        loadChildren: () => import('./views/pages/homepage/homepage.module').then(m => m.HomepageModule)
-      },
-      { path: '', redirectTo: 'homepage', pathMatch: 'full' }, 
-      // { path: '**', redirectTo: 'dashboard', pathMatch: 'full' }
     ]
   },
 ];

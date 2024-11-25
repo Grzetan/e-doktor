@@ -18,8 +18,9 @@ export class ChatComponent implements OnInit {
 
   async ngOnInit() {
     this.interactionHash = this.route.snapshot.paramMap.get('hash');
-    let res = await this.api.getMessages(this.interactionHash!)
-    this.messages = this.messages.concat(res)
+    console.log(this.interactionHash)
+    // let res = await this.api.getMessages(this.interactionHash!)
+    // this.messages = this.messages.concat(res)
   }
 
 

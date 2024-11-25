@@ -10,13 +10,11 @@ import { AuthGuard } from './core/guard/auth.guard';
 import { AppComponent } from './app.component';
 
 import { HIGHLIGHT_OPTIONS } from 'ngx-highlightjs';
-import { HomepageComponent } from './views/pages/homepage/homepage.component';
 import { HttpClientModule } from '@angular/common/http';
 
 @NgModule({
   declarations: [
     AppComponent,
-    HomepageComponent,
   ],
   imports: [
     BrowserModule,
