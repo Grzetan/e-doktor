@@ -13,6 +13,9 @@
 .div-chat-diagnoza{
     overflow: scroll;
 }
+.tekst-dymek-rozmowa{
+    white-space: pre-line
+}
 .input-message{
     margin: 0;
     width: 80%;
@@ -27,4 +30,10 @@
 }
 .container{
     padding-top: 0;
+}
+.popup-head{
+    margin-bottom: 15px;
+}
+.popup-terms-text{
+    margin-bottom: 15px;
 }

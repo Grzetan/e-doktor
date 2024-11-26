@@ -41,6 +41,10 @@ const routes: Routes = [
       {
         path: ':hash',
         component: ChatComponent
+      },
+      {
+        path: "**",
+        component: ChatComponent
       }
     ]
   }

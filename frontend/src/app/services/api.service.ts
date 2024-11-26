@@ -23,6 +23,10 @@ export class ApiService {
     return this.handleObservable(this.http.get(environment.backend + "interaction/" + hash + "/messages"))
   }
 
+  async startChat(): Promise<any> {
+    return this.handleObservable(this.http.get(environment.backend + "chat/"))
+  }
+
   async handleObservable(observable: Observable<any>) {
     let promise = observable.pipe(
       map((e: any) => {
