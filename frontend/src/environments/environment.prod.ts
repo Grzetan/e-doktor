@@ -1,4 +1,4 @@
 export const environment = {
   production: true,
-  backend: "http://edoktor.com.pl/api/",
+  backend: "https://edoktor.com.pl/api/",
 };
