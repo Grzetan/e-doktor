@@ -27,7 +27,11 @@ DEBUG = True
 
 ALLOWED_HOSTS = ["localhost"]
 
-CORS_ALLOWED_ORIGINS = ["http://localhost:4200"]
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:4200",
+    "http://localhost",
+    "http://edoktor.com.pl",
+]
 
 CORS_ALLOW_METHODS = [
     "DELETE",
