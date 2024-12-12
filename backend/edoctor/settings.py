@@ -30,7 +30,7 @@ SECRET_KEY = "django-insecure-c_)h@pfqt^@u0ws0f63-mp**0(9z33kp)^g9mkr82-4klk(x*w
 DEBUG = True
 
 ALLOWED_HOSTS = ["localhost", "edoktor.com.pl"]
-
+CSRF_TRUSTED_ORIGINS = ["https://edoktor.com.pl"]
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:4200",
     "http://localhost",
