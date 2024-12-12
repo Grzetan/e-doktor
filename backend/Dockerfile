@@ -5,5 +5,5 @@ ENV PYTHONUNBUFFERED=1
 WORKDIR /code
 COPY . /code/
 RUN pip install -r requirements.txt
-RUN python3 manage.py collectstatic --no-input
-RUN python3 manage.py doctor_start
+RUN chmod +x ./entrypoint.sh
+ENTRYPOINT ["./entrypoint.sh"]
