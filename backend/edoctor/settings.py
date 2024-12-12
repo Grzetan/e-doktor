@@ -34,7 +34,7 @@ CSRF_TRUSTED_ORIGINS = ["https://edoktor.com.pl"]
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:4200",
     "http://localhost",
-    "http://edoktor.com.pl",
+    "https://edoktor.com.pl",
 ]
 
 CORS_ALLOW_METHODS = [
