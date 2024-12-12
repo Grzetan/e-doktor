@@ -10,30 +10,61 @@
     background: var(--bs-body-color);
     border-radius: 10px;
 }
-.div-chat-diagnoza{
+
+.div-chat-diagnoza {
     overflow: scroll;
 }
-.tekst-dymek-rozmowa{
+
+.tekst-dymek-rozmowa {
     white-space: pre-line
 }
-.input-message{
+
+.input-message {
     margin: 0;
     width: 80%;
     background-color: #e8eaec66;
 }
-.input-message input{
+
+.input-message input {
     border: 0;
     font-size: 1.3em;
     width: 100%;
     background-color: inherit;
     outline: 0;
 }
-.container{
+
+.container {
     padding-top: 0;
 }
-.popup-head{
+
+.popup-head {
     margin-bottom: 15px;
 }
-.popup-terms-text{
+
+.popup-terms-text {
     margin-bottom: 15px;
+}
+
+.div-chat-belka-gora {
+    border-top-left-radius: 20px;
+    border-top-right-radius: 20px;
+}
+
+.f-navigation-container {
+    display: flex;
+    justify-content: space-between;
+    padding-bottom: 30px;
+}
+
+.sekcja-chat-2 {
+    margin-bottom: 0px;
+    padding-bottom: 20px;
+}
+
+.div-chat-diagnoza {
+    background-image: radial-gradient(#ccc 10%, transparent 10%),
+        radial-gradient(#ccc 10%, transparent 10%);
+    background-color: #fff;
+    background-position: 0 0, 50px 50px;
+    background-size: 50px 50px;
 }
