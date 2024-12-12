@@ -1,0 +1,43 @@
+{% extends "admin/change_form.html" %}
+
+{% block content %}
+<h1>Interaction Details</h1>
+<table>
+    <tr>
+        <th>Field</th>
+        <th>Value</th>
+    </tr>
+    <tr>
+        <td>ID</td>
+        <td>{{ original.id }}</td>
+    </tr>
+    <tr>
+        <td>Start Time</td>
+        <td>{{ original.start_time }}</td>
+    </tr>
+    <tr>
+        <td>End Time</td>
+        <td>{{ original.end_time }}</td>
+    </tr>
+    <tr>
+        <td>Hash</td>
+        <td>{{ original.hash }}</td>
+    </tr>
+    <tr>
+        <td>Session</td>
+        <td>{{ original.session }}</td>
+    </tr>
+</table>
+
+<h2>Messages</h2>
+<ul style="list-style-type: none; padding: 0;">
+    {% for message in messages %}
+    <li style="border: 1px solid #ccc; padding: 10px; margin-bottom: 5px;">
+        <strong>Author:</strong> {{ message.author }}<br>
+        <strong>Message:</strong> {{ message.message }}<br>
+        <strong>Time:</strong> {{ message.time }}
+    </li>
+    {% endfor %}
+</ul>
+
+{% endblock %}
