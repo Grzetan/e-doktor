@@ -14,17 +14,17 @@
   </div>
 </div>
 <section class="sekcja2-chat">
-  <div class="w-layout-blockcontainer kontener2-chat w-container">
+  <div class="w-layout-blockcontainer kontener2-chat w-container transparent">
     <div id="w-node-b1757b92-bf80-c399-ba66-f6e19b3d7d7a-ad6d287c"
-      class="w-layout-layout quick-stack-chat wf-layout-layout container">
+      class="w-layout-layout quick-stack-chat wf-layout-layout container transparent">
       <div id="w-node-b1757b92-bf80-c399-ba66-f6e19b3d7d7b-ad6d287c" class="w-layout-cell cell-chat">
-        <div class="div-chat-belka-gora">
+        <div class="div-chat-belka-gora infront">
           <div class="div-block-miniaturka-doktor"><img loading="lazy" src="assets/images/doktor-miniaturka.png" alt=""
               class="img-doktor-chat-miniaturka">
             <div class="tekst-gorna-belka">E Doktor - Twoje zdrowie pod kontrolą<br></div>
           </div>
         </div>
-        <div class="div-chat-diagnoza" #scrollContainer>
+        <div class="div-chat-diagnoza infront" #scrollContainer>
           <div *ngFor="let message of messages">
             <div [class.div-dymek-zielony]="message.author === 'AI'"
               [class.div-dymek-bialy]="message.author === 'USER'">
@@ -34,7 +34,7 @@
           <div *ngIf='showLoading' class="div-dymek-oczekiwanie"><img loading="lazy"
               src="assets/images/kropki_1kropki.gif" alt="" class="img-kropki"></div>
         </div>
-        <div class="div-dymek-szary input-message">
+        <div class="div-dymek-szary input-message infront">
           <div class="div-dymek-granat">
             <input #messageInput [disabled]='blockedInput' [(ngModel)]="message" type="text"
               placeholder="Wpisz wiadomość" (keydown.enter)="sendMessage()">
@@ -48,7 +48,7 @@
     <div id="w-node-b1757b92-bf80-c399-ba66-f6e19b3d7d94-ad6d287c"
       class="w-layout-layout quick-chat-infomacja-medyczna wf-layout-layout">
       <div id="w-node-b1757b92-bf80-c399-ba66-f6e19b3d7d95-ad6d287c" class="w-layout-cell cell-informacja-medyczna">
-        <div class="tekst-infomracja-medyczna">Informujemy, że wyniki  mają charakter informacyjny i nie zastępują
+        <div class="tekst-infomracja-medyczna infront">Informujemy, że wyniki  mają charakter informacyjny i nie zastępują
           profesjonalnej porady medycznej. Zawsze zalecamy konsultację z lekarzem w celu omówienia wyników oraz podjęcia
           odpowiednich działań zdrowotnych. </div>
       </div>
@@ -64,7 +64,7 @@
     </div>
   </div>
 </section>
-<section class="foot">
+<section class="foot infront">
   <div class="w-layout-blockcontainer kontener-foot w-container">
     <div id="w-node-_81b3397b-3746-e551-044c-4d76c48a857d-ad6d287c"
       class="w-layout-layout quick-stack-foot wf-layout-layout">

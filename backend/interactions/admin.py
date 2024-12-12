@@ -7,7 +7,7 @@ from .models import Interaction, Message
 class InteractionAdmin(admin.ModelAdmin):
     list_display = ("id", "start_time", "end_time", "hash")
     list_filter = ("start_time", "end_time")
-    search_fields = "hash"
+    search_fields = ("hash",)
     change_form_template = "change_form.html"
 
     def has_add_permission(self, request):

@@ -13,6 +13,7 @@
 
 .div-chat-diagnoza {
     overflow: scroll;
+    background-color: #fff;
 }
 
 .tekst-dymek-rozmowa {
@@ -53,18 +54,44 @@
 .f-navigation-container {
     display: flex;
     justify-content: space-between;
-    padding-bottom: 30px;
 }
 
-.sekcja-chat-2 {
+.f-navigation{
+    background-color: #fff;
+}
+
+.sekcja2-chat {
+    position: static; /* To allow pseudo-element positioning */
+    padding-top: 40px;
     margin-bottom: 0px;
     padding-bottom: 20px;
+    background-color: #fff; /* Fallback color */
 }
 
-.div-chat-diagnoza {
-    background-image: radial-gradient(#ccc 10%, transparent 10%),
-        radial-gradient(#ccc 10%, transparent 10%);
-    background-color: #fff;
-    background-position: 0 0, 50px 50px;
-    background-size: 50px 50px;
+.sekcja2-chat::before {
+    content: '';
+    position: fixed;
+    top: -50%; /* Expand to cover any empty space */
+    left: -50%;
+    right: -50%;
+    bottom: -50%;
+    background-image: radial-gradient(#ccc 10%, transparent 10%), 
+                      radial-gradient(#ccc 10%, transparent 10%);
+    background-position: 0 0, 10px 10px;
+    background-size: 10px 10px;
+    transform: rotate(45deg) scale(1.5);
+    transform-origin: center;
+    z-index: 0;
+}
+
+.transparent{
+    background-color: transparent;
+}
+
+.foot{
+    position: relative;
+}
+
+.infront{
+    z-index: 1;
 }
