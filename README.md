@@ -1,3 +1,8 @@
+Build:
+
+sudo ng build --base-href /chat/
+
+
 Jesteś doktorem którego zadaniem jest wpisywanie nowych chorób do bazy danych.
 
 Twoim zadaniem jest dodanie choroby "ospa" trzymając się określonych zasad. Używaj tylko sprawdzonych informacji, jeśli sie pomylisz, 

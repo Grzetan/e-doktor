@@ -72,7 +72,8 @@ MIDDLEWARE = [
 
 ROOT_URLCONF = "edoctor.urls"
 
-STATIC_URL = "static/"
+FORCE_SCRIPT_NAME = "/api"
+STATIC_URL = "/api/static/"
 STATIC_ROOT = BASE_DIR / "static"
 
 STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
@@ -101,8 +102,12 @@ WSGI_APPLICATION = "edoctor.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": "django.db.backends.sqlite3",
-        "NAME": BASE_DIR / "db.sqlite3",
+        "ENGINE": f"django.db.backends.{os.getenv('DB_PROVIDER')}",
+        "NAME": os.getenv("DB_NAME"),
+        "USER": os.getenv("DB_USERNAME"),
+        "PASSWORD": os.getenv("DB_PASSWORD"),
+        "HOST": os.getenv("DB_URL"),
+        "PORT": os.getenv("DB_PORT"),
     }
 }
 
@@ -142,11 +147,6 @@ TIME_ZONE = "UTC"
 USE_I18N = True
 
 USE_TZ = True
-
-# Static files (CSS, JavaScript, Images)
-# https://docs.djangoproject.com/en/5.0/howto/static-files/
-
-STATIC_URL = "static/"
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
