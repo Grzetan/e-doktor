@@ -159,3 +159,15 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.0/ref/settings/#default-auto-field
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
+
+CSRF_COOKIE_SECURE = True
+SESSION_COOKIE_SECURE = True
+
+# CSRF Configuration
+CSRF_COOKIE_NAME = "csrftoken"
+CSRF_COOKIE_HTTPONLY = True
+CSRF_COOKIE_DOMAIN = ".edoktor.com.pl"
+CSRF_COOKIE_PATH = "/"
+
+# CSRF Header Configuration
+CSRF_HEADER_NAME = "HTTP_X_CSRFTOKEN"
