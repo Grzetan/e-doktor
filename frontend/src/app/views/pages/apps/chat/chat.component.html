@@ -21,7 +21,10 @@
         <div class="div-chat-belka-gora infront">
           <div class="div-block-miniaturka-doktor"><img loading="lazy" src="assets/images/doktor-miniaturka.png" alt=""
               class="img-doktor-chat-miniaturka">
-            <div class="tekst-gorna-belka">E Doktor - Twoje zdrowie pod kontrolą<br></div>
+            <div class="tekst-gorna-belka">E Doktor<br></div>
+          </div>
+          <div class="results-button">
+            <button class="open-panel-button" (click)="toggleSidePanel()"><span>Wnioski</span><i class="fa fa-lightbulb-o"></i></button>
           </div>
         </div>
         <div class="div-chat-diagnoza infront" #scrollContainer>
@@ -42,6 +45,15 @@
           <div class="div-ikona-wyslij" (click)="sendMessage()">
             <a class="button w-button"></a>
           </div>
+        </div>
+        <div id="sidePanel" class="side-panel" [class.open]="isSidePanelOpen">
+          <div class="panel-header">
+            <span>Wnioski z diagnozy <i class="fa fa-lightbulb-o"></i></span>
+            <div>
+              <button class="close-panel-button" (click)="toggleSidePanel()"><i class="fa fa-times"></i></button>
+            </div>
+          </div>
+          <hr>
         </div>
       </div>
     </div>

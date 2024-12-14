@@ -18,6 +18,7 @@ export class ChatComponent implements OnInit {
   blockedInput: boolean = false;
   showLoading: boolean = false;
   accepted: boolean = false;
+  isSidePanelOpen: boolean = false;
 
   constructor(private route: ActivatedRoute, private api: ApiService, private router: Router) { }
 
@@ -72,6 +73,10 @@ export class ChatComponent implements OnInit {
 
   accept(){
     this.accepted = true;
+  }
+
+  toggleSidePanel(): void {
+    this.isSidePanelOpen = !this.isSidePanelOpen;
   }
 
 }
