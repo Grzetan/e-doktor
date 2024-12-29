@@ -9,7 +9,7 @@ from langchain.agents import AgentExecutor, create_tool_calling_agent
 from enum import StrEnum
 from langchain_core.messages import HumanMessage, AIMessage
 from interactions.models import Message
-from .tools import get_diagnosis_tool
+from .tools import SymptomTool, DiagnosisTool  # get_diagnosis_tool
 
 
 class Author(StrEnum):
@@ -51,10 +51,13 @@ class Agent:
             [
                 SystemMessagePromptTemplate.from_template(
                     """
-You are a online doctor which diagnoses patients
+Jesteś online doktorem który diagnozuje pacjentów za pomocą distępnych narzędzi.
 
-**Do:**
-- Answer in Polish
+Po odpowiedzi użytkownika użyj symptom_tool z wspomnianymi objawami.
+
+Ważne:
+- Przekazuj tylko objawy o których była mowa w ostatnim pytaniu, niew całej rozmowie
+- Jeśli użytkownik mówi że nie ma jakiegos objawu to mimo to przekaż ten objawy do symptom_tool
 """
                 ),
                 MessagesPlaceholder(variable_name="history", optional=True),
@@ -72,10 +75,10 @@ You are a online doctor which diagnoses patients
 
     def call(self):
         agent = create_tool_calling_agent(
-            self.chat, [get_diagnosis_tool()], self.prompts
+            self.chat, [SymptomTool(), DiagnosisTool()], self.prompts
         )
         agent_executor = AgentExecutor(
-            agent=agent, tools=[get_diagnosis_tool()], verbose=False
+            agent=agent, tools=[SymptomTool(), DiagnosisTool()], verbose=False
         )
         output = agent_executor.invoke({"history": self.memory.get_messages()})
         return output["output"]

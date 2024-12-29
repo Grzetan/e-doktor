@@ -49,7 +49,6 @@ class BoolPropertyDef(PropertyDef, BaseBoolProperty):
         return {
             "name": self.name,
             "value": "true / false",
-            "comment": "Pole value jest typu bool.",
         }
 
 
@@ -57,8 +56,7 @@ class NumberPropertyDef(PropertyDef, BaseNumberProperty):
     def get_structure(self):
         return {
             "name": self.name,
-            "value": "",
-            "comment": "Pole value jest typu number",
+            "value": "type: number",
         }
 
 
@@ -67,8 +65,7 @@ class MultipleSelectPropertyDef(PropertyDef, BaseMultipleSelectProperty):
         return {
             "name": self.name,
             "options": self.options,
-            "values": [],
-            "comment": "Pole values jest typu array, każdy element musi sie zawierać w options",
+            "values": "type: array with elements from options",
         }
 
 
