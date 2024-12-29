@@ -12,7 +12,9 @@ class EnginePack:
         self.engine: Engine = Engine(self.db)
 
     def process(self, session: Session):
-        self.extractor.extract(session.response, session)
+        if not self.extractor.extract(session.response, session):
+            print("Couldnt extract")
+            return EngineOutput(is_final=False)
         ranking: list[DiseaseRankingItem] = self.engine.update_disease_probability(
             session
         )

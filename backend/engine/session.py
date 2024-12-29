@@ -3,6 +3,8 @@ from .definitions import (
 )
 from pydantic import BaseModel
 import json
+from edoctor.agent import Agent, Author
+from interactions.models import Interaction, Message
 
 
 class Question(BaseModel):
@@ -12,10 +14,13 @@ class Question(BaseModel):
 
 
 class Session:
-    def __init__(self):
+    def __init__(self, interaction: Interaction):
         self.symptoms: dict[str, SymptomExtracted] = {}
         self.last_question: Question = Question()
-        self.response: str = ""
+        self.output = ""
+        self.agent = Agent()
+        self.load_json(interaction.session)
+        self.interaction = interaction
 
     def to_json(self):
         return json.dumps(
@@ -27,7 +32,32 @@ class Session:
 
     def load_json(self, data: str):
         obj = json.loads(data)
+        if obj == {}:
+            return
+
         self.symptoms = {
             k: SymptomExtracted.from_json(**v) for k, v in obj["symptoms"].items()
         }
         self.last_question = Question(**obj["last_question"])
+
+    def process(self, user_message: str):
+        self.save_message(user_message, Author.USER, self.interaction)
+        self.agent.load_memory(
+            Message.objects.filter(interaction=self.interaction).all().order_by("time")
+        )
+        self.output: str = self.agent.call()
+        self.save_message(self.output, Author.CHATBOT, self.interaction)
+        self.interaction.session = self.to_json()
+        self.interaction.save()
+
+    def get_response(self):
+        return {
+            "output": self.output,
+        }
+
+    def save_message(self, text: str, author: str, interaction: Interaction):
+        msg: Message = Message()
+        msg.message = text
+        msg.interaction = interaction
+        msg.author = author
+        msg.save()

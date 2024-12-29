@@ -20,8 +20,14 @@ from .definitions import (
 import json
 import re
 import traceback
+from enum import StrEnum
 
 load_dotenv()
+
+
+class Output(StrEnum):
+    EMERGENCY = "Natyczmiast zadzwoń na karetkę!"
+    ERROR = "Nie zrozumiałem, czy mógłbyś powtórzyć?"
 
 
 class Extractor:
@@ -119,9 +125,12 @@ class Extractor:
         new_content: str = re.sub(r",\s*}", "}", msg.content)
         return AIMessage(content=new_content)
 
+    def set_question(self, message: Output, session: Session):
+        session.last_question.question = message.value
+
     def extract_symptom_with_properties(
         self, response: str, symptoms: list[str], question: str, session: Session
-    ):
+    ) -> bool:
         structures = {}
         for symptom in symptoms:
             name, structure = self.db.definitions[symptom].get_structure()
@@ -143,7 +152,9 @@ class Extractor:
 
             # If llm failed, return
             if res is None:
-                return
+                print("LLM failed")
+                self.set_question(Output.ERROR, session)
+                return False
 
             for symptom in res:
                 for property in res[symptom]["properties"]:
@@ -155,6 +166,12 @@ class Extractor:
                     ].create_from_definition(
                         property_def, res[symptom]["properties"][property]
                     )
+
+                    if new_property.is_emergency():
+                        print(new_property, "emergency")
+                        self.set_question(Output.EMERGENCY, session)
+                        return False
+
                     if new_property is None:
                         print(
                             "Invalid structure for",
@@ -163,6 +180,8 @@ class Extractor:
                         continue
 
                     session.symptoms[symptom].properties[property] = new_property
+
+            return True
         except Exception as e:
             print("Error while extracting symptoms with properties: ")
             print(traceback.format_exc())
@@ -188,26 +207,31 @@ class Extractor:
                 print("Invalid response from general extractor LLM")
                 continue
 
-        self.extract_symptom_with_properties(response, symptoms, question, session)
+        return self.extract_symptom_with_properties(
+            response, symptoms, question, session
+        )
 
     def extract(
         self,
         response: str,
         session: Session,
-    ) -> None:
+    ) -> bool:
+        # If its the first message
         if session.last_question.symptom is None:
-            self.extract_symptoms(response, session.last_question.question, session)
-            return
+            return self.extract_symptoms(
+                response, session.last_question.question, session
+            )
 
+        # If the last question was about a symptom, not property
         if session.last_question.property is None:
-            self.extract_symptom_with_properties(
+            return self.extract_symptom_with_properties(
                 response,
                 [session.last_question.symptom],
                 session.last_question.question,
                 session,
             )
-            return
 
+        # If the last question was about the property
         property_def: PropertyDef = self.db.definitions[
             session.last_question.symptom
         ].properties[session.last_question.property]
@@ -228,6 +252,15 @@ class Extractor:
                 .question,
                 self.llm,
             )
+            prop = session.symptoms[session.last_question.symptom].properties[
+                session.last_question.property
+            ]
+
+            if prop.is_emergency():
+                print(prop, "emergency")
+                self.set_question(Output.EMERGENCY, session)
+                return False
+            return True
         except Exception as e:
             print("Error while extracting single property")
             print(traceback.format_exc())

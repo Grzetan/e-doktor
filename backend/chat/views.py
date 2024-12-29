@@ -4,6 +4,7 @@ from .models import *
 from rest_framework.views import APIView
 from interactions.models import Interaction, Message
 from edoctor.utils import get_engine, get_object_or_throw
+from edoctor.agent import Agent
 from engine.utils import EnginePack, EngineOutput
 from engine.session import Session
 from .serializers import *
@@ -25,15 +26,12 @@ class ChatView(APIView):
         Return unique interaction hash
         """
         interaction: Interaction = Interaction()
-        interaction.hash = generate_random_string(64)
+        interaction.hash = generate_random_string(16)
         interaction.start_time = datetime.datetime.now()
         interaction.session = "{}"
         interaction.save()
 
-        engine: EnginePack = get_engine()
-        return Response(
-            {"hash": interaction.hash, "question": engine.get_first_message()}
-        )
+        return Response({"hash": interaction.hash})
 
     def post(self, request: HttpRequest):
         serializer: MessageInputSerializer = MessageInputSerializer(data=request.data)
@@ -42,28 +40,7 @@ class ChatView(APIView):
             Interaction, "Invalid interaction hash", hash=serializer.data["hash"]
         )
 
-        engine: EnginePack = get_engine()
-        session: Session = Session()
-        if interaction.session != "{}":
-            session.load_json(interaction.session)
-        session.response = serializer.data["message"]
+        session: Session = Session(interaction)
+        session.process(serializer.data["message"])
 
-        output: EngineOutput = engine.process(session)
-
-        interaction.session = session.to_json()
-        interaction.save()
-
-        # Save new message
-        self.save_message(serializer.data["message"], "USER", interaction)
-        self.save_message(session.last_question.question, "AI", interaction)
-
-        response: dict = output.model_dump()
-        response["question"] = session.last_question.question
-        return Response(response)
-
-    def save_message(self, text: str, author: str, interaction: Interaction):
-        msg: Message = Message()
-        msg.message = text
-        msg.interaction = interaction
-        msg.author = author
-        msg.save()
+        return Response(session.get_response())

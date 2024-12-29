@@ -11,6 +11,7 @@ class BaseProperty(BaseModel):
 
     name: str
     type: str
+    emergency_value: dict | bool | str | None = None
 
 
 class BaseBoolProperty(BaseProperty):
@@ -89,6 +90,9 @@ class PropertyExtracted(BaseProperty):
     ) -> BaseProperty | None:
         raise NotImplementedError
 
+    def is_emergency(self):
+        raise NotImplementedError
+
 
 class BoolPropertyExtracted(PropertyExtracted, BaseBoolProperty):
     value: bool | None = None
@@ -122,10 +126,19 @@ class BoolPropertyExtracted(PropertyExtracted, BaseBoolProperty):
         try:
             value = bool(output["value"])
             return BoolPropertyExtracted(
-                name=definition.name, type=definition.type, value=value
+                name=definition.name,
+                type=definition.type,
+                value=value,
+                emergency_value=definition.emergency_value,
             )
         except:
             return None
+
+    def is_emergency(self):
+        if self.emergency_value is None:
+            return False
+
+        return self.emergency_value == self.value
 
 
 class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
@@ -155,10 +168,22 @@ class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
         try:
             value = float(output["value"])
             return NumberPropertyExtracted(
-                name=definition.name, type=definition.type, value=value
+                name=definition.name,
+                type=definition.type,
+                value=value,
+                emergency_value=definition.emergency_value,
             )
         except:
             return None
+
+    def is_emergency(self):
+        if self.emergency_value is None:
+            return False
+
+        return (
+            self.emergency_value["min"] >= self.value
+            or self.emergency_value["max"] <= self.value
+        )
 
 
 class MultipleSelectPropertyExtracted(PropertyExtracted, BaseMultipleSelectProperty):
@@ -214,9 +239,16 @@ class MultipleSelectPropertyExtracted(PropertyExtracted, BaseMultipleSelectPrope
                 type=definition.type,
                 options=definition.options,
                 values=values,
+                emergency_value=definition.emergency_value,
             )
         except:
             return None
+
+    def is_emergency(self):
+        if self.emergency_value is None:
+            return False
+
+        return self.emergency_value in self.values
 
 
 #################################################################

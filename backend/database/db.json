@@ -34,7 +34,11 @@
             "properties": {
                 "wysokosc": {
                     "type": "number",
-                    "question": "Ile masz stopni goraczki?"
+                    "question": "Ile masz stopni goraczki?",
+                    "emergency_value": {
+                        "min": 34,
+                        "max": 40.5
+                    }
                 }
             },
             "question": "Czy masz goraczke?"

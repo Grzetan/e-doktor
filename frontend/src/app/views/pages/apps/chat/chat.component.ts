@@ -58,7 +58,7 @@ export class ChatComponent implements OnInit {
         this.messages.push({ author: "AI", message: "Dziękuje za skorzystanie z diagnozy" })
         this.showLoading = false;
       } else {
-        this.messages.push({ author: "AI", message: res.question });
+        this.messages.push({ author: "AI", message: res.output });
         this.blockedInput = false;
         this.showLoading = false;
       }
