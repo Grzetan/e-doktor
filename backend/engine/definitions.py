@@ -2,6 +2,7 @@ from pydantic import BaseModel
 from langchain_core.prompts import PromptTemplate
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.runnables import RunnableSequence
+from typing import Any
 
 
 class BaseProperty(BaseModel):
@@ -65,187 +66,21 @@ class MultipleSelectPropertyDef(PropertyDef, BaseMultipleSelectProperty):
         return {
             "name": self.name,
             "options": self.options,
-            "values": "type: array with elements from options",
+            "value": "type: array with elements from options",
         }
 
 
 ##############################################
 
 
-class PropertyExtracted(BaseProperty):
+class PropertyExtracted(BaseModel):
     """
     PropertyExtracted is a structure used in session.
     Each extracted property must have a value which is filled with information from user
     """
 
-    def extract(self, response: str, question: str, llm: BaseChatModel):
-        raise NotImplementedError
-
-    @classmethod
-    def create_from_definition(
-        self, definition: PropertyDef, output: dict
-    ) -> BaseProperty | None:
-        raise NotImplementedError
-
-    def is_emergency(self):
-        raise NotImplementedError
-
-
-class BoolPropertyExtracted(PropertyExtracted, BaseBoolProperty):
-    value: bool | None = None
-
-    def extract(self, response: str, question: str, llm: BaseChatModel):
-        prompt: str = """
-        Jesteś asystentem który spisuje informacje o objawach użytkownika.
-                
-        Pytanie:
-        {question}
-
-        Odpowiedz:
-        {answear}
-
-        Jeśli użytkownik ma to o czym jest pytanie zwróc "YES", jeśli nie ma zwróc "NO".
-        Jeśli użytkownik wogóle nie odniósł się do pytania, zwróć "ERROR".
-        """
-        prompt = PromptTemplate.from_template(prompt)
-        chain: RunnableSequence = prompt | llm
-        llm_res: str = chain.invoke({"question": question, "answear": response}).content
-
-        if llm_res == "YES":
-            self.value = True
-        elif llm_res == "NO":
-            self.value = False
-        else:
-            raise ValueError("Invalid response returned by LLM")
-
-    @classmethod
-    def create_from_definition(self, definition: BoolPropertyDef, output: dict):
-        try:
-            value = bool(output["value"])
-            return BoolPropertyExtracted(
-                name=definition.name,
-                type=definition.type,
-                value=value,
-                emergency_value=definition.emergency_value,
-            )
-        except:
-            return None
-
-    def is_emergency(self):
-        if self.emergency_value is None:
-            return False
-
-        return self.emergency_value == self.value
-
-
-class NumberPropertyExtracted(PropertyExtracted, BaseNumberProperty):
-    value: float | None = None
-
-    def extract(self, response: str, question: str, llm: BaseChatModel):
-        prompt: str = """
-        Jesteś asystentem który spisuje informacje o objawach użytkownika.
-        
-        Pytanie:
-        {question}
-
-        Odpowiedz:
-        {answear}
-
-        Twoim zadaniem jest zwrócenie TYLKO liczby reprezentującej odpowiedź użytkownika
-        Ważne: Twoją odpowiedzą musi byc JEDNA liczba, jeśli użytkowniik poda przedział, wyciągnij średnią
-        Jeśli użytkownik wogóle nie odniósł się do pytania, zwróć "ERROR".
-        """
-        prompt = PromptTemplate.from_template(prompt)
-        chain: RunnableSequence = prompt | llm
-        llm_res: str = chain.invoke({"question": question, "answear": response}).content
-        self.value = float(llm_res)
-
-    @classmethod
-    def create_from_definition(self, definition: NumberPropertyDef, output: dict):
-        try:
-            value = float(output["value"])
-            return NumberPropertyExtracted(
-                name=definition.name,
-                type=definition.type,
-                value=value,
-                emergency_value=definition.emergency_value,
-            )
-        except:
-            return None
-
-    def is_emergency(self):
-        if self.emergency_value is None:
-            return False
-
-        return (
-            self.emergency_value["min"] >= self.value
-            or self.emergency_value["max"] <= self.value
-        )
-
-
-class MultipleSelectPropertyExtracted(PropertyExtracted, BaseMultipleSelectProperty):
-    values: list[str] | None = None
-
-    def extract(self, response: str, question: str, llm: BaseChatModel):
-        prompt: str = """
-        Jesteś asystentem który spisuje informacje o objawach użytkownika.
-        
-        Pytanie:
-        {question}
-
-        Odpowiedz:
-        {answear}
-
-        Lista opcji:
-        {options}
-
-        Twoim zadaniem jest zwrócenie indeksów TYLKO tych opcji które zgadzają sie z odpowiedzą użytkownika
-        oraz sa obecne w liście opcji.
-        Wybrane opcje zwróc w takim formacie:
-        indeks_opcji_1, indeks_opcji_2
-
-        Jeśli użytkownik wogóle nie odniósł się do pytania, zwróć "ERROR".
-        """
-        prompt = PromptTemplate.from_template(prompt)
-        chain: RunnableSequence = prompt | llm
-        options_str = "\n".join([f"{i}. {item}" for i, item in enumerate(self.options)])
-        llm_res: str = chain.invoke(
-            {"question": question, "answear": response, "options": options_str}
-        ).content
-
-        try:
-            self.values = []
-            for i in llm_res.split(","):
-                index = int(i)
-                self.values.append(self.options[index])
-        except:
-            self.values = None
-            raise ValueError("Error when parsing LLM output")
-
-    @classmethod
-    def create_from_definition(
-        self, definition: MultipleSelectPropertyDef, output: dict
-    ):
-        try:
-            values = list(output["values"])
-            if len(values) == 0:
-                raise ValueError()
-
-            return MultipleSelectPropertyExtracted(
-                name=definition.name,
-                type=definition.type,
-                options=definition.options,
-                values=values,
-                emergency_value=definition.emergency_value,
-            )
-        except:
-            return None
-
-    def is_emergency(self):
-        if self.emergency_value is None:
-            return False
-
-        return self.emergency_value in self.values
+    name: str
+    value: Any
 
 
 #################################################################
@@ -276,7 +111,7 @@ class PropertyReference(BaseProperty):
 class BoolPropertyReference(PropertyReference, BaseBoolProperty):
     reference_value: bool
 
-    def calculate_multiplier(self, property: BoolPropertyExtracted) -> float:
+    def calculate_multiplier(self, property: PropertyExtracted) -> float:
         if property.value is None:
             return 0.0
 
@@ -288,7 +123,7 @@ class NumberPropertyReference(PropertyReference, BaseNumberProperty):
     limit_value: float
     min_weight: float = 0.0
 
-    def calculate_multiplier(self, property: NumberPropertyExtracted) -> float:
+    def calculate_multiplier(self, property: PropertyExtracted) -> float:
         """
         flip checks in which way the graph is directed and flips the < or > sign to avoid double ifs
         """
@@ -317,7 +152,7 @@ class NumberPropertyReference(PropertyReference, BaseNumberProperty):
 class MultipleSelectPropertyReference(PropertyReference, BaseMultipleSelectProperty):
     reference_values: list[str]
 
-    def calculate_multiplier(self, property: MultipleSelectPropertyExtracted) -> float:
+    def calculate_multiplier(self, property: PropertyExtracted) -> float:
         # TODO implement better way of doimng this
         if property.values is None or len(property.values) == 0:
             return False
@@ -374,7 +209,8 @@ class SymptomExtracted(BaseSymptom):
     def from_json(self, present: bool, properties: dict, name: str):
         instance: SymptomExtracted = SymptomExtracted(name=name, present=present)
         instance.properties = {
-            k: property_extraction_types[v["type"]](**v) for k, v in properties.items()
+            k: PropertyExtracted(name=v["name"], value=v["value"])
+            for k, v in properties.items()
         }
         return instance
 
@@ -407,27 +243,8 @@ property_def_types: dict[str, PropertyDef] = {
     "multiple_select": MultipleSelectPropertyDef,
 }
 
-property_extraction_types: dict[str, PropertyExtracted] = {
-    "bool": BoolPropertyExtracted,
-    "number": NumberPropertyExtracted,
-    "multiple_select": MultipleSelectPropertyExtracted,
-}
-
 property_reference_types: dict[str, PropertyReference] = {
     "bool": BoolPropertyReference,
     "number": NumberPropertyReference,
     "multiple_select": MultipleSelectPropertyReference,
 }
-
-if __name__ == "__main__":
-    ref = NumberPropertyReference(
-        name="wysokosc",
-        type="number",
-        weight=1,
-        reference_value=38,
-        limit_value=36,
-        min_weight=0.5,
-    )
-    ext = NumberPropertyExtracted(name="wysokosc", type="number", value=37)
-
-    print(ref.calculate_multiplier(ext))

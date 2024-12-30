@@ -3,9 +3,7 @@ from django.http import HttpRequest
 from .models import *
 from rest_framework.views import APIView
 from interactions.models import Interaction, Message
-from edoctor.utils import get_engine, get_object_or_throw
-from edoctor.agent import Agent
-from engine.utils import EnginePack, EngineOutput
+from edoctor.utils import get_object_or_throw
 from engine.session import Session
 from .serializers import *
 import string

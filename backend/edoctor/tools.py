@@ -4,6 +4,7 @@ from pydantic import BaseModel, Field
 from enum import StrEnum
 from typing import Type, Any
 import json
+from engine.definitions import SymptomExtracted, PropertyExtracted
 
 from engine.db import DiseaseDB
 
@@ -44,12 +45,32 @@ class ToolInput(BaseModel):
 class DiagnosisTool(BaseTool):
     name: str = "diagnosis_tool"
     description: str = "use to process the user's response"
+    symptoms: dict[str, SymptomExtracted] = {}
+
+    def __init__(self, symptoms: dict[str, SymptomExtracted]):
+        super().__init__()
+        self.symptoms.update(symptoms)
 
     def _run(self, filled_data: list[Symptom]) -> str:
         print(filled_data)
-        # print("HALO tu diagnosis")
-        # print(data)
-        return "Spytaj sie o wiek"
+        current_symptoms: dict[str, SymptomExtracted] = {}
+        for symptom in filled_data:
+            current_symptoms[symptom["name"]] = SymptomExtracted(
+                name=symptom["name"],
+                properties={
+                    prop["name"]: PropertyExtracted(
+                        name=prop["name"], value=prop["value"]
+                    )
+                    for prop in symptom["properties"]
+                    if prop["value"] is not None
+                },
+                present=symptom["present"],
+            )
+
+        self.symptoms.update(current_symptoms)
+        # TODO: implement the logic of the diagnosis
+
+        return "Spytaj sie o wysypke"
 
 
 class Symptom(StrEnum):
@@ -79,7 +100,8 @@ class SymptomTool(BaseTool):
         print(details)
 
         return f"""Wypełnij poniższego JSONa na podstawie dotychczasowych informacji. 
-Zdaży się że nie bedzie informacji na temat jakiegos 'property', wtedy wpisz w pole 'value' null
+Zdaży się że nie bedzie informacji na temat jakiegos 'property', wtedy wpisz w pole 'value' null.
+Przy polach typu multiple_select też wpisz null (a nie pustą tablice) jeśli nie ma informacji na ten temat
 Nie zadawaj dodatkowych pytań użytkownikowi.
 JSON:
 {json.dumps(details)}

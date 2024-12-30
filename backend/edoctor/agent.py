@@ -9,7 +9,10 @@ from langchain.agents import AgentExecutor, create_tool_calling_agent
 from enum import StrEnum
 from langchain_core.messages import HumanMessage, AIMessage
 from interactions.models import Message
-from .tools import SymptomTool, DiagnosisTool  # get_diagnosis_tool
+from .tools import SymptomTool, DiagnosisTool
+from engine.definitions import (
+    SymptomExtracted,
+)
 
 
 class Author(StrEnum):
@@ -46,7 +49,7 @@ class Memory:
 
 
 class Agent:
-    def __init__(self):
+    def __init__(self, symptoms: dict[str, SymptomExtracted]):
         self.prompts: ChatPromptTemplate = ChatPromptTemplate.from_messages(
             [
                 SystemMessagePromptTemplate.from_template(
@@ -56,7 +59,7 @@ Jesteś online doktorem który diagnozuje pacjentów za pomocą distępnych narz
 Po odpowiedzi użytkownika użyj symptom_tool z wspomnianymi objawami.
 
 Ważne:
-- Przekazuj tylko objawy o których była mowa w ostatnim pytaniu, niew całej rozmowie
+- Przekazuj tylko objawy o których była mowa w ostatnim pytaniu, nie w całej rozmowie
 - Jeśli użytkownik mówi że nie ma jakiegos objawu to mimo to przekaż ten objawy do symptom_tool
 """
                 ),
@@ -66,6 +69,7 @@ Ważne:
         )
         self.chat: ChatOpenAI = ChatOpenAI(temperature=0.0, model="gpt-4o")
         self.memory = Memory()
+        self.symptoms = symptoms
 
     def load_memory(self, messages: list[Message]):
         for msg in messages:
@@ -74,11 +78,16 @@ Ważne:
             )
 
     def call(self):
+        diagnosis_tool = DiagnosisTool(self.symptoms)
         agent = create_tool_calling_agent(
-            self.chat, [SymptomTool(), DiagnosisTool()], self.prompts
+            self.chat, [SymptomTool(), diagnosis_tool], self.prompts
         )
         agent_executor = AgentExecutor(
-            agent=agent, tools=[SymptomTool(), DiagnosisTool()], verbose=False
+            agent=agent,
+            tools=[SymptomTool(), diagnosis_tool],
+            verbose=False,
         )
         output = agent_executor.invoke({"history": self.memory.get_messages()})
+
+        self.symptoms = diagnosis_tool.symptoms
         return output["output"]

@@ -18,7 +18,7 @@ class Session:
         self.symptoms: dict[str, SymptomExtracted] = {}
         self.last_question: Question = Question()
         self.output = ""
-        self.agent = Agent()
+        self.agent = Agent(self.symptoms)
         self.load_json(interaction.session)
         self.interaction = interaction
 
@@ -46,6 +46,10 @@ class Session:
             Message.objects.filter(interaction=self.interaction).all().order_by("time")
         )
         self.output: str = self.agent.call()
+        # Agent overwriten the current symptoms so we need to update them
+        self.symptoms = self.agent.symptoms
+        print("===========")
+        print(self.symptoms)
         self.save_message(self.output, Author.CHATBOT, self.interaction)
         self.interaction.session = self.to_json()
         self.interaction.save()

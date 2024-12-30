@@ -1,17 +1,18 @@
 from django.core.cache import cache
-from engine.utils import EnginePack
+
+# from engine.utils import EnginePack
 from rest_framework.exceptions import APIException
 
 
-def get_engine():
-    cache_key = "engine"
-    instance = cache.get(cache_key)
+# def get_engine():
+#     cache_key = "engine"
+#     instance = cache.get(cache_key)
 
-    if not instance:
-        instance = EnginePack()
-        cache.set(cache_key, instance, timeout=None)
+#     if not instance:
+#         instance = EnginePack()
+#         cache.set(cache_key, instance, timeout=None)
 
-    return instance
+#     return instance
 
 
 def _get_queryset(klass):
