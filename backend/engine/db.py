@@ -8,6 +8,18 @@ from .definitions import (
     property_def_types,
 )
 import json
+from django.core.cache import cache
+
+
+def get_db():
+    cache_key = "db"
+    instance = cache.get(cache_key)
+
+    if not instance:
+        instance = DiseaseDB()
+        cache.set(cache_key, instance, timeout=None)
+
+    return instance
 
 
 class DiseaseDB:

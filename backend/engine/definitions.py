@@ -154,10 +154,14 @@ class MultipleSelectPropertyReference(PropertyReference, BaseMultipleSelectPrope
 
     def calculate_multiplier(self, property: PropertyExtracted) -> float:
         # TODO implement better way of doimng this
-        if property.values is None or len(property.values) == 0:
-            return False
+        if property.value is None or len(property.value) == 0:
+            return 0.0
 
-        return float(set(property.values).issubset(set(self.reference_values)))
+        val = property.value
+        if type(val) == str:  # Sometimes LLMs return single value
+            val = [val]
+
+        return float(set(val).issubset(set(self.reference_values)))
 
 
 ###################################################

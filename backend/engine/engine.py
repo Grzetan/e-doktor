@@ -1,8 +1,7 @@
-from .db import DiseaseDB
-from .session import Session
+from .db import DiseaseDB, get_db
 from .definitions import (
     SymptomReference,
-    PropertyReference,
+    SymptomExtracted,
     PropertyExtracted,
     Disease,
     DiseaseRankingItem,
@@ -20,25 +19,29 @@ class Engine:
     PROBABILITY_THRESHOLD: float = 0.8
     N_FINAL_RANKING_ITEMS: int = 5
 
-    def __init__(self, db: DiseaseDB):
-        self.db: DiseaseDB = db
+    def __init__(self):
+        self.db: DiseaseDB = get_db()
 
-    def everything_confirmed(self, disease: Disease, session: Session) -> bool:
+    def everything_confirmed(
+        self, disease: Disease, symptoms: dict[str, SymptomExtracted]
+    ) -> bool:
         for symptom in disease.symptoms:
-            if symptom not in session.symptoms:
+            if symptom not in symptoms:
                 return False
 
             # If symptom has confirmed absence, dont check properties
-            if not session.symptoms[symptom].present:
+            if not symptoms[symptom].present:
                 continue
 
             for property in disease.symptoms[symptom].properties:
-                if property not in session.symptoms[symptom].properties:
+                if property not in symptoms[symptom].properties:
                     return False
 
         return True
 
-    def finished(self, session: Session, ranking: list[DiseaseRankingItem]) -> bool:
+    def finished(
+        self, symptoms: dict[str, SymptomExtracted], ranking: list[DiseaseRankingItem]
+    ) -> bool:
         """
         Return False if any on the top `N_FINAL` diseases have something to yet be confirmed by user
         Return True if some disease reached final_score > PROBABILITY_THRESHOLD
@@ -49,7 +52,7 @@ class Engine:
             if d.final_score > self.PROBABILITY_THRESHOLD:
                 return True
 
-            if not self.everything_confirmed(self.db.diseases[d.name], session):
+            if not self.everything_confirmed(self.db.diseases[d.name], symptoms):
                 return False
 
         return True
@@ -61,14 +64,16 @@ class Engine:
             return best
 
     def get_most_influential_question(
-        self, session: Session, symptoms: list[SymptomReference]
+        self,
+        current_symptoms: dict[str, SymptomExtracted],
+        symptoms: list[SymptomReference],
     ) -> RankedQuestion | None:
         output: RankedQuestion | None = None
         for s in symptoms:
             # If symptom is not is session
-            if s.name in session.symptoms:
+            if s.name in current_symptoms:
                 # If symptom has confirmed absence, dont include it and it's properties
-                if not session.symptoms[s.name].present:
+                if not current_symptoms[s.name].present:
                     continue
 
                 properties_sum_weights: int = sum(
@@ -76,7 +81,7 @@ class Engine:
                 )
                 for p in s.properties.values():
                     # Skip if property already in session
-                    if p.name in session.symptoms[s.name].properties:
+                    if p.name in current_symptoms[s.name].properties:
                         continue
 
                     # Calculate how much impact this property has
@@ -98,7 +103,9 @@ class Engine:
         return output
 
     def get_question(
-        self, session: Session, ranking: list[DiseaseRankingItem]
+        self,
+        current_symptoms: dict[str, SymptomExtracted],
+        ranking: list[DiseaseRankingItem],
     ) -> tuple[str, str | None, str | None]:
         """
         This method calculates the most weighted and not confirmed symptom/property of the most probable
@@ -117,7 +124,7 @@ class Engine:
                 self.db.diseases[most_probable_disease.name].symptoms.values()
             )
             most_influential_question: RankedQuestion | None = (
-                self.get_most_influential_question(session, symptoms)
+                self.get_most_influential_question(current_symptoms, symptoms)
             )
             if most_influential_question is None:
                 continue
@@ -141,7 +148,7 @@ class Engine:
         return "Twojej choroby nie ma w naszej bazie danych, przepraszamy", None, None
 
     def calculate_symptom_score(
-        self, session: Session, symptom: SymptomReference
+        self, current_symptoms: dict[str, SymptomExtracted], symptom: SymptomReference
     ) -> tuple[float, float]:
         """
         This method calculates final_score and test_score for given symptom based on session.
@@ -154,7 +161,7 @@ class Engine:
         for p in symptom.properties:
             weights_sum += symptom.properties[p].weight
 
-            user_property: dict[str, PropertyExtracted] = session.symptoms[
+            user_property: dict[str, PropertyExtracted] = current_symptoms[
                 symptom.name
             ].properties
 
@@ -190,7 +197,9 @@ class Engine:
         score: float = (item.test_score + item.final_score) / 2.0
         return score
 
-    def update_disease_probability(self, session: Session) -> list[DiseaseRankingItem]:
+    def update_disease_probability(
+        self, symptoms: dict[str, SymptomExtracted]
+    ) -> list[DiseaseRankingItem]:
         """
         This method calculates the probability of every disease based on extracted symptoms and their's properties
 
@@ -218,13 +227,13 @@ class Engine:
                 weights_sum += disease_symptom.weight
                 # If symptom not in session or it has confirmed absence, score goes down
                 if (
-                    disease_symptom.name not in session.symptoms
-                    or not session.symptoms[disease_symptom.name].present
+                    disease_symptom.name not in symptoms
+                    or not symptoms[disease_symptom.name].present
                 ):
                     continue
 
                 test_score_property, final_score_property = (
-                    self.calculate_symptom_score(session, disease_symptom)
+                    self.calculate_symptom_score(symptoms, disease_symptom)
                 )
 
                 test_score_sum += test_score_property * disease_symptom.weight

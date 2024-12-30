@@ -57,6 +57,7 @@ class Session:
     def get_response(self):
         return {
             "output": self.output,
+            "engine_output": self.agent.engine_output.model_dump(),
         }
 
     def save_message(self, text: str, author: str, interaction: Interaction):

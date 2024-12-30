@@ -4,25 +4,15 @@ from pydantic import BaseModel, Field
 from enum import StrEnum
 from typing import Type, Any
 import json
-from engine.definitions import SymptomExtracted, PropertyExtracted
 
+from engine.definitions import (
+    SymptomExtracted,
+    PropertyExtracted,
+    DiseaseRankingItem,
+    EngineOutput,
+)
 from engine.db import DiseaseDB
-
-# from engine.extractor import Extractor
-# from engine.session import Session
-# from engine.engine import Engine
-# from engine.definitions import EngineOutput, DiseaseRankingItem
-
-
-# def get_diagnosis_tool():
-#     cache_key = "tool"
-#     instance = cache.get(cache_key)
-
-#     if not instance:
-#         instance = DiagnosisTool()
-#         cache.set(cache_key, instance, timeout=None)
-
-#     return instance
+from engine.engine import Engine
 
 
 class Property(BaseModel):
@@ -44,8 +34,10 @@ class ToolInput(BaseModel):
 
 class DiagnosisTool(BaseTool):
     name: str = "diagnosis_tool"
-    description: str = "use to process the user's response"
+    description: str = "use when prompted to do so"
     symptoms: dict[str, SymptomExtracted] = {}
+    engine: Engine = Engine()
+    output: EngineOutput = EngineOutput(is_final=False)
 
     def __init__(self, symptoms: dict[str, SymptomExtracted]):
         super().__init__()
@@ -69,8 +61,19 @@ class DiagnosisTool(BaseTool):
 
         self.symptoms.update(current_symptoms)
         # TODO: implement the logic of the diagnosis
+        ranking: list[DiseaseRankingItem] = self.engine.update_disease_probability(
+            self.symptoms
+        )
+        if self.engine.finished(self.symptoms, ranking):
+            ranking.sort(key=lambda x: x.final_score, reverse=True)
+            self.output = EngineOutput(ranking=ranking, is_final=True)
+            return "(Wyświetla się ranking chorób). Powiedz: Oto twoja diagnoza"
 
-        return "Spytaj sie o wysypke"
+        self.output = EngineOutput(ranking=ranking, is_final=True)
+        q, symptom_in_q, property_in_q = self.engine.get_question(
+            self.symptoms, ranking
+        )
+        return f"Zadaj to pytanie: {q}"
 
 
 class Symptom(StrEnum):

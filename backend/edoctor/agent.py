@@ -10,9 +10,7 @@ from enum import StrEnum
 from langchain_core.messages import HumanMessage, AIMessage
 from interactions.models import Message
 from .tools import SymptomTool, DiagnosisTool
-from engine.definitions import (
-    SymptomExtracted,
-)
+from engine.definitions import SymptomExtracted, EngineOutput
 
 
 class Author(StrEnum):
@@ -70,6 +68,7 @@ Ważne:
         self.chat: ChatOpenAI = ChatOpenAI(temperature=0.0, model="gpt-4o")
         self.memory = Memory()
         self.symptoms = symptoms
+        self.engine_output = EngineOutput(is_final=False)
 
     def load_memory(self, messages: list[Message]):
         for msg in messages:
@@ -90,4 +89,5 @@ Ważne:
         output = agent_executor.invoke({"history": self.memory.get_messages()})
 
         self.symptoms = diagnosis_tool.symptoms
+        self.engine_output = diagnosis_tool.output
         return output["output"]
