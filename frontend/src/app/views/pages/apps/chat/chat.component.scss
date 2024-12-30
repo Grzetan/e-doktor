@@ -164,6 +164,7 @@
     border-bottom-right-radius: 19px;
     z-index: 1000;
     transition: right 0.3s ease;
+    padding: 1em
   }
   
   /* Size for desktop and mobile */
@@ -203,4 +204,35 @@
 }
 .side-panel hr{
     margin: 0;
+}
+#diseases-ranking {
+    margin-top: 1em;
+    border-radius: 10px;
+    padding: 1em;
+    width: 100%;
+    box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
+}
+
+#diseases-ranking p{
+    padding-top: 1em;
+}
+
+.ranking-item{
+    margin-top: 1em;
+    display: flex;
+    width: 80%;
+    justify-content: space-between;
+}
+.ranking-item span{
+    min-width: 50%;
+}
+.ranking-item .progress{
+    margin-right: 1em;
+}
+.progress-bar-custom{
+    display: flex;
+    justify-content: space-between;
+}
+.progress-bar-custom .progress{
+    min-width: 90%;
 }

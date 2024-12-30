@@ -1,6 +1,6 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { Message } from 'src/app/interfaces';
+import { EngineOutput, Message } from 'src/app/interfaces';
 import { ApiService } from 'src/app/services/api.service';
 import { Router } from '@angular/router';
 
@@ -19,12 +19,12 @@ export class ChatComponent implements OnInit {
   showLoading: boolean = false;
   accepted: boolean = false;
   isSidePanelOpen: boolean = false;
+  engine_output: EngineOutput | undefined = undefined
 
   constructor(private route: ActivatedRoute, private api: ApiService, private router: Router) { }
 
   async ngOnInit() {
     this.interactionHash = this.route.snapshot.paramMap.get('hash');
-    console.log(this.interactionHash)
     if(!this.interactionHash){
       let res = await this.api.startChat()
       this.router.navigate([res.hash])
@@ -33,6 +33,7 @@ export class ChatComponent implements OnInit {
       this.messages = this.messages.concat(res)
     }
     this.scrollToBottom()
+    console.log(this.engine_output)
   }
 
   async ngAfterViewChecked(){
@@ -45,11 +46,9 @@ export class ChatComponent implements OnInit {
       return
     }
     this.messages.push({ author: "USER", message: this.message })
-    let promise = this.api.sendMessage(this.interactionHash!, this.message);
-    this.message = "";
     this.blockedInput = true;
     this.showLoading = true;
-    let res = await promise;
+    let res = await this.api.sendMessage(this.interactionHash!, this.message);;
     if (res) {
       if (res.is_final) {
         this.messages.push({ author: "AI", message: "Oto najbardziej prawdopodobne choroby:" })
@@ -59,11 +58,14 @@ export class ChatComponent implements OnInit {
         this.showLoading = false;
       } else {
         this.messages.push({ author: "AI", message: res.output });
+        this.engine_output = res.engine_output;
+        console.log(this.engine_output)
         this.blockedInput = false;
         this.showLoading = false;
       }
     }
     this.scrollToBottom()
+    this.message = "";
   }
 
   private scrollToBottom(): void {

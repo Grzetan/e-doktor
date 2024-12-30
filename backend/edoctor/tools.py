@@ -70,9 +70,8 @@ class DiagnosisTool(BaseTool):
             return "(Wyświetla się ranking chorób). Powiedz: Oto twoja diagnoza"
 
         self.output = EngineOutput(ranking=ranking, is_final=True)
-        q, symptom_in_q, property_in_q = self.engine.get_question(
-            self.symptoms, ranking
-        )
+        q = self.engine.get_question(self.symptoms, ranking)
+        print(q)
         return f"Zadaj to pytanie: {q}"
 
 

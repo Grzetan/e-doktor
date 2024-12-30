@@ -106,18 +106,15 @@ class Engine:
         self,
         current_symptoms: dict[str, SymptomExtracted],
         ranking: list[DiseaseRankingItem],
-    ) -> tuple[str, str | None, str | None]:
+    ) -> str:
         """
         This method calculates the most weighted and not confirmed symptom/property of the most probable
         diseases in ranking and return a question about it
-        Tuple of (1,2,3) is retured where
-        1 - question
-        2 - symptom name that the question referes to
-        3 - property name that the question refers to
+        Question to ask is returned
         """
 
         if ranking[0].test_score == 0:
-            return "Czesc, podaj swoje objawy", None, None
+            return "Czesc, podaj swoje objawy"
 
         for most_probable_disease in ranking:
             symptoms = list(
@@ -130,22 +127,16 @@ class Engine:
                 continue
 
             if most_influential_question.property is None:
-                return (
-                    self.db.definitions[most_influential_question.symptom].question,
-                    most_influential_question.symptom,
-                    None,
-                )
+                return self.db.definitions[most_influential_question.symptom].question
 
             return (
                 self.db.definitions[most_influential_question.symptom]
                 .properties[most_influential_question.property]
-                .question,
-                most_influential_question.symptom,
-                most_influential_question.property,
+                .question
             )
 
         # Function "finished" should prevent this step to be ever taken
-        return "Twojej choroby nie ma w naszej bazie danych, przepraszamy", None, None
+        return "Twojej choroby nie ma w naszej bazie danych, przepraszamy"
 
     def calculate_symptom_score(
         self, current_symptoms: dict[str, SymptomExtracted], symptom: SymptomReference
