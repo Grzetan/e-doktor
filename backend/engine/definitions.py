@@ -244,8 +244,9 @@ class EngineOutput(BaseModel):
 
     def get_model(self):
         output = self.model_dump()
-        output["ranking"].sort(key=lambda x: x["final_score"], reverse=True)
-        output["ranking"] = output["ranking"][:N_FINAL_RANKING_ITEMS]
+        if output["ranking"] is not None:
+            output["ranking"].sort(key=lambda x: x["final_score"], reverse=True)
+            output["ranking"] = output["ranking"][:N_FINAL_RANKING_ITEMS]
         return output
 
 
