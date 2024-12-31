@@ -13,7 +13,20 @@ export interface Disease{
     final_score: number;
 }
 
+export interface Property{
+    name: string;
+    value: any;
+    type: string;
+}
+
+export interface Symptom{
+    name: string;
+    properties: Property[];
+    present: boolean;
+}
+
 export interface EngineOutput {
     is_final: boolean;
     ranking: Disease[];
+    symptoms: Symptom[];
 }

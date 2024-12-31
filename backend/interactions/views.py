@@ -32,7 +32,7 @@ class MessagesView(APIView):
             )
             finished: bool = engine.finished(symptoms, ranking)
             engine_output: EngineOutput = EngineOutput(
-                ranking=ranking, is_final=finished
+                ranking=ranking, is_final=finished, symptoms=symptoms
             )
 
         return Response(

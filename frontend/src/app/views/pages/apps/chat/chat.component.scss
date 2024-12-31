@@ -211,7 +211,7 @@
 .side-panel hr{
     margin: 0;
 }
-#diseases-ranking {
+.tile {
     margin-top: 1em;
     border-radius: 10px;
     padding: 1em;
@@ -219,7 +219,7 @@
     box-shadow: rgba(0, 0, 0, 0.25) 0px 14px 28px, rgba(0, 0, 0, 0.22) 0px 10px 10px;
 }
 
-#diseases-ranking p{
+.tile p{
     padding-top: 1em;
 }
 
@@ -241,4 +241,62 @@
 }
 .progress-bar-custom .progress{
     min-width: 90%;
+}
+
+.symptom-list {
+    position: relative;
+}
+
+.properties-list{
+    z-index: 100;
+    position: relative;
+}
+
+.symptom-list > h5 {
+    margin-bottom: 10px;
+}
+
+.symptom-list > ul {
+    padding-left: 0px;
+    position: relative;
+}
+
+.symptom-list > ul > li {
+    position: relative;
+    left: 0;
+    list-style: none;
+    margin: 4px 0;
+    border-left: 2px solid #7ccd95;
+    transition: 0.5s;
+    cursor: pointer;
+}
+
+.symptom-list > ul > li > span {
+    position: relative;
+    padding: 8px;
+    padding-left: 12px;
+    display: inline-block;
+    z-index: 0;
+    transition: 0.5s;
+}
+
+.symptom-list > ul > li:hover > span {
+    color: #111;
+}
+
+.symptom-list > ul > li:before {
+    content: "";
+    position: absolute;
+    width: 100%;
+    border-top-right-radius: 10px;
+    border-bottom-right-radius: 10px;
+    height: 100%;
+    background: #7ccd95;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: 0.5s;
+}
+
+.symptom-list > ul > li:hover:before {
+    transform: scaleX(1);
 }

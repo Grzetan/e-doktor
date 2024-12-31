@@ -19,7 +19,7 @@ export class ChatComponent implements OnInit {
   showLoading: boolean = false;
   accepted: boolean = false;
   isSidePanelOpen: boolean = false;
-  engine_output: EngineOutput | undefined = undefined
+  engine_output: EngineOutput | undefined = undefined;
 
   constructor(private route: ActivatedRoute, private api: ApiService, private router: Router) { }
 
@@ -32,6 +32,7 @@ export class ChatComponent implements OnInit {
       let res = await this.api.getMessages(this.interactionHash!)
       this.messages = this.messages.concat(res.messages)
       this.engine_output = res.engine_output;
+      // this.engine_output!.symptoms = [{name: "goraczka", present: true, properties: [{name: "wysokosc", value: 39, type: "number"}]}]
       this.blockedInput = this.engine_output?.is_final || false;
     }
     this.scrollToBottom()

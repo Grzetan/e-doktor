@@ -66,10 +66,14 @@ class DiagnosisTool(BaseTool):
             self.symptoms
         )
         if self.engine.finished(self.symptoms, ranking):
-            self.output = EngineOutput(ranking=ranking, is_final=True)
+            self.output = EngineOutput(
+                ranking=ranking, is_final=True, symptoms=self.symptoms
+            )
             return ""
 
-        self.output = EngineOutput(ranking=ranking, is_final=False)
+        self.output = EngineOutput(
+            ranking=ranking, is_final=False, symptoms=self.symptoms
+        )
         q = self.engine.get_question(self.symptoms, ranking)
         return f"{q}"
 

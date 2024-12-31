@@ -240,6 +240,7 @@ class DiseaseRankingItem(BaseModel):
 
 class EngineOutput(BaseModel):
     ranking: list[DiseaseRankingItem] | None = None
+    symptoms: dict[str, SymptomExtracted] = {}
     is_final: bool
 
     def get_model(self):
@@ -247,6 +248,12 @@ class EngineOutput(BaseModel):
         if output["ranking"] is not None:
             output["ranking"].sort(key=lambda x: x["final_score"], reverse=True)
             output["ranking"] = output["ranking"][:N_FINAL_RANKING_ITEMS]
+
+        output["symptoms"] = {
+            k: v for k, v in output["symptoms"].items() if v["present"]
+        }
+        # make is a list
+
         return output
 
 
