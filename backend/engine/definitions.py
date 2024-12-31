@@ -4,6 +4,8 @@ from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.runnables import RunnableSequence
 from typing import Any
 
+N_FINAL_RANKING_ITEMS: int = 5
+
 
 class BaseProperty(BaseModel):
     """
@@ -239,6 +241,12 @@ class DiseaseRankingItem(BaseModel):
 class EngineOutput(BaseModel):
     ranking: list[DiseaseRankingItem] | None = None
     is_final: bool
+
+    def get_model(self):
+        output = self.model_dump()
+        output["ranking"].sort(key=lambda x: x["final_score"], reverse=True)
+        output["ranking"] = output["ranking"][:N_FINAL_RANKING_ITEMS]
+        return output
 
 
 property_def_types: dict[str, PropertyDef] = {

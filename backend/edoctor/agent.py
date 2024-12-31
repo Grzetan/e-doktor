@@ -68,7 +68,6 @@ Ważne:
         self.chat: ChatOpenAI = ChatOpenAI(temperature=0.0, model="gpt-4o")
         self.memory = Memory()
         self.symptoms = symptoms
-        print("create agent with symtpms: ", self.symptoms)
         self.engine_output = EngineOutput(is_final=False)
 
     def load_memory(self, messages: list[Message]):

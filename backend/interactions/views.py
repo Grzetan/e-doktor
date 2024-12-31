@@ -38,6 +38,6 @@ class MessagesView(APIView):
         return Response(
             {
                 "messages": MessageSerializer(messages, many=True).data,
-                "engine_output": engine_output.model_dump(),
+                "engine_output": engine_output.get_model(),
             }
         )

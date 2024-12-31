@@ -66,7 +66,6 @@ class DiagnosisTool(BaseTool):
             self.symptoms
         )
         if self.engine.finished(self.symptoms, ranking):
-            ranking.sort(key=lambda x: x.final_score, reverse=True)
             self.output = EngineOutput(ranking=ranking, is_final=True)
             return ""
 
@@ -76,9 +75,22 @@ class DiagnosisTool(BaseTool):
 
 
 class Symptom(StrEnum):
-    FEVER = "goraczka"
+    FEVER = "gorączka"
     RASH = "wysypka"
     SORE_THROAT = "bol gardla"
+    FATIGUE = "zmeczenie"
+    LOSS_OF_TASTE = "utrata smaku"
+    LOSS_OF_SMELL = "utrata węchu"
+    SHORTNESS_OF_BREATH = "duszność"
+    COUGH = "kaszel"
+    WHEEZING = "sapanie"
+    CHEST_TIGHTNESS = "uczucie ściskania w klatce piersiowej"
+    HEADACHE = "bol glowy"
+    CHILLS = "dreszcze"
+    CHEST_PAIN = "ból w klatce piersiowej"
+    CONJUNCTIVITIS = "zapalenie spojowek"
+    RUNNY_NOSE = "katar"
+    KOPLIK_SPOTS = "plamki Koplika"
 
 
 class ToolInput(BaseModel):

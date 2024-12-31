@@ -41,7 +41,6 @@ class Session:
         self.last_question = Question(**obj["last_question"])
 
     def process(self, user_message: str):
-        print("Session inittialized with", self.symptoms)
         self.save_message(user_message, Author.USER, self.interaction)
         self.agent.load_memory(
             Message.objects.filter(interaction=self.interaction).all().order_by("time")
@@ -49,8 +48,6 @@ class Session:
         self.output: str = self.agent.call()
         # Agent overwriten the current symptoms so we need to update them
         self.symptoms = self.agent.symptoms
-        print("===========")
-        print(self.symptoms)
         if self.output != "":
             self.save_message(self.output, Author.CHATBOT, self.interaction)
         self.interaction.session = self.to_json()
@@ -59,7 +56,7 @@ class Session:
     def get_response(self):
         return {
             "output": self.output,
-            "engine_output": self.agent.engine_output.model_dump(),
+            "engine_output": self.agent.engine_output.get_model(),
         }
 
     def save_message(self, text: str, author: str, interaction: Interaction):

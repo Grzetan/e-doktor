@@ -7,6 +7,7 @@ from .definitions import (
     DiseaseRankingItem,
 )
 from pydantic import BaseModel
+from engine.definitions import N_FINAL_RANKING_ITEMS
 
 
 class RankedQuestion(BaseModel):
@@ -17,7 +18,6 @@ class RankedQuestion(BaseModel):
 
 class Engine:
     PROBABILITY_THRESHOLD: float = 0.8
-    N_FINAL_RANKING_ITEMS: int = 5
 
     def __init__(self):
         self.db: DiseaseDB = get_db()
@@ -48,7 +48,7 @@ class Engine:
         Return True if no disease reached threshold and there is nothing more to confirm in the top `N_FINAL` diseases
         """
 
-        for i, d in enumerate(ranking[0 : self.N_FINAL_RANKING_ITEMS]):
+        for i, d in enumerate(ranking[0:N_FINAL_RANKING_ITEMS]):
             if d.final_score > self.PROBABILITY_THRESHOLD:
                 return True
 
