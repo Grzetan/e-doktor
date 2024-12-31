@@ -66,29 +66,31 @@
             </div>
           </div>
           <hr>
-          <div id="diseases-ranking" class='tile'>
-            <h5>Ranking chorób</h5>
-            <p *ngIf="!engine_output || !engine_output.ranking">Kontynuuj diagnoze aby zobaczyć ranking chorób</p>
-            <div class="ranking-item" *ngFor="let disease of engine_output?.ranking">
-              <span>{{disease.name}}</span>
-              <div class="progress-bar-custom">
-                <progress class="progress" value="{{disease.final_score * 100}}" max="100"></progress>          
-                <span>{{ (disease.final_score * 100) | number:'1.0-0' }}%</span>
+          <div id="site-panel-content">
+            <div id="diseases-ranking" class='tile'>
+              <h5>Ranking chorób</h5>
+              <p *ngIf="!engine_output || !engine_output.ranking">Kontynuuj diagnoze aby zobaczyć ranking chorób</p>
+              <div class="ranking-item" *ngFor="let disease of engine_output?.ranking">
+                <span>{{disease.name}}</span>
+                <div class="progress-bar-custom">
+                  <progress class="progress" value="{{disease.final_score * 100}}" max="100"></progress>          
+                  <span>{{ (disease.final_score * 100) | number:'1.0-0' }}%</span>
+                </div>
               </div>
             </div>
-          </div>
-          <div id="symptoms" class="tile">
-            <div class="symptom-list">
-              <h5>Objawy</h5>
-              <ul>
-                <p *ngIf="!engine_output || !engine_output.symptoms">Kontynuuj diagnoze aby zobaczyć objawy</p>
-                <li *ngFor="let symptom of engine_output?.symptoms">
-                  <span>{{symptom.name | titlecase }}</span>
-                  <ul class="properties-list">
-                    <li *ngFor="let property of symptom.properties">{{ property.name | titlecase }}: {{ property.value }}</li>
-                  </ul>
-                </li>
-              </ul>
+            <div id="symptoms" class="tile">
+              <div class="symptom-list">
+                <h5>Objawy</h5>
+                <ul>
+                  <p *ngIf="!engine_output || !engine_output.symptoms">Kontynuuj diagnoze aby zobaczyć objawy</p>
+                  <li *ngFor="let symptom of engine_output?.symptoms">
+                    <span>{{symptom.name | titlecase }}</span>
+                    <ul class="properties-list">
+                      <li *ngFor="let property of symptom.properties">{{ getProperty(property) | titlecase }}</li>
+                    </ul>
+                  </li>
+                </ul>
+              </div>
             </div>
           </div>
         </div>

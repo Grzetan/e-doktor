@@ -1,12 +1,12 @@
-.div-chat-diagnoza::-webkit-scrollbar {
+.div-chat-diagnoza::-webkit-scrollbar, #site-panel-content::-webkit-scrollbar {
     width: 8px;
 }
 
-.div-chat-diagnoza::-webkit-scrollbar-track {
+.div-chat-diagnoza::-webkit-scrollbar-track, #site-panel-content::-webkit-scrollbar-track {
     background: #f1f1f1;
 }
 
-.div-chat-diagnoza::-webkit-scrollbar-thumb {
+.div-chat-diagnoza::-webkit-scrollbar-thumb, #site-panel-content::-webkit-scrollbar-thumb {
     background: var(--bs-body-color);
     border-radius: 10px;
 }
@@ -170,7 +170,6 @@
     border-bottom-right-radius: 19px;
     z-index: 1000;
     transition: right 0.3s ease;
-    padding: 1em
   }
   
   /* Size for desktop and mobile */
@@ -299,4 +298,15 @@
 
 .symptom-list > ul > li:hover:before {
     transform: scaleX(1);
+}
+
+.properties-list{
+    list-style-type: disc;
+}
+
+#site-panel-content{
+    height: 88%;
+    overflow-y: scroll;
+    padding: 1em;
+    background-color: transparent;
 }

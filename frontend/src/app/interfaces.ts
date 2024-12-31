@@ -16,7 +16,6 @@ export interface Disease{
 export interface Property{
     name: string;
     value: any;
-    type: string;
 }
 
 export interface Symptom{

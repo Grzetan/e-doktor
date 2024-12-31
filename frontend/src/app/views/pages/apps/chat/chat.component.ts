@@ -1,6 +1,6 @@
 import { Component, OnInit, ElementRef, ViewChild } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
-import { EngineOutput, Message } from 'src/app/interfaces';
+import { EngineOutput, Message, Property } from 'src/app/interfaces';
 import { ApiService } from 'src/app/services/api.service';
 import { Router } from '@angular/router';
 
@@ -74,6 +74,18 @@ export class ChatComponent implements OnInit {
 
   toggleSidePanel(): void {
     this.isSidePanelOpen = !this.isSidePanelOpen;
+  }
+
+  getProperty(property: Property){
+    console.log(property)
+    if(typeof property.value === 'boolean'){
+      return `${property.name}` 
+    }
+
+    if(typeof property.value === 'object'){
+      return `${property.name}: ${property.value.join(", ")}` 
+    }
+    return `${property.name}: ${property.value}` 
   }
 
 }

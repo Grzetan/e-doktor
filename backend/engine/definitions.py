@@ -249,10 +249,17 @@ class EngineOutput(BaseModel):
             output["ranking"].sort(key=lambda x: x["final_score"], reverse=True)
             output["ranking"] = output["ranking"][:N_FINAL_RANKING_ITEMS]
 
-        output["symptoms"] = {
-            k: v for k, v in output["symptoms"].items() if v["present"]
-        }
-        # make is a list
+        output["symptoms"] = [
+            {
+                "name": k,
+                "properties": [
+                    {"name": prop["name"], "value": prop["value"]}
+                    for prop in v["properties"].values()
+                ],
+            }
+            for k, v in output["symptoms"].items()
+            if v["present"]
+        ]
 
         return output
 
