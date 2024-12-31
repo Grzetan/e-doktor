@@ -36,6 +36,18 @@
           </div>
           <div *ngIf='showLoading' class="div-dymek-oczekiwanie"><img loading="lazy"
               src="assets/images/kropki_1kropki.gif" alt="" class="img-kropki"></div>
+          <div class="div-dymek-zielony" *ngIf="engine_output && engine_output.is_final">
+            <div class="tekst-dymek-rozmowa">Oto twoja diagnoza:</div>
+            <div class="ranking-item" *ngFor="let disease of engine_output?.ranking">
+              <span>{{disease.name}}</span>
+              <div class="progress-bar-custom">
+                <progress class="progress" value="{{disease.final_score * 100}}" max="100"></progress>          
+                <span>{{ (disease.final_score * 100) | number:'1.0-0' }}%</span>
+              </div>
+            </div>
+            <br>
+            <div class="tekst-dymek-rozmowa">Pamiętaj o konsultacji z lekarzem przed podjęciem jakichkolwiek decyzji które mogą wpłynąć na twoje zdrowie</div>
+          </div>
         </div>
         <div class="div-dymek-szary input-message infront">
           <div class="div-dymek-granat">

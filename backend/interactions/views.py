@@ -5,6 +5,9 @@ from rest_framework.views import APIView
 from interactions.models import Interaction, Message
 from edoctor.utils import get_object_or_throw
 from .serializers import MessageSerializer
+from engine.engine import Engine
+from engine.definitions import SymptomExtracted, DiseaseRankingItem, EngineOutput
+import json
 
 
 class MessagesView(APIView):
@@ -15,4 +18,26 @@ class MessagesView(APIView):
         messages: list[Message] = (
             Message.objects.filter(interaction=interaction).all().order_by("time")
         )
-        return Response(MessageSerializer(messages, many=True).data)
+
+        obj = json.loads(interaction.session)
+        engine_output: EngineOutput = EngineOutput(ranking=None, is_final=False)
+        if "symptoms" in obj:
+            symptoms = {
+                k: SymptomExtracted.from_json(**v) for k, v in obj["symptoms"].items()
+            }
+
+            engine: Engine = Engine()
+            ranking: list[DiseaseRankingItem] = engine.update_disease_probability(
+                symptoms
+            )
+            finished: bool = engine.finished(symptoms, ranking)
+            engine_output: EngineOutput = EngineOutput(
+                ranking=ranking, is_final=finished
+            )
+
+        return Response(
+            {
+                "messages": MessageSerializer(messages, many=True).data,
+                "engine_output": engine_output.model_dump(),
+            }
+        )

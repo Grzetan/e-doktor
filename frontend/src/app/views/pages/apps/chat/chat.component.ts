@@ -30,10 +30,11 @@ export class ChatComponent implements OnInit {
       this.router.navigate([res.hash])
     }else{
       let res = await this.api.getMessages(this.interactionHash!)
-      this.messages = this.messages.concat(res)
+      this.messages = this.messages.concat(res.messages)
+      this.engine_output = res.engine_output;
+      this.blockedInput = this.engine_output?.is_final || false;
     }
     this.scrollToBottom()
-    console.log(this.engine_output)
   }
 
   async ngAfterViewChecked(){
@@ -50,19 +51,12 @@ export class ChatComponent implements OnInit {
     this.showLoading = true;
     let res = await this.api.sendMessage(this.interactionHash!, this.message);;
     if (res) {
-      if (res.is_final) {
-        this.messages.push({ author: "AI", message: "Oto najbardziej prawdopodobne choroby:" })
-        let formatted = res.ranking.map((item: any) => { return `${item.name}: ${(item.final_score * 100).toFixed(1)}%` }).join("\n")
-        this.messages.push({ author: "AI", message: formatted })
-        this.messages.push({ author: "AI", message: "Dziękuje za skorzystanie z diagnozy" })
-        this.showLoading = false;
-      } else {
+      if(res.output != ""){
         this.messages.push({ author: "AI", message: res.output });
-        this.engine_output = res.engine_output;
-        console.log(this.engine_output)
-        this.blockedInput = false;
-        this.showLoading = false;
       }
+      this.engine_output = res.engine_output;
+      this.blockedInput = this.engine_output?.is_final || false;
+      this.showLoading = false;
     }
     this.scrollToBottom()
     this.message = "";

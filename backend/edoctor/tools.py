@@ -38,13 +38,13 @@ class DiagnosisTool(BaseTool):
     symptoms: dict[str, SymptomExtracted] = {}
     engine: Engine = Engine()
     output: EngineOutput = EngineOutput(is_final=False)
+    return_direct: bool = True
 
     def __init__(self, symptoms: dict[str, SymptomExtracted]):
         super().__init__()
         self.symptoms.update(symptoms)
 
     def _run(self, filled_data: list[Symptom]) -> str:
-        print(filled_data)
         current_symptoms: dict[str, SymptomExtracted] = {}
         for symptom in filled_data:
             current_symptoms[symptom["name"]] = SymptomExtracted(
@@ -60,19 +60,19 @@ class DiagnosisTool(BaseTool):
             )
 
         self.symptoms.update(current_symptoms)
-        # TODO: implement the logic of the diagnosis
+
+        print("symptoms: ", self.symptoms)
         ranking: list[DiseaseRankingItem] = self.engine.update_disease_probability(
             self.symptoms
         )
         if self.engine.finished(self.symptoms, ranking):
             ranking.sort(key=lambda x: x.final_score, reverse=True)
             self.output = EngineOutput(ranking=ranking, is_final=True)
-            return "(Wyświetla się ranking chorób). Powiedz: Oto twoja diagnoza"
+            return ""
 
-        self.output = EngineOutput(ranking=ranking, is_final=True)
+        self.output = EngineOutput(ranking=ranking, is_final=False)
         q = self.engine.get_question(self.symptoms, ranking)
-        print(q)
-        return f"Zadaj to pytanie: {q}"
+        return f"{q}"
 
 
 class Symptom(StrEnum):
@@ -104,8 +104,9 @@ class SymptomTool(BaseTool):
         return f"""Wypełnij poniższego JSONa na podstawie dotychczasowych informacji. 
 Zdaży się że nie bedzie informacji na temat jakiegos 'property', wtedy wpisz w pole 'value' null.
 Przy polach typu multiple_select też wpisz null (a nie pustą tablice) jeśli nie ma informacji na ten temat
-Nie zadawaj dodatkowych pytań użytkownikowi.
+
 JSON:
 {json.dumps(details)}
 
-Wypełniony JSON MUSISZ przekazać do narzędzia 'diagnosis_tool' jako argument 'filled_data'"""
+Wypełniony JSON MUSISZ przekazać do narzędzia 'diagnosis_tool' jako argument 'filled_data'
+WAŻNE: Nie zadawaj dodatkowych pytań użytkownikowi, wypełnij JSON na podstawie dotychczasowych informacji"""

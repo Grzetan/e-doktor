@@ -18,8 +18,8 @@ class Session:
         self.symptoms: dict[str, SymptomExtracted] = {}
         self.last_question: Question = Question()
         self.output = ""
-        self.agent = Agent(self.symptoms)
         self.load_json(interaction.session)
+        self.agent = Agent(self.symptoms)
         self.interaction = interaction
 
     def to_json(self):
@@ -41,6 +41,7 @@ class Session:
         self.last_question = Question(**obj["last_question"])
 
     def process(self, user_message: str):
+        print("Session inittialized with", self.symptoms)
         self.save_message(user_message, Author.USER, self.interaction)
         self.agent.load_memory(
             Message.objects.filter(interaction=self.interaction).all().order_by("time")
@@ -50,7 +51,8 @@ class Session:
         self.symptoms = self.agent.symptoms
         print("===========")
         print(self.symptoms)
-        self.save_message(self.output, Author.CHATBOT, self.interaction)
+        if self.output != "":
+            self.save_message(self.output, Author.CHATBOT, self.interaction)
         self.interaction.session = self.to_json()
         self.interaction.save()
 
