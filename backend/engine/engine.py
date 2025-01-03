@@ -113,9 +113,6 @@ class Engine:
         Question to ask is returned
         """
 
-        if ranking[0].test_score == 0:
-            return "Czesc, podaj swoje objawy"
-
         for most_probable_disease in ranking:
             symptoms = list(
                 self.db.diseases[most_probable_disease.name].symptoms.values()

@@ -20,10 +20,16 @@ class Property(BaseModel):
     value: Any = Field(description="Value of the property")
 
 
+class Status(StrEnum):
+    PRESENT = "present"
+    ABSENT = "absent"
+    UNKNOWN = "unknown"
+
+
 class Symptom(BaseModel):
     name: str = Field(description="Name of the symptom")
     properties: list[Property] = Field(description="List of properties of the symptom")
-    present: bool = Field(description="Is the symptom present")
+    status: Status = Field(description="Status of the symptom")
 
 
 class ToolInput(BaseModel):
@@ -45,6 +51,7 @@ class DiagnosisTool(BaseTool):
         self.symptoms.update(symptoms)
 
     def _run(self, filled_data: list[Symptom]) -> str:
+        print(filled_data)
         current_symptoms: dict[str, SymptomExtracted] = {}
         for symptom in filled_data:
             current_symptoms[symptom["name"]] = SymptomExtracted(
@@ -56,7 +63,7 @@ class DiagnosisTool(BaseTool):
                     for prop in symptom["properties"]
                     if prop["value"] is not None
                 },
-                present=symptom["present"],
+                present=symptom["status"] == Status.PRESENT,
             )
 
         self.symptoms.update(current_symptoms)
@@ -95,6 +102,7 @@ class Symptom(StrEnum):
     CONJUNCTIVITIS = "zapalenie spojowek"
     RUNNY_NOSE = "katar"
     KOPLIK_SPOTS = "plamki Koplika"
+    OTHER = "inne"
 
 
 class ToolInput(BaseModel):
@@ -108,10 +116,18 @@ class SymptomTool(BaseTool):
     db: DiseaseDB = DiseaseDB()
 
     def _run(self, symptoms: list[Symptom] = []):
+        print(symptoms)
         details = []
         for symptom in symptoms:
+            if symptom == Symptom.OTHER:
+                print("Skipping OTHER")
+                continue
             definition = self.db.definitions[symptom.value]
-            symptom = {"name": symptom.value, "properties": [], "present": "bool"}
+            symptom = {
+                "name": symptom.value,
+                "properties": [],
+                "present": "'present' | 'absent' | 'unknown'",
+            }
             for prop_name, prop in definition.properties.items():
                 symptom["properties"].append(prop.get_structure())
             details.append(symptom)
