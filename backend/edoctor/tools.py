@@ -32,7 +32,7 @@ class Symptom(BaseModel):
     status: Status = Field(description="Status of the symptom")
 
 
-class ToolInput(BaseModel):
+class DiagnosisToolInput(BaseModel):
     filled_data: list[Symptom] = Field(
         description="Filled data with symptoms and their properties. Don't pass an empty array"
     )
@@ -45,25 +45,23 @@ class DiagnosisTool(BaseTool):
     engine: Engine = Engine()
     output: EngineOutput = EngineOutput(is_final=False)
     return_direct: bool = True
+    args_schema: Type[BaseModel] = DiagnosisToolInput
 
     def __init__(self, symptoms: dict[str, SymptomExtracted]):
         super().__init__()
         self.symptoms.update(symptoms)
 
     def _run(self, filled_data: list[Symptom]) -> str:
-        print(filled_data)
         current_symptoms: dict[str, SymptomExtracted] = {}
         for symptom in filled_data:
-            current_symptoms[symptom["name"]] = SymptomExtracted(
-                name=symptom["name"],
+            current_symptoms[symptom.name] = SymptomExtracted(
+                name=symptom.name,
                 properties={
-                    prop["name"]: PropertyExtracted(
-                        name=prop["name"], value=prop["value"]
-                    )
-                    for prop in symptom["properties"]
-                    if prop["value"] is not None
+                    prop.name: PropertyExtracted(name=prop.name, value=prop.value)
+                    for prop in symptom.properties
+                    if prop.value is not None
                 },
-                present=symptom["status"] == Status.PRESENT,
+                present=symptom.status == Status.PRESENT,
             )
 
         self.symptoms.update(current_symptoms)

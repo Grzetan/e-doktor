@@ -29,7 +29,7 @@ SECRET_KEY = "django-insecure-c_)h@pfqt^@u0ws0f63-mp**0(9z33kp)^g9mkr82-4klk(x*w
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ["localhost", "edoktor.com.pl"]
+ALLOWED_HOSTS = ["localhost", "edoktor.com.pl", "*"]
 CSRF_TRUSTED_ORIGINS = [
     "https://edoktor.com.pl",
     "http://localhost",
@@ -109,7 +109,7 @@ WSGI_APPLICATION = "edoctor.wsgi.application"
 
 DATABASES = {
     "default": {
-        "ENGINE": f"django.db.backends.{os.getenv('DB_PROVIDER')}",
+        "ENGINE": f"django.db.backends.{os.getenv('DB_PROVIDER', "sqlite3")}",
         "NAME": os.getenv("DB_NAME"),
         "USER": os.getenv("DB_USERNAME"),
         "PASSWORD": os.getenv("DB_PASSWORD"),
