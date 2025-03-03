@@ -79,7 +79,7 @@ export class ChatComponent implements OnInit {
   getProperty(property: Property){
     console.log(property)
     if(typeof property.value === 'boolean'){
-      return `${property.name}` 
+      return `${property.name} - ${property.value ? "tak" : "nie"}` 
     }
 
     if(typeof property.value === 'object'){

@@ -5,8 +5,9 @@ django-cors-headers==4.3.1
 psycopg2-binary==2.9.9
 psycopg[binary]
 uvicorn==0.23.2
-pydantic==2.8.2
+pydantic==2.9
 langchain==0.3.7
-langchain_core==0.3.19
+langchain_core==0.3.31
 langchain_openai==0.2.8
+langchain_google_genai==2.0.7
 whitenoise==6.8.2

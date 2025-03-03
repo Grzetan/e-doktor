@@ -30,7 +30,7 @@
             },
             "question": "Czy boli cie gardlo?"
         },
-        "gorączka": {
+        "goraczka": {
             "properties": {
                 "wysokosc": {
                     "type": "number",
@@ -51,7 +51,7 @@
             "properties": {},
             "question": "Czy straciłeś/aś smak?"
         },
-        "utrata węchu": {
+        "utrata wechu": {
             "properties": {},
             "question": "Czy straciłeś/aś węch?"
         },
@@ -82,7 +82,7 @@
             },
             "question": "Czy masz wysypke?"
         },
-        "duszność": {
+        "dusznosc": {
             "properties": {},
             "question": "Czy odczuwasz duszność?"
         },
@@ -107,7 +107,7 @@
             "properties": {},
             "question": "Czy słyszysz sapanie podczas oddychania?"
         },
-        "uczucie ściskania w klatce piersiowej": {
+        "uczucie sciskania w klatce piersiowej": {
             "properties": {},
             "question": "Czy odczuwasz ściskanie w klatce piersiowej?"
         },
@@ -119,7 +119,7 @@
             "properties": {},
             "question": "Czy masz dreszcze?"
         },
-        "ból w klatce piersiowej": {
+        "bol w klatce piersiowej": {
             "properties": {},
             "question": "Czy odczuwasz ból w klatce piersiowej?"
         },
@@ -155,7 +155,7 @@
                         }
                     }
                 },
-                "gorączka": {
+                "goraczka": {
                     "weight": 3,
                     "properties_weights_impact": 1,
                     "properties": {
@@ -233,7 +233,7 @@
                         }
                     }
                 },
-                "gorączka": {
+                "goraczka": {
                     "weight": 1,
                     "properties_weights_impact": 1,
                     "properties": {
@@ -261,7 +261,7 @@
                         }
                     }
                 },
-                "gorączka": {
+                "goraczka": {
                     "weight": 3,
                     "properties_weights_impact": 1,
                     "properties": {
@@ -273,7 +273,7 @@
                         }
                     }
                 },
-                "duszność": {
+                "dusznosc": {
                     "weight": 3,
                     "properties_weights_impact": 1,
                     "properties": {}
@@ -288,7 +288,7 @@
                     "properties_weights_impact": 1,
                     "properties": {}
                 },
-                "utrata węchu": {
+                "utrata wechu": {
                     "weight": 2,
                     "properties_weights_impact": 1,
                     "properties": {}
@@ -339,7 +339,7 @@
                         }
                     }
                 },
-                "gorączka": {
+                "goraczka": {
                     "weight": 2,
                     "properties_weights_impact": 1,
                     "properties": {
@@ -373,7 +373,7 @@
         },
         "astma": {
             "symptoms": {
-                "duszność": {
+                "dusznosc": {
                     "weight": 3,
                     "properties_weights_impact": 1,
                     "properties": {}
@@ -396,7 +396,7 @@
                     "properties_weights_impact": 1,
                     "properties": {}
                 },
-                "uczucie ściskania w klatce piersiowej": {
+                "uczucie sciskania w klatce piersiowej": {
                     "weight": 2,
                     "properties_weights_impact": 1,
                     "properties": {}
@@ -425,7 +425,7 @@
                         }
                     }
                 },
-                "gorączka": {
+                "goraczka": {
                     "weight": 2,
                     "properties_weights_impact": 1,
                     "properties": {
@@ -451,7 +451,7 @@
         },
         "zapalenie pluc": {
             "symptoms": {
-                "gorączka": {
+                "goraczka": {
                     "weight": 3,
                     "properties_weights_impact": 1,
                     "properties": {
@@ -463,7 +463,7 @@
                         }
                     }
                 },
-                "duszność": {
+                "dusznosc": {
                     "weight": 3,
                     "properties_weights_impact": 1,
                     "properties": {}
@@ -481,7 +481,7 @@
                         }
                     }
                 },
-                "ból w klatce piersiowej": {
+                "bol w klatce piersiowej": {
                     "weight": 2,
                     "properties_weights_impact": 1,
                     "properties": {}
@@ -495,7 +495,7 @@
         },
         "odra": {
             "symptoms": {
-                "gorączka": {
+                "goraczka": {
                     "weight": 3,
                     "properties_weights_impact": 1,
                     "properties": {
@@ -559,7 +559,7 @@
         },
         "zapalenie oskrzeli": {
             "symptoms": {
-                "gorączka": {
+                "goraczka": {
                     "weight": 2,
                     "properties_weights_impact": 1,
                     "properties": {
@@ -590,12 +590,12 @@
                         }
                     }
                 },
-                "duszność": {
+                "dusznosc": {
                     "weight": 2,
                     "properties_weights_impact": 1,
                     "properties": {}
                 },
-                "ból w klatce piersiowej": {
+                "bol w klatce piersiowej": {
                     "weight": 2,
                     "properties_weights_impact": 1,
                     "properties": {}
@@ -609,7 +609,7 @@
         },
         "ospa": {
             "symptoms": {
-                "gorączka": {
+                "goraczka": {
                     "weight": 3,
                     "properties_weights_impact": 1,
                     "properties": {

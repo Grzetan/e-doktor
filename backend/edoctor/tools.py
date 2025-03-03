@@ -1,8 +1,7 @@
 from langchain.tools import BaseTool
-from django.core.cache import cache
 from pydantic import BaseModel, Field
 from enum import StrEnum
-from typing import Type, Any
+from typing import Type
 import json
 
 from engine.definitions import (
@@ -13,11 +12,14 @@ from engine.definitions import (
 )
 from engine.db import DiseaseDB
 from engine.engine import Engine
+from typing import List, Union
 
 
 class Property(BaseModel):
     name: str = Field(description="Name of the property")
-    value: Any = Field(description="Value of the property")
+    value: str | bool | float | None = Field(
+        default=None, description="Value of the property"
+    )
 
 
 class Status(StrEnum):
@@ -50,6 +52,13 @@ class DiagnosisTool(BaseTool):
     def __init__(self, symptoms: dict[str, SymptomExtracted]):
         super().__init__()
         self.symptoms.update(symptoms)
+
+    def _to_args_and_kwargs(self, tool_input, tool_call_id):
+        for symptom in tool_input["filled_data"]:
+            for prop in symptom["properties"]:
+                if isinstance(prop["value"], list):
+                    prop["value"] = ", ".join(prop["value"])
+        return super()._to_args_and_kwargs(tool_input, tool_call_id)
 
     def _run(self, filled_data: list[Symptom]) -> str:
         current_symptoms: dict[str, SymptomExtracted] = {}
@@ -84,19 +93,19 @@ class DiagnosisTool(BaseTool):
 
 
 class Symptom(StrEnum):
-    FEVER = "gorączka"
+    FEVER = "goraczka"
     RASH = "wysypka"
     SORE_THROAT = "bol gardla"
     FATIGUE = "zmeczenie"
     LOSS_OF_TASTE = "utrata smaku"
-    LOSS_OF_SMELL = "utrata węchu"
-    SHORTNESS_OF_BREATH = "duszność"
+    LOSS_OF_SMELL = "utrata wechu"
+    SHORTNESS_OF_BREATH = "dusznosc"
     COUGH = "kaszel"
     WHEEZING = "sapanie"
-    CHEST_TIGHTNESS = "uczucie ściskania w klatce piersiowej"
+    CHEST_TIGHTNESS = "uczucie sciskania w klatce piersiowej"
     HEADACHE = "bol glowy"
     CHILLS = "dreszcze"
-    CHEST_PAIN = "ból w klatce piersiowej"
+    CHEST_PAIN = "bol w klatce piersiowej"
     CONJUNCTIVITIS = "zapalenie spojowek"
     RUNNY_NOSE = "katar"
     KOPLIK_SPOTS = "plamki Koplika"
@@ -112,6 +121,10 @@ class SymptomTool(BaseTool):
     description: str = "use to process the user's response"
     args_schema: Type[BaseModel] = ToolInput
     db: DiseaseDB = DiseaseDB()
+
+    def _to_args_and_kwargs(self, tool_input, tool_call_id):
+        print("INPUT", tool_input)
+        return super()._to_args_and_kwargs(tool_input, tool_call_id)
 
     def _run(self, symptoms: list[Symptom] = []):
         print(symptoms)
@@ -139,4 +152,5 @@ JSON:
 {json.dumps(details)}
 
 Wypełniony JSON MUSISZ przekazać do narzędzia 'diagnosis_tool' jako argument 'filled_data'
-WAŻNE: Nie zadawaj dodatkowych pytań użytkownikowi, wypełnij JSON na podstawie dotychczasowych informacji"""
+WAŻNE: Nie zadawaj dodatkowych pytań użytkownikowi, wypełnij JSON na podstawie dotychczasowych informacji
+Każde property ma klucz 'value' który zawsze musisz wypełnić, nawet jeśli nie ma informacji na ten temat"""
