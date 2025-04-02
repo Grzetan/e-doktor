@@ -10,7 +10,6 @@ from .models import (
 )
 
 
-# Register your models here.
 class PropertyInline(admin.TabularInline):
     model = Property
     extra = 1
@@ -87,3 +86,7 @@ class DiseaseAdmin(admin.ModelAdmin):
     list_display = ("name",)
     search_fields = ("name",)
     inlines = [SymptomRelationshipInline]
+    change_list_template = "disease_change_list.html"
+
+    def changelist_view(self, request, extra_context=None):
+        return super().changelist_view(request, extra_context=extra_context)
