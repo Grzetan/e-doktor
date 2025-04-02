@@ -23,7 +23,7 @@ def get_db():
 
 
 class DiseaseDB:
-    def __init__(self, file: str = "./database/db.json"):
+    def __init__(self, file: str = "./old_db/db.json"):
         with open(file, "r") as f:
             content = json.loads(f.read())
 

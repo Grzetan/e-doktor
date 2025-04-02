@@ -30,11 +30,7 @@ SECRET_KEY = "django-insecure-c_)h@pfqt^@u0ws0f63-mp**0(9z33kp)^g9mkr82-4klk(x*w
 DEBUG = True
 
 ALLOWED_HOSTS = ["localhost", "edoktor.com.pl", "*"]
-CSRF_TRUSTED_ORIGINS = [
-    "https://edoktor.com.pl",
-    "http://localhost",
-    "http://localhost:4200",
-]
+CSRF_TRUSTED_ORIGINS = ["https://edoktor.com.pl", "http://localhost"]
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:4200",
     "http://localhost:8000",
@@ -62,6 +58,7 @@ INSTALLED_APPS = [
     "chat.apps.ChatConfig",
     "corsheaders",
     "interactions.apps.InteractionsConfig",
+    "database.apps.DatabaseConfig",
 ]
 
 MIDDLEWARE = [
@@ -110,7 +107,7 @@ WSGI_APPLICATION = "edoctor.wsgi.application"
 DATABASES = {
     "default": {
         "ENGINE": f"django.db.backends.{os.getenv('DB_PROVIDER', "sqlite3")}",
-        "NAME": os.getenv("DB_NAME"),
+        "NAME": os.getenv("DB_NAME") or "edoktor",
         "USER": os.getenv("DB_USERNAME"),
         "PASSWORD": os.getenv("DB_PASSWORD"),
         "HOST": os.getenv("DB_URL"),
@@ -160,13 +157,13 @@ USE_TZ = True
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-CSRF_COOKIE_SECURE = True
-SESSION_COOKIE_SECURE = True
+CSRF_COOKIE_SECURE = False
+SESSION_COOKIE_SECURE = False
 
 # CSRF Configuration
 CSRF_COOKIE_NAME = "csrftoken"
 CSRF_COOKIE_HTTPONLY = True
-CSRF_COOKIE_DOMAIN = ".edoktor.com.pl"
+# CSRF_COOKIE_DOMAIN = ".edoktor.com.pl"
 CSRF_COOKIE_PATH = "/"
 
 # CSRF Header Configuration

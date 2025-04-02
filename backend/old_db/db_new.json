@@ -1,0 +1,1038 @@
+{
+    "grupy_chorob": [
+        {
+            "grupa": "Choroby genetyczne i dziedziczne",
+            "objawy_wspolne": [
+                "wrodzone nieprawidłowości w budowie lub funkcjonowaniu",
+                "występowanie w rodzinie",
+                "wczesny wiek wystąpienia",
+                "wieloaspektowy przebieg",
+                "potencjalna progresja"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Mukowiscydoza",
+                    "objawy_wyrożniające": [
+                        "przewlekłe infekcje dróg oddechowych",
+                        "zaburzenia trawienia",
+                        "specyficzny, słony smak skóry"
+                    ]
+                },
+                {
+                    "nazwa": "Zespół Downa",
+                    "objawy_wyrożniające": [
+                        "cechy dysmorficzne twarzy",
+                        "opóźnienie rozwojowe",
+                        "wady serca i inne wrodzone anomalie"
+                    ]
+                },
+                {
+                    "nazwa": "Hemofilia",
+                    "objawy_wyrożniające": [
+                        "skłonność do krwawień",
+                        "wydłużony czas krwawienia",
+                        "brak prawidłowej krzepliwości krwi"
+                    ]
+                },
+                {
+                    "nazwa": "Dystrofia mięśniowa Duchenne'a",
+                    "objawy_wyrożniające": [
+                        "postępująca utrata masy mięśniowej",
+                        "opóźniony rozwój motoryczny",
+                        "wczesny początek objawów w dzieciństwie"
+                    ]
+                },
+                {
+                    "nazwa": "Fenyloketonuria",
+                    "objawy_wyrożniające": [
+                        "nieprawidłowy metabolizm aminokwasu",
+                        "opóźnienie umysłowe",
+                        "charakterystyczny zapach moczu"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby nowotworowe (onkologiczne)",
+            "objawy_wspolne": [
+                "niekontrolowany wzrost komórek",
+                "utratę masy ciała",
+                "ból",
+                "zmęczenie",
+                "objawy paraneoplastyczne"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Rak płuca",
+                    "objawy_wyrożniające": [
+                        "przewlekły kaszel z krwią",
+                        "duszenie się",
+                        "ból w klatce piersiowej"
+                    ]
+                },
+                {
+                    "nazwa": "Rak piersi",
+                    "objawy_wyrożniające": [
+                        "wyczuwalny guz w piersi",
+                        "zmiany w skórze (np. wgłębienia)",
+                        "wydzielina z brodawki"
+                    ]
+                },
+                {
+                    "nazwa": "Rak jelita grubego",
+                    "objawy_wyrożniające": [
+                        "krwawienia z odbytu",
+                        "zmiana rytmu wypróżnień",
+                        "ból brzucha"
+                    ]
+                },
+                {
+                    "nazwa": "Rak prostaty",
+                    "objawy_wyrożniające": [
+                        "trudności w oddawaniu moczu",
+                        "ból w miednicy",
+                        "częste parcie na pęcherz"
+                    ]
+                },
+                {
+                    "nazwa": "Białaczka",
+                    "objawy_wyrożniające": [
+                        "szybki wzrost powiększenia węzłów chłonnych",
+                        "częste infekcje",
+                        "skłonność do krwawień i siniaków"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby krwi i układu krwiotwórczego",
+            "objawy_wspolne": [
+                "zmęczenie",
+                "osłabienie",
+                "łatwość siniaczenia",
+                "nieprawidłowa liczba krwinek",
+                "skłonność do infekcji"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Anemia z niedoboru żelaza",
+                    "objawy_wyrożniające": [
+                        "bladość skóry",
+                        "łamanie paznokci",
+                        "utrata energii"
+                    ]
+                },
+                {
+                    "nazwa": "Anemia sierpowata",
+                    "objawy_wyrożniające": [
+                        "ból kryzysowy",
+                        "żółtaczka",
+                        "omdlenia przy wysiłku"
+                    ]
+                },
+                {
+                    "nazwa": "Białaczka limfoblastyczna",
+                    "objawy_wyrożniające": [
+                        "szybko rosnące powiększenie węzłów chłonnych",
+                        "częste infekcje",
+                        "krwawienia z dziurkami w błonach śluzowych"
+                    ]
+                },
+                {
+                    "nazwa": "Trombocytopenia",
+                    "objawy_wyrożniające": [
+                        "łatwe powstawanie siniaków",
+                        "skłonność do krwotoków",
+                        "drobne krwawienia z nosa"
+                    ]
+                },
+                {
+                    "nazwa": "Chłoniak Hodgkina",
+                    "objawy_wyrożniające": [
+                        "powiększenie węzłów chłonnych, szczególnie szyjnych",
+                        "nocne poty",
+                        "niespodziewana gorączka"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby skóry (dermatologiczne)",
+            "objawy_wspolne": [
+                "zmiany skórne",
+                "świąd",
+                "zaczerwienienie",
+                "łuszczenie",
+                "zmiany w pigmentacji"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Łuszczyca",
+                    "objawy_wyrożniające": [
+                        "czerwone plamy pokryte srebrzystą łuską",
+                        "lokalizacja na łokciach, kolanach i skórze głowy",
+                        "przewlekły charakter"
+                    ]
+                },
+                {
+                    "nazwa": "Atopowe zapalenie skóry",
+                    "objawy_wyrożniające": [
+                        "intensywny świąd",
+                        "sucha, zaczerwieniona skóra",
+                        "lokalne zmiany w zgięciach łokci i kolan"
+                    ]
+                },
+                {
+                    "nazwa": "Trądzik",
+                    "objawy_wyrożniające": [
+                        "zaskórniki, grudki i torbiele",
+                        "lokalizacja głównie na twarzy, plecach i klatce piersiowej",
+                        "przebieg zapalny"
+                    ]
+                },
+                {
+                    "nazwa": "Opryszczka",
+                    "objawy_wyrożniające": [
+                        "bolesne pęcherzyki wokół ust lub narządów płciowych",
+                        "nawracające zmiany",
+                        "czasami gorączka"
+                    ]
+                },
+                {
+                    "nazwa": "Egzema",
+                    "objawy_wyrożniające": [
+                        "zaczerwienienie i swędzenie",
+                        "pęcherzyki i wydzielina",
+                        "zmienne nasilenie objawów"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Zaburzenia psychiczne i behawioralne",
+            "objawy_wspolne": [
+                "zmiany nastroju",
+                "zaburzenia myślenia",
+                "zmiany w zachowaniu",
+                "problemy ze snem",
+                "trudności w koncentracji"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Depresja",
+                    "objawy_wyrożniające": [
+                        "uporczywy smutek",
+                        "utrata zainteresowań",
+                        "poczucie beznadziei"
+                    ]
+                },
+                {
+                    "nazwa": "Schizofrenia",
+                    "objawy_wyrożniające": [
+                        "omamy i urojenia",
+                        "dezorganizacja myślenia",
+                        "wycofanie społeczne"
+                    ]
+                },
+                {
+                    "nazwa": "Zaburzenia lękowe",
+                    "objawy_wyrożniające": [
+                        "intensywny niepokój",
+                        "ataki paniki",
+                        "unikanie sytuacji wywołujących lęk"
+                    ]
+                },
+                {
+                    "nazwa": "Zaburzenia obsesyjno-kompulsywne",
+                    "objawy_wyrożniające": [
+                        "natrętne myśli",
+                        "przymus wykonywania rytuałów",
+                        "niepokój przy niemożności ich wykonania"
+                    ]
+                },
+                {
+                    "nazwa": "Zaburzenia afektywne dwubiegunowe",
+                    "objawy_wyrożniające": [
+                        "okresy manii i depresji",
+                        "zmienność energii",
+                        "impulsywność"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby narządów zmysłów (np. wzroku, słuchu)",
+            "objawy_wspolne": [
+                "upośledzenie zmysłów",
+                "problemy z percepcją",
+                "zmiany widzenia lub słyszenia",
+                "postępujące pogorszenie funkcji",
+                "często brak bólu"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Jaskra",
+                    "objawy_wyrożniające": [
+                        "podwyższone ciśnienie wewnątrzgałkowe",
+                        "zwężenie pola widzenia",
+                        "brak bólu we wczesnych stadiach"
+                    ]
+                },
+                {
+                    "nazwa": "Zaćma",
+                    "objawy_wyrożniające": [
+                        "mętność soczewki",
+                        "pogorszenie ostrości widzenia",
+                        "efekt 'zamglonego' widzenia"
+                    ]
+                },
+                {
+                    "nazwa": "Retinopatia cukrzycowa",
+                    "objawy_wyrożniające": [
+                        "plamy w polu widzenia",
+                        "zmiany naczyniowe w siatkówce",
+                        "postępujące pogorszenie wzroku"
+                    ]
+                },
+                {
+                    "nazwa": "Otoskleroza",
+                    "objawy_wyrożniające": [
+                        "postępująca utrata słuchu",
+                        "szumy uszne",
+                        "sztywność kosteczek słuchowych"
+                    ]
+                },
+                {
+                    "nazwa": "Głuchota",
+                    "objawy_wyrożniające": [
+                        "całkowita utrata słuchu",
+                        "trudności w komunikacji",
+                        "często wrodzony lub nabyty"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby metaboliczne",
+            "objawy_wspolne": [
+                "zaburzenia przemiany materii",
+                "wahania wagi",
+                "zmęczenie",
+                "nieprawidłowe wyniki badań laboratoryjnych",
+                "zmiany poziomu glukozy lub lipidów"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Cukrzyca",
+                    "objawy_wyrożniające": [
+                        "poliuria",
+                        "polidypsja",
+                        "niekontrolowany poziom glukozy"
+                    ]
+                },
+                {
+                    "nazwa": "Otyłość",
+                    "objawy_wyrożniające": [
+                        "nadmierna masa ciała",
+                        "ograniczona ruchomość",
+                        "obciążenie układu sercowo-naczyniowego"
+                    ]
+                },
+                {
+                    "nazwa": "Fenyloketonuria",
+                    "objawy_wyrożniające": [
+                        "opóźnienie rozwoju",
+                        "charakterystyczny zapach moczu",
+                        "problemy neurologiczne"
+                    ]
+                },
+                {
+                    "nazwa": "Hipercholesterolemia",
+                    "objawy_wyrożniające": [
+                        "podwyższony poziom cholesterolu",
+                        "tendencja do miażdżycy",
+                        "bezobjawowy przebieg we wczesnych stadiach"
+                    ]
+                },
+                {
+                    "nazwa": "Zespół metaboliczny",
+                    "objawy_wyrożniające": [
+                        "otyłość brzuszna",
+                        "insulinooporność",
+                        "zaburzenia lipidowe i nadciśnienie"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby związane z niedoborami żywieniowymi",
+            "objawy_wspolne": [
+                "brak kluczowych składników odżywczych",
+                "osłabienie",
+                "utrata masy mięśniowej",
+                "obniżona odporność",
+                "zmiany skórne"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Niedobór witaminy D",
+                    "objawy_wyrożniające": [
+                        "ból kości",
+                        "osłabienie mięśni",
+                        "osteomalacja"
+                    ]
+                },
+                {
+                    "nazwa": "Niedobór żelaza",
+                    "objawy_wyrożniające": [
+                        "anemia",
+                        "bladość skóry",
+                        "przewlekłe zmęczenie"
+                    ]
+                },
+                {
+                    "nazwa": "Niedobór witaminy B12",
+                    "objawy_wyrożniające": [
+                        "drętwienie kończyn",
+                        "problemy neurologiczne",
+                        "osłabienie"
+                    ]
+                },
+                {
+                    "nazwa": "Niedobór jodu",
+                    "objawy_wyrożniające": [
+                        "wole (powiększenie tarczycy)",
+                        "zmęczenie",
+                        "opóźnienie rozwoju"
+                    ]
+                },
+                {
+                    "nazwa": "Niedożywienie",
+                    "objawy_wyrożniające": [
+                        "utrata masy ciała",
+                        "osłabienie",
+                        "obniżona odporność"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby wieku rozwojowego i wrodzone",
+            "objawy_wspolne": [
+                "występowanie od urodzenia",
+                "opóźnienie rozwoju",
+                "wady strukturalne",
+                "wielonarządowe zaburzenia",
+                "zmienne nasilenie objawów"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Wrodzone wady serca",
+                    "objawy_wyrożniające": [
+                        "sinicze zabarwienie skóry",
+                        "duszenie się przy wysiłku",
+                        "osłabienie u niemowląt"
+                    ]
+                },
+                {
+                    "nazwa": "Zespół Downa",
+                    "objawy_wyrożniające": [
+                        "cechy dysmorficzne",
+                        "opóźnienie umysłowe",
+                        "wady serca"
+                    ]
+                },
+                {
+                    "nazwa": "Rozszczep kręgosłupa",
+                    "objawy_wyrożniające": [
+                        "widoczna deformacja kręgosłupa",
+                        "trudności ruchowe",
+                        "ból pleców"
+                    ]
+                },
+                {
+                    "nazwa": "Mukowiscydoza",
+                    "objawy_wyrożniające": [
+                        "przewlekłe infekcje dróg oddechowych",
+                        "problemy trawienne",
+                        "charakterystyczny solony smak skóry"
+                    ]
+                },
+                {
+                    "nazwa": "Agenezja czozozbiornika",
+                    "objawy_wyrożniające": [
+                        "niepełny rozwój mózgu",
+                        "zaburzenia motoryczne",
+                        "opóźnienie rozwoju umysłowego"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby zawodowe i związane z warunkami pracy",
+            "objawy_wspolne": [
+                "narażenie na czynniki szkodliwe w środowisku pracy",
+                "przewlekłe objawy oddechowe lub nerwowe",
+                "ból lub dyskomfort",
+                "zmęczenie",
+                "zmiany funkcjonalne narządów"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Pylica płuc",
+                    "objawy_wyrożniające": [
+                        "przewlekły kaszel",
+                        "duszność",
+                        "zmiany w obrazach rentgenowskich płuc"
+                    ]
+                },
+                {
+                    "nazwa": "Choroba od hałasu",
+                    "objawy_wyrożniające": [
+                        "stopniowa utrata słuchu",
+                        "szumy uszne",
+                        "trudności z koncentracją"
+                    ]
+                },
+                {
+                    "nazwa": "Zespół cieśni nadgarstka",
+                    "objawy_wyrożniające": [
+                        "drętwienie i mrowienie dłoni",
+                        "ból w nadgarstkach",
+                        "osłabienie chwytu"
+                    ]
+                },
+                {
+                    "nazwa": "Choroba lokomocyjna",
+                    "objawy_wyrożniające": [
+                        "zawroty głowy",
+                        "nudności",
+                        "wymioty podczas jazdy"
+                    ]
+                },
+                {
+                    "nazwa": "Zespół przewlekłego zmęczenia",
+                    "objawy_wyrożniające": [
+                        "długotrwałe zmęczenie",
+                        "brak energii",
+                        "problemy z koncentracją"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby układu oddechowego",
+            "objawy_wspolne": [
+                "kaszel",
+                "duszności",
+                "świszczący oddech",
+                "ból w klatce piersiowej",
+                "gorączka"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Astma",
+                    "objawy_wyrożniające": [
+                        "napady świszczącego oddechu po kontakcie z alergenami",
+                        "duszność nasilająca się w nocy",
+                        "ulga po użyciu inhalatora"
+                    ]
+                },
+                {
+                    "nazwa": "Zapalenie płuc",
+                    "objawy_wyrożniające": [
+                        "wysoka gorączka z dreszczami",
+                        "kaszel z żółtą lub zieloną wydzieliną",
+                        "ból w klatce przy głębokim oddychaniu"
+                    ]
+                },
+                {
+                    "nazwa": "POChP",
+                    "objawy_wyrożniające": [
+                        "przewlekły kaszel z odkrztuszaniem śluzu",
+                        "duszność przy nawet lekkim wysiłku",
+                        "uczucie ciężkości w klatce piersiowej"
+                    ]
+                },
+                {
+                    "nazwa": "Gruźlica",
+                    "objawy_wyrożniające": [
+                        "przewlekły kaszel z krwawą plwociną",
+                        "nocne poty",
+                        "utrata wagi mimo normalnego jedzenia"
+                    ]
+                },
+                {
+                    "nazwa": "COVID-19",
+                    "objawy_wyrożniające": [
+                        "utrata węchu i smaku",
+                        "ekstremalne zmęczenie",
+                        "duszność pojawiająca się nagle"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby układu krążenia (kardiologiczne)",
+            "objawy_wspolne": [
+                "ból w klatce piersiowej",
+                "kołatanie serca",
+                "duszność",
+                "obrzęki nóg",
+                "zawroty głowy"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Zawał serca",
+                    "objawy_wyrożniające": [
+                        "silny ucisk za mostkiem promieniujący do lewej ręki",
+                        "zimne poty",
+                        "lęk przed zbliżającą się śmiercią"
+                    ]
+                },
+                {
+                    "nazwa": "Nadciśnienie tętnicze",
+                    "objawy_wyrożniające": [
+                        "uporczywe bóle głowy (zwłaszcza z tyłu)",
+                        "szumy uszne",
+                        "czerwone plamy na twarzy przy stresie"
+                    ]
+                },
+                {
+                    "nazwa": "Niewydolność serca",
+                    "objawy_wyrożniające": [
+                        "duszność w pozycji leżącej",
+                        "opuchlizna kostek nasilająca się wieczorem",
+                        "uczucie ciągłego zmęczenia"
+                    ]
+                },
+                {
+                    "nazwa": "Arytmia",
+                    "objawy_wyrożniające": [
+                        "nieregularne bicie serca (uczucie 'trzepotania')",
+                        "nagłe omdlenia bez wyraźnej przyczyny",
+                        "zawroty głowy przy wstawaniu"
+                    ]
+                },
+                {
+                    "nazwa": "Miażdżyca",
+                    "objawy_wyrożniające": [
+                        "zimne i blade dłonie/stopy",
+                        "ból łydek przy chodzeniu",
+                        "owrzodzenia na nogach trudne do gojenia"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby układu pokarmowego",
+            "objawy_wspolne": [
+                "ból brzucha",
+                "nudności",
+                "wymioty",
+                "biegunka lub zaparcia",
+                "zgaga"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Wrzody żołądka",
+                    "objawy_wyrożniające": [
+                        "piekący ból w nadbrzuszu na czczo",
+                        "ulga po zjedzeniu posiłku",
+                        "czarne stolce (objaw krwawienia)"
+                    ]
+                },
+                {
+                    "nazwa": "Zespół jelita drażliwego",
+                    "objawy_wyrożniające": [
+                        "naprzemienne biegunki i zaparcia",
+                        "ból brzucha ustępujący po wypróżnieniu",
+                        "wzdęcia po jedzeniu"
+                    ]
+                },
+                {
+                    "nazwa": "Refluks żołądkowy",
+                    "objawy_wyrożniające": [
+                        "pieczenie w przełyku po jedzeniu",
+                        "uczucie kwaśnego posmaku w ustach",
+                        "kaszel nocny"
+                    ]
+                },
+                {
+                    "nazwa": "Kamica żółciowa",
+                    "objawy_wyrożniające": [
+                        "ostry ból w prawym boku promieniujący do pleców",
+                        "żółtaczka (zażółcenie skóry)",
+                        "nudności po tłustych posiłkach"
+                    ]
+                },
+                {
+                    "nazwa": "Celiakia",
+                    "objawy_wyrożniające": [
+                        "biegunka po spożyciu glutenu",
+                        "wzdęcia i utrata wagi",
+                        "wysypka skórna (tzw. opryszczkowe zapalenie skóry)"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby układu nerwowego",
+            "objawy_wspolne": [
+                "bóle głowy",
+                "zawroty głowy",
+                "drętwienie kończyn",
+                "problemy z koncentracją",
+                "zaburzenia snu"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Migrena",
+                    "objawy_wyrożniające": [
+                        "pulsujący ból głowy po jednej stronie",
+                        "nadwrażliwość na światło i dźwięki",
+                        "aura wzrokowa (mroczki przed oczami)"
+                    ]
+                },
+                {
+                    "nazwa": "Padaczka",
+                    "objawy_wyrożniające": [
+                        "napady drgawek z utratą przytomności",
+                        "chwilowe 'wyłączenia' świadomości (absencje)",
+                        "dziwne smaki/zapachy przed napadem"
+                    ]
+                },
+                {
+                    "nazwa": "Choroba Parkinsona",
+                    "objawy_wyrożniające": [
+                        "drżenie rąk w spoczynku",
+                        "sztywność mięśni utrudniająca ruchy",
+                        "pochylona sylwetka i wolne chodzenie"
+                    ]
+                },
+                {
+                    "nazwa": "Stwardnienie rozsiane",
+                    "objawy_wyrożniające": [
+                        "nagłe zaburzenia widzenia",
+                        "problemy z utrzymaniem równowagi",
+                        "mrowienie kończyn bez wyraźnej przyczyny"
+                    ]
+                },
+                {
+                    "nazwa": "Udar mózgu",
+                    "objawy_wyrożniające": [
+                        "opadający kącik ust",
+                        "nagłe osłabienie jednej strony ciała",
+                        "bełkotliwa mowa lub jej utrata"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby endokrynologiczne (zaburzenia hormonalne)",
+            "objawy_wspolne": [
+                "zmęczenie",
+                "wahania wagi",
+                "nadmierne pragnienie",
+                "zmiany nastroju",
+                "zaburzenia miesiączkowania"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Cukrzyca typu 2",
+                    "objawy_wyrożniające": [
+                        "częste oddawanie moczu",
+                        "wzmożony apetyt i pragnienie",
+                        "mrowienie w stopach i dłoniach"
+                    ]
+                },
+                {
+                    "nazwa": "Nadczynność tarczycy",
+                    "objawy_wyrożniające": [
+                        "uczucie gorąca i potliwość",
+                        "chudnięcie mimo jedzenia",
+                        "drżenie rąk i kołatanie serca"
+                    ]
+                },
+                {
+                    "nazwa": "Niedoczynność tarczycy",
+                    "objawy_wyrożniające": [
+                        "przybieranie na wadze bez przyczyny",
+                        "ciągłe uczucie zimna",
+                        "wypadanie włosów i sucha skóra"
+                    ]
+                },
+                {
+                    "nazwa": "Zespół Cushinga",
+                    "objawy_wyrożniające": [
+                        "twarz księżycowata (okrągła)",
+                        "tłuszcz odkładający się na karku",
+                        "rozstępy na skórze"
+                    ]
+                },
+                {
+                    "nazwa": "PCOS (zespół policystycznych jajników)",
+                    "objawy_wyrożniające": [
+                        "nieregularne miesiączki",
+                        "nadmierne owłosienie twarzy",
+                        "trądzik i przybieranie na wadze"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby układu mięśniowo-szkieletowego",
+            "objawy_wspolne": [
+                "ból mięśni lub stawów",
+                "sztywność stawów",
+                "ograniczona ruchomość",
+                "obrzęk w okolicy stawów",
+                "osłabienie siły"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Reumatoidalne zapalenie stawów",
+                    "objawy_wyrożniające": [
+                        "symetryczny ból stawów (np. obu nadgarstków)",
+                        "poranna sztywność trwająca godzinę",
+                        "deformacje stawów"
+                    ]
+                },
+                {
+                    "nazwa": "Dna moczanowa",
+                    "objawy_wyrożniające": [
+                        "silny ból dużego palca u nogi",
+                        "zaczerwienienie i gorąco w stawie",
+                        "napady po spożyciu alkoholu lub mięsa"
+                    ]
+                },
+                {
+                    "nazwa": "Osteoporoza",
+                    "objawy_wyrożniające": [
+                        "bóle kręgosłupa",
+                        "złamania przy niewielkich urazach",
+                        "obniżenie wzrostu (garb)"
+                    ]
+                },
+                {
+                    "nazwa": "Zwyrodnienie kręgosłupa",
+                    "objawy_wyrożniające": [
+                        "ból pleców promieniujący do nóg",
+                        "mrowienie w nogach przy chodzeniu",
+                        "trudności w prostowaniu się"
+                    ]
+                },
+                {
+                    "nazwa": "Fibromialgia",
+                    "objawy_wyrożniające": [
+                        "rozległy ból mięśniowy",
+                        "wrażliwość na ucisk w tzw. punktach spustowych",
+                        "przewlekłe zmęczenie"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby układu moczowego",
+            "objawy_wspolne": [
+                "ból przy oddawaniu moczu",
+                "częste oddawanie moczu",
+                "krwiomocz",
+                "ból w dole pleców",
+                "obrzęki"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Zapalenie pęcherza",
+                    "objawy_wyrożniające": [
+                        "pieczenie przy oddawaniu moczu",
+                        "uczucie parcia na pęcherz",
+                        "mętny mocz o nieprzyjemnym zapachu"
+                    ]
+                },
+                {
+                    "nazwa": "Kamica nerkowa",
+                    "objawy_wyrożniające": [
+                        "ostry ból w boku promieniujący do pachwiny",
+                        "krwiomocz",
+                        "nudności i wymioty"
+                    ]
+                },
+                {
+                    "nazwa": "Niewydolność nerek",
+                    "objawy_wyrożniające": [
+                        "spieniony mocz (białko w moczu)",
+                        "obrzęki twarzy i nóg",
+                        "skóra sucha i swędząca"
+                    ]
+                },
+                {
+                    "nazwa": "Zapalenie nerek",
+                    "objawy_wyrożniające": [
+                        "ciemny lub krwisty mocz",
+                        "wysokie ciśnienie krwi",
+                        "opuchlizna wokół oczu"
+                    ]
+                },
+                {
+                    "nazwa": "Zespół nerczycowy",
+                    "objawy_wyrożniające": [
+                        "masywne obrzęki nóg i brzucha",
+                        "spieniony mocz",
+                        "osłabienie i brak apetytu"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby układu rozrodczego (męskie i żeńskie)",
+            "objawy_wspolne": [
+                "ból podbrzusza",
+                "nieprawidłowe krwawienia",
+                "zmiany w wydzielinie",
+                "problemy z płodnością",
+                "swędzenie okolic intymnych"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Endometrioza",
+                    "objawy_wyrożniające": [
+                        "silny ból miesiączkowy promieniujący do pleców",
+                        "ból podczas stosunku",
+                        "problemy z zajściem w ciążę"
+                    ]
+                },
+                {
+                    "nazwa": "Mięśniaki macicy",
+                    "objawy_wyrożniające": [
+                        "obfite miesiączki",
+                        "ucisk w miednicy",
+                        "częste oddawanie moczu (przez ucisk na pęcherz)"
+                    ]
+                },
+                {
+                    "nazwa": "Prostata (przerost gruczołu krokowego)",
+                    "objawy_wyrożniające": [
+                        "trudności w oddawaniu moczu",
+                        "słaby strumień moczu",
+                        "uczucie niepełnego opróżnienia pęcherza"
+                    ]
+                },
+                {
+                    "nazwa": "Chlamydia",
+                    "objawy_wyrożniające": [
+                        "upławy u kobiet",
+                        "pieczenie przy oddawaniu moczu",
+                        "ból jąder u mężczyzn"
+                    ]
+                },
+                {
+                    "nazwa": "PCOS (patrz endokrynologiczne)",
+                    "objawy_wyrożniające": [
+                        "patrz grupa endokrynologiczna"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby autoimmunologiczne i immunologiczne",
+            "objawy_wspolne": [
+                "przewlekłe zmęczenie",
+                "bóle stawów",
+                "nawracające stany zapalne",
+                "wysypki skórne",
+                "gorączka o niejasnej przyczynie"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Toczeń rumieniowaty",
+                    "objawy_wyrożniające": [
+                        "rumień w kształcie motyla na twarzy",
+                        "nadwrażliwość na słońce",
+                        "ból stawów symetryczny"
+                    ]
+                },
+                {
+                    "nazwa": "Hashimoto",
+                    "objawy_wyrożniające": [
+                        "przybieranie na wadze",
+                        "sucha skóra i wypadanie włosów",
+                        "ciągłe uczucie zimna"
+                    ]
+                },
+                {
+                    "nazwa": "Łuszczyca",
+                    "objawy_wyrożniające": [
+                        "grube, czerwone plamy pokryte srebrzystą łuską",
+                        "zmiany głównie na łokciach i kolanach",
+                        "swędzenie skóry"
+                    ]
+                },
+                {
+                    "nazwa": "Celiakia (patrz pokarmowe)",
+                    "objawy_wyrożniające": [
+                        "patrz grupa pokarmowa"
+                    ]
+                },
+                {
+                    "nazwa": "Reumatoidalne zapalenie stawów (patrz mięśniowo-szkieletowe)",
+                    "objawy_wyrożniające": [
+                        "patrz grupa mięśniowo-szkieletowa"
+                    ]
+                }
+            ]
+        },
+        {
+            "grupa": "Choroby zakaźne i pasożytnicze",
+            "objawy_wspolne": [
+                "gorączka",
+                "osłabienie",
+                "bóle mięśni",
+                "wysypka",
+                "powiększone węzły chłonne"
+            ],
+            "choroby": [
+                {
+                    "nazwa": "Grypa",
+                    "objawy_wyrożniające": [
+                        "nagła wysoka gorączka",
+                        "silny ból mięśni i głowy",
+                        "suchy kaszel"
+                    ]
+                },
+                {
+                    "nazwa": "COVID-19",
+                    "objawy_wyrożniające": [
+                        "utrata węchu i smaku",
+                        "duszność",
+                        "ekstremalne zmęczenie"
+                    ]
+                },
+                {
+                    "nazwa": "Borelioza",
+                    "objawy_wyrożniające": [
+                        "rumień wędrujący (czerwona plama z przejaśnieniem)",
+                        "bóle stawów",
+                        "objawy grypopodobne po ukąszeniu kleszcza"
+                    ]
+                },
+                {
+                    "nazwa": "Ospa wietrzna",
+                    "objawy_wyrożniające": [
+                        "charakterystyczna, swędząca wysypka z pęcherzykami",
+                        "łagodny przebieg u dzieci",
+                        "szybkie przechodzenie faz pęcherzykowych na strupy"
+                    ]
+                },
+                {
+                    "nazwa": "Malaria",
+                    "objawy_wyrożniające": [
+                        "napadowe gorączki z dreszczami",
+                        "poty i osłabienie",
+                        "ból mięśni oraz powiększenie śledziony"
+                    ]
+                }
+            ]
+        }
+    ]
+}

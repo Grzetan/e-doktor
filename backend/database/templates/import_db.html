@@ -1,0 +1,16 @@
+{% extends "admin/change_form.html" %}
+{% block object-tools-items %}
+    {{ block.super }}
+    <li>
+        <a class="button" href="start_download">Start Download</a>
+    </li>
+    <li>
+        <a class="button" href="abort_download">Abort Download</a>
+    </li>
+    <li>
+        <a class="button" href="start_processing">Start Processing</a>
+    </li>
+    <li>
+        <a class="button" href="abort_processing">Abort Processing</a>
+    </li>
+{% endblock %}
