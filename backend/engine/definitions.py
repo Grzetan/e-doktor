@@ -3,6 +3,7 @@ from langchain_core.prompts import PromptTemplate
 from langchain_core.language_models.chat_models import BaseChatModel
 from langchain_core.runnables import RunnableSequence
 from typing import Any
+from database.models import Disease
 
 N_FINAL_RANKING_ITEMS: int = 5
 
@@ -221,16 +222,8 @@ class SymptomExtracted(BaseSymptom):
         return instance
 
 
-############################################
-
-
-class Disease(BaseModel):
-    name: str
-    symptoms: dict[str, SymptomReference] = {}
-
-
 class DiseaseRankingItem(BaseModel):
-    name: str
+    disease: Disease
     final_score: float = 0.0
     test_score: float = 0.0
 

@@ -6,6 +6,13 @@ from .definitions import (
     Disease,
     DiseaseRankingItem,
 )
+from database.models import (
+    Symptom,
+    Disease,
+    Property,
+    SymptomExtracted,
+    PropertyExtracted,
+)
 from pydantic import BaseModel
 from engine.definitions import N_FINAL_RANKING_ITEMS
 
@@ -19,28 +26,34 @@ class RankedQuestion(BaseModel):
 class Engine:
     PROBABILITY_THRESHOLD: float = 0.8
 
-    def __init__(self):
-        self.db: DiseaseDB = get_db()
-
     def everything_confirmed(
-        self, disease: Disease, symptoms: dict[str, SymptomExtracted]
+        self, disease: Disease, extracted_symptoms: list[SymptomExtracted]
     ) -> bool:
         for symptom in disease.symptoms:
-            if symptom not in symptoms:
+            extracted_symptom = [
+                extracted
+                for extracted in extracted_symptoms
+                if extracted.symptom == symptom
+            ]
+            if len(extracted_symptom) == 0:
                 return False
 
             # If symptom has confirmed absence, dont check properties
-            if not symptoms[symptom].present:
+            if not extracted_symptom[0].present:
                 continue
 
-            for property in disease.symptoms[symptom].properties:
-                if property not in symptoms[symptom].properties:
+            for property in symptom.properties:
+                if property not in [
+                    p.property for p in extracted_symptom[0].extracted_properties
+                ]:
                     return False
 
         return True
 
     def finished(
-        self, symptoms: dict[str, SymptomExtracted], ranking: list[DiseaseRankingItem]
+        self,
+        extracted_symptoms: list[SymptomExtracted],
+        ranking: list[DiseaseRankingItem],
     ) -> bool:
         """
         Return False if any on the top `N_FINAL` diseases have something to yet be confirmed by user
@@ -52,7 +65,7 @@ class Engine:
             if d.final_score > self.PROBABILITY_THRESHOLD:
                 return True
 
-            if not self.everything_confirmed(self.db.diseases[d.name], symptoms):
+            if not self.everything_confirmed(d.disease, extracted_symptoms):
                 return False
 
         return True
@@ -65,19 +78,20 @@ class Engine:
 
     def get_most_influential_question(
         self,
-        current_symptoms: dict[str, SymptomExtracted],
-        symptoms: list[SymptomReference],
+        extracted_symptoms: list[SymptomExtracted],
+        symptoms: list[Symptom],
     ) -> RankedQuestion | None:
         output: RankedQuestion | None = None
         for s in symptoms:
             # If symptom is not is session
-            if s.name in current_symptoms:
+            extracted_symptom = [s for s in extracted_symptoms if s.symptom == s]
+            if len(extracted_symptom) > 0:
                 # If symptom has confirmed absence, dont include it and it's properties
-                if not current_symptoms[s.name].present:
+                if not extracted_symptom[0].present:
                     continue
 
                 properties_sum_weights: int = sum(
-                    [item.weight for item in s.properties.values()]
+                    [item.weight for item in s.properties]
                 )
                 for p in s.properties.values():
                     # Skip if property already in session

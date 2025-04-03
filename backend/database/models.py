@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
+from interactions.models import Interaction
 
 
 class Type(models.TextChoices):
@@ -111,3 +112,62 @@ class Disease(models.Model):
 
     def __str__(self):
         return self.name
+
+
+class SymptomExtracted(models.Model):
+    id = models.AutoField(primary_key=True)
+    symptom = models.ForeignKey(
+        Symptom,
+        on_delete=models.CASCADE,
+        related_name="extracted_symptoms",
+        help_text=_("Symptom associated with the extracted symptom"),
+    )
+    interaction = models.ForeignKey(
+        Interaction,
+        on_delete=models.CASCADE,
+        related_name="extracted_symptoms",
+        help_text=_("Interaction associated with the extracted symptom"),
+    )
+    present = models.BooleanField(
+        default=False,
+        help_text=_("Indicates if the symptom is present in the interaction"),
+    )
+
+    class Meta:
+        db_table = "symptoms_extracted"
+
+    def __str__(self):
+        return f"{self.symptom.name}: {self.present}"
+
+
+class PropertyExtracted(models.Model):
+    id = models.AutoField(primary_key=True)
+    property = models.ForeignKey(
+        Property,
+        on_delete=models.CASCADE,
+        related_name="extracted_properties",
+        help_text=_("Property associated with the extracted property"),
+    )
+    symptom = models.ForeignKey(
+        SymptomExtracted,
+        on_delete=models.CASCADE,
+        related_name="extracted_properties",
+        help_text=_("Symptom associated with the extracted property"),
+    )
+    interaction = models.ForeignKey(
+        Interaction,
+        on_delete=models.CASCADE,
+        related_name="extracted_properties",
+        help_text=_("Interaction associated with the extracted property"),
+    )
+    value = models.JSONField(
+        default=dict,
+        blank=True,
+        help_text=_("Value of the extracted property"),
+    )
+
+    class Meta:
+        db_table = "properties_extracted"
+
+    def __str__(self):
+        return f"{self.property.name}: {self.value}"
