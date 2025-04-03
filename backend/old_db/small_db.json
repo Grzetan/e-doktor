@@ -26,11 +26,7 @@
             "properties": {
                 "wysokosc": {
                     "type": "number",
-                    "question": "Ile masz stopni goraczki?",
-                    "emergency_value": {
-                        "min": 35,
-                        "max": 41
-                    }
+                    "question": "Ile masz stopni goraczki?"
                 }
             },
             "question": "Czy masz goraczke?"
@@ -127,14 +123,14 @@
                     "properties_weights_impact": 1,
                     "properties": {
                         "miejsce wystapienia": {
-                            "reference_values": [
+                            "reference_value": [
                                 "rece",
                                 "nogi"
                             ],
                             "weight": 1
                         },
                         "kolor": {
-                            "reference_values": [
+                            "reference_value": [
                                 "czerwony"
                             ],
                             "weight": 2

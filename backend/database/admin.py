@@ -12,18 +12,18 @@ from .models import (
 
 class PropertyInline(admin.TabularInline):
     model = Property
-    extra = 1
+    extra = 0
 
 
 class PropertyRelationshipInline(admin.TabularInline):
     model = PropertyRelationship
-    extra = 1
+    extra = 0
     fk_name = "symptom"
 
 
 class SymptomRelationshipInline(admin.TabularInline):
     model = SymptomRelationship
-    extra = 1
+    extra = 0
     readonly_fields = ("edit_link",)
 
     def edit_link(self, obj):

@@ -29,6 +29,9 @@ class Property(models.Model):
     class Meta:
         db_table = "properties"
 
+    def __str__(self):
+        return self.name
+
 
 class Symptom(models.Model):
     id = models.AutoField(primary_key=True)
@@ -105,3 +108,6 @@ class Disease(models.Model):
 
     class Meta:
         db_table = "diseases"
+
+    def __str__(self):
+        return self.name
